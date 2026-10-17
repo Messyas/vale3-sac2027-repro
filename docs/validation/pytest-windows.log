@@ -1,0 +1,12 @@
+..................s..s                                                   [100%]
+============================== warnings summary ===============================
+tests/test_reproduction.py::test_classifier_results_match_existing_artifact
+  <repository>\tests\test_reproduction.py:74: RuntimeWarning: Table 5 is canonical only on Linux with the pinned dependencies; native-platform results are a sensitivity analysis.
+    config.require_canonical_comparison()
+
+tests/test_reproduction.py::test_table5_and_permutations_in_canonical_environment
+  <repository>\tests\test_reproduction.py:118: RuntimeWarning: Table 5 is canonical only on Linux with the pinned dependencies; native-platform results are a sensitivity analysis.
+    config.require_canonical_comparison()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+20 passed, 2 skipped, 1 deselected, 2 warnings in 2.59s

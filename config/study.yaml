@@ -1,0 +1,42 @@
+study:
+  first_month: '2012-01'
+  last_decision_month: '2026-08'
+  end_year: 2026
+  min_train: 72
+  dataset_sha256: ef088f8ff8c1556f1ab3b2c0f2832f87846ebe501e68e68f30950cff8e83ccf1
+  retrospect_through: '2025-12'
+models:
+  ridge_alpha: 1.0
+  forest_trees: 300
+  forest_depth: 4
+  forest_min_leaf: 5
+  seed: 0
+inference:
+  nw_lags: 3
+  cutoff: 0.6745
+  bootstrap_seed: 2027
+  bootstrap_resamples: 10000
+  block_lengths: [6, 12]
+  simulation_seed: 2027
+  simulation_replicates: 500
+  permutation_seed: 2027
+  permutations: 2000
+  strengths: [0, 0.005, 0.01, 0.02, 0.05, 0.10, 0.20]
+exploratory:
+  neighbors: 5
+  mlp_hidden: [32]
+  max_iter: 2000
+  classifier_schemes:
+    one_sigma: [-1, 1]
+    quartile: [-0.6745, 0.6745]
+    five_class: [-1.645, -0.6745, 0.6745, 1.645]
+  first_test_month: '2019-03'
+runtime:
+  forest_jobs: 1
+collection:
+  start: '2011-12-01'
+  end_exclusive: '2026-10-01'
+  first_cvm_year: 2011
+  last_cvm_year: 2026
+  retries: 3
+  timeout_seconds: 90

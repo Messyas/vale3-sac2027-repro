@@ -1,0 +1,111 @@
+{
+  "git_grep_exit": 1,
+  "tracked_matches": "",
+  "all_text_matches": [],
+  "archive_hits": [],
+  "image_metadata": [
+    {
+      "file": "figures/fig01_architecture_column.png",
+      "metadata": {
+        "dpi": "(299.9994, 299.9994)"
+      },
+      "flagged": false
+    },
+    {
+      "file": "figures/fig02_discretization_wide.png",
+      "metadata": {
+        "dpi": "(299.9994, 299.9994)"
+      },
+      "flagged": false
+    },
+    {
+      "file": "figures/fig03_vale3_series.png",
+      "metadata": {
+        "dpi": "(299.9994, 299.9994)"
+      },
+      "flagged": false
+    },
+    {
+      "file": "figures/fig04_correlations.png",
+      "metadata": {
+        "dpi": "(299.9994, 299.9994)"
+      },
+      "flagged": false
+    },
+    {
+      "file": "figures/fig07_forecast_bands.png",
+      "metadata": {
+        "dpi": "(299.9994, 299.9994)"
+      },
+      "flagged": false
+    },
+    {
+      "file": "figures/fig08_leakage.png",
+      "metadata": {
+        "dpi": "(299.9994, 299.9994)"
+      },
+      "flagged": false
+    },
+    {
+      "file": "figures/fig09_gate_power.png",
+      "metadata": {
+        "dpi": "(299.9994, 299.9994)"
+      },
+      "flagged": false
+    },
+    {
+      "file": "results/expected/figures/fig01_architecture_column.png",
+      "metadata": {
+        "Software": "Matplotlib version3.11.2, https://matplotlib.org/",
+        "dpi": "(299.9994, 299.9994)"
+      },
+      "flagged": false
+    },
+    {
+      "file": "results/expected/figures/fig02_discretization_wide.png",
+      "metadata": {
+        "Software": "Matplotlib version3.11.2, https://matplotlib.org/",
+        "dpi": "(299.9994, 299.9994)"
+      },
+      "flagged": false
+    },
+    {
+      "file": "results/expected/figures/fig03_vale3_series.png",
+      "metadata": {
+        "dpi": "(299.9994, 299.9994)"
+      },
+      "flagged": false
+    },
+    {
+      "file": "results/expected/figures/fig04_correlations.png",
+      "metadata": {
+        "dpi": "(299.9994, 299.9994)"
+      },
+      "flagged": false
+    },
+    {
+      "file": "results/expected/figures/fig07_forecast_bands.png",
+      "metadata": {
+        "dpi": "(299.9994, 299.9994)"
+      },
+      "flagged": false
+    },
+    {
+      "file": "results/expected/figures/fig08_leakage.png",
+      "metadata": {
+        "dpi": "(299.9994, 299.9994)"
+      },
+      "flagged": false
+    },
+    {
+      "file": "results/expected/figures/fig09_gate_power.png",
+      "metadata": {
+        "dpi": "(299.9994, 299.9994)"
+      },
+      "flagged": false
+    }
+  ],
+  "exiftool_available": false,
+  "git_commit_identity": "Anonymous",
+  "remote_count": 0
+}

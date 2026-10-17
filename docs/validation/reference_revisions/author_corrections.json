@@ -1,0 +1,74 @@
+[
+  {
+    "number": "primary.retrospective.PF.Ridge.macro_f1",
+    "previous": 0.292,
+    "corrected": 0.291,
+    "authority": "author-confirmed manuscript correction"
+  },
+  {
+    "number": "exploratory.regressors.PF.OLS.macro_f1",
+    "previous": 0.292,
+    "corrected": 0.291,
+    "authority": "author-confirmed manuscript correction"
+  },
+  {
+    "number": "primary.concentration.mean_half_width",
+    "previous": 0.073,
+    "corrected": 0.076,
+    "authority": "author-confirmed manuscript correction"
+  },
+  {
+    "number": "primary.concentration.P.Forest.expected_outside",
+    "previous": 3.0,
+    "corrected": 2.5,
+    "authority": "author-confirmed manuscript correction"
+  },
+  {
+    "number": "primary.concentration.PF.Ridge.expected_outside",
+    "previous": 3.4,
+    "corrected": 2.9,
+    "authority": "author-confirmed manuscript correction"
+  },
+  {
+    "number": "exploratory.regressors.PF.Tree.r2_os",
+    "previous": -1.221,
+    "corrected": -1.143,
+    "authority": "author-confirmed manuscript correction"
+  },
+  {
+    "number": "exploratory.regressors.PF.Tree.cw_p_one_sided",
+    "previous": 0.393,
+    "corrected": 0.2976,
+    "authority": "author-confirmed manuscript correction"
+  },
+  {
+    "number": "exploratory.regressors.PF.Tree.macro_f1",
+    "previous": 0.377,
+    "corrected": 0.4135,
+    "authority": "author-confirmed manuscript correction"
+  },
+  {
+    "number": "exploratory.regressors.PF.Tree.predicted_sideways",
+    "previous": 51,
+    "corrected": 52,
+    "authority": "author-confirmed manuscript correction"
+  },
+  {
+    "number": "exploratory.permutation.original.p",
+    "previous": 0.06,
+    "corrected": 0.0615,
+    "authority": "author-confirmed manuscript correction"
+  },
+  {
+    "number": "exploratory.permutation.point-in-time.p",
+    "previous": 0.53,
+    "corrected": 0.527,
+    "authority": "author-confirmed manuscript correction"
+  },
+  {
+    "number": "exploratory.regressors.PF.OLS.r2_os",
+    "previous": -0.226,
+    "corrected": -0.225,
+    "authority": "author-confirmed direct rounding in revised manuscript"
+  }
+]

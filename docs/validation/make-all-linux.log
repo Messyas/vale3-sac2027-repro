@@ -1,0 +1,133 @@
+/opt/vale3-repro-env/bin/python run.py all
+Snapshot: 37 files verified
+Prepared DFP 2011
+Prepared ITR 2011
+Prepared DFP 2012
+Prepared ITR 2012
+Prepared DFP 2013
+Prepared ITR 2013
+Prepared DFP 2014
+Prepared ITR 2014
+Prepared DFP 2015
+Prepared ITR 2015
+Prepared DFP 2016
+Prepared ITR 2016
+Prepared DFP 2017
+Prepared ITR 2017
+Prepared DFP 2018
+Prepared ITR 2018
+Prepared DFP 2019
+Prepared ITR 2019
+Prepared DFP 2020
+Prepared ITR 2020
+Prepared DFP 2021
+Prepared ITR 2021
+Prepared DFP 2022
+Prepared ITR 2022
+Prepared DFP 2023
+Prepared ITR 2023
+Prepared DFP 2024
+Prepared ITR 2024
+Prepared DFP 2025
+Prepared ITR 2025
+Prepared ITR 2026
+decision_date                    176
+vale_return_1m                   176
+vale_return_3m                   176
+vale_volatility_21d              176
+next_month_return                176
+label_available_at               176
+ibovespa_return_1m               176
+usdbrl_return_1m                 176
+bhp_return_1m                    176
+rio_return_1m                    176
+peer_miner_return_1m             176
+iron_return_1m                   176
+iron_return_3m                   176
+iron_assumed_available_at        176
+operating_margin_ttm             162
+cash_flow_to_assets_ttm          162
+revenue_growth_yoy               162
+fundamentals_reference_period    162
+fundamentals_age_days            162
+Dataset SHA-256: ef088f8ff8c1556f1ab3b2c0f2832f87846ebe501e68e68f30950cff8e83ccf1
+       period block  model  n      mae     rmse     r2_os  baseline_mae  baseline_rmse  macro_f1      cw_t  cw_p_one_sided  predicted_down  predicted_sideways  predicted_up  cw_p_holm  descriptive_criterion_met
+   2026_check     P Forest  8 0.063008 0.071972 -0.326811      0.052063       0.062483  0.256410 -0.759471        0.763817               0                   8             0        NaN                      False
+   2026_check     P  Ridge  8 0.051334 0.063208 -0.023337      0.052063       0.062483  0.256410 -1.196445        0.864765               0                   8             0        NaN                      False
+   2026_check    PF Forest  8 0.063290 0.074602 -0.425546      0.052063       0.062483  0.256410 -3.856003        0.996878               0                   8             0        NaN                      False
+   2026_check    PF  Ridge  8 0.056474 0.067378 -0.162837      0.052063       0.062483  0.256410 -3.305404        0.993488               0                   8             0        NaN                      False
+retrospective     P Forest 82 0.066993 0.093200 -0.220268      0.065460       0.084370  0.266667 -0.419715        0.662098               1                  81             0        1.0                      False
+retrospective     P  Ridge 82 0.065738 0.085186 -0.019446      0.065460       0.084370  0.264706 -1.931856        0.971563               0                  82             0        1.0                      False
+retrospective    PF Forest 82 0.067731 0.089964 -0.137007      0.065460       0.084370  0.264706 -1.119380        0.866857               0                  82             0        1.0                      False
+retrospective    PF  Ridge 82 0.071005 0.092900 -0.212440      0.065460       0.084370  0.291498 -0.329673        0.628751               0                  76             6        1.0                      False
+Leakage
+                         condition                          feature  removed_for_shift  n      mae     rmse     r2_os      cw_t  cw_p_one_sided  gate_approved
+            Available at decision             peer_miner_return_1m                  1 82 0.065738 0.085186 -0.019446 -1.931856        0.971563          False
+Same month as target (look-ahead) peer_return_same_month_as_target                  1 82 0.044683 0.057266  0.539304  5.015012        0.000002           True
+Bootstrap
+ block  model  n     r2_os  ci95_block6_low  ci95_block6_high  ci95_block12_low  ci95_block12_high
+    P  Ridge 82 -0.019446        -0.040504         -0.004030         -0.038918          -0.003145
+    P Forest 82 -0.220268        -0.381286         -0.019438         -0.344107          -0.040443
+   PF  Ridge 82 -0.212440        -0.502987          0.013764         -0.480531          -0.009007
+   PF Forest 82 -0.137007        -0.213740         -0.045465         -0.194495          -0.058308
+Gate operating characteristic
+  rho2  replications  approvals  approval_rate  wilson95_low  wilson95_high  median_r2_os
+0.000           500         17          0.034      0.021335       0.053771     -0.010143
+0.005           500         50          0.100      0.076678       0.129422     -0.007377
+0.010           500         69          0.138      0.110518       0.171002     -0.005567
+0.020           500        138          0.276      0.238638       0.316778      0.003800
+0.050           500        304          0.608      0.564541       0.649813      0.037316
+0.100           500        432          0.864      0.831165       0.891285      0.083069
+0.200           500        496          0.992      0.979613       0.996885      0.190842
+{
+  "n": 176,
+  "mean": 0.012704020628163603,
+  "std": 0.10058956784031126,
+  "autocorrelation_lag1": 0.03744623149531743,
+  "skew": 0.4802044903698329,
+  "excess_kurtosis": 0.9370620368123652,
+  "jarque_bera": 13.203451588215843,
+  "jarque_bera_p": 0.0013580223470756791,
+  "shapiro_w": 0.9706534365530763,
+  "shapiro_p": 0.0008985935007163742,
+  "down_share": 0.25,
+  "sideways_share": 0.5454545454545454,
+  "up_share": 0.20454545454545456,
+  "sideways_n": 96,
+  "central_binomial_p": 0.25813376128396426,
+  "student_df": 6.028995708075316,
+  "student_location": 0.007256058519674861,
+  "student_scale": 0.08297748161000255,
+  "student_fitted_central_mass": 0.5543685137974932,
+  "student_central_mass": 0.559267263010349,
+  "gaussian_cut_variance": 1.2274682115597864,
+  "empirical_cut_variance": 1.856767469110269,
+  "variance_increase": 0.512680696431894,
+  "gaussian_se_n72": 0.13056863943917404,
+  "empirical_se_n72": 0.16058778618243655,
+  "phi1": 0.8413447460685429,
+  "phi2": 0.9772498680518208,
+  "z75": 0.6744897501960817,
+  "z95": 1.6448536269514722,
+  "peer_same_month_corr": 0.742748373387953,
+  "peer_next_month_corr": -0.010056379386158965,
+  "iron_next_month_corr": -0.11299902233297414,
+  "corr95_band": 0.14774055884310416
+}
+Additional regressors completed
+Earlier pipeline: original, one_sigma, full
+Earlier pipeline: original, one_sigma, peer
+Earlier pipeline: original, quartile, full
+Earlier pipeline: original, quartile, peer
+Earlier pipeline: original, five_class, full
+Earlier pipeline: original, five_class, peer
+Earlier pipeline: point-in-time, one_sigma, full
+Earlier pipeline: point-in-time, one_sigma, peer
+Earlier pipeline: point-in-time, quartile, full
+Earlier pipeline: point-in-time, quartile, peer
+Earlier pipeline: point-in-time, five_class, full
+Earlier pipeline: point-in-time, five_class, peer
+Exported Tables 1-5 as CSV and LaTeX
+Rendered seven retained paper figures at 300 dpi
+Publication comparisons: 245 pass; 0 fail
+Offline pipeline completed in 284.21 seconds

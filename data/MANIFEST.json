@@ -1,0 +1,390 @@
+{
+  "reference_dataset_sha256": "ef088f8ff8c1556f1ab3b2c0f2832f87846ebe501e68e68f30950cff8e83ccf1",
+  "files": {
+    "data/processed/accounting_availability.csv": {
+      "sha256": "f7df9670f5b729d7b39ea75f888869e6844869d066bf3b8673ea10931ba22ccc",
+      "bytes": 174864
+    },
+    "data/processed/dataset.csv": {
+      "sha256": "ef088f8ff8c1556f1ab3b2c0f2832f87846ebe501e68e68f30950cff8e83ccf1",
+      "bytes": 60622
+    },
+    "data/processed/filings.csv": {
+      "sha256": "720b6d53cefb8d04fc6b63e0816d62373ab332c0cc39c401c6e571f7e59daf80",
+      "bytes": 21469
+    },
+    "data/raw/bhp.json": {
+      "sha256": "f313271d03a605005274996af796ce286d66e0fde67dec9658ff95b18e6864c4",
+      "bytes": 552566,
+      "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/BHP?range=20y&interval=1d"
+    },
+    "data/raw/cvm_vale/dfp_cia_aberta_2011.zip": {
+      "sha256": "6214ceb438de5398b528ad07e06b119f63e402e0532c68e08c5c01bf70516a31",
+      "bytes": 5246,
+      "derived_from": "dfp_cia_aberta_2011.zip",
+      "note": "Rows with CD_CVM 4170 only, copied byte for byte by src/vale3_gate/data/extract_cvm.py"
+    },
+    "data/raw/cvm_vale/dfp_cia_aberta_2012.zip": {
+      "sha256": "5957a708fb18df599221b4eeaca70df53ef56badb6119126f34fb2f381210985",
+      "bytes": 5201,
+      "derived_from": "dfp_cia_aberta_2012.zip",
+      "note": "Rows with CD_CVM 4170 only, copied byte for byte by src/vale3_gate/data/extract_cvm.py"
+    },
+    "data/raw/cvm_vale/dfp_cia_aberta_2013.zip": {
+      "sha256": "da3b6699d0b223825e92000f709251edaad72d7f86edacdffeb7a1084bb147ad",
+      "bytes": 5313,
+      "derived_from": "dfp_cia_aberta_2013.zip",
+      "note": "Rows with CD_CVM 4170 only, copied byte for byte by src/vale3_gate/data/extract_cvm.py"
+    },
+    "data/raw/cvm_vale/dfp_cia_aberta_2014.zip": {
+      "sha256": "0c77036d24ac8ab69366d1e86434f233e1ef4f877647ca03287145e0a952ee2f",
+      "bytes": 5272,
+      "derived_from": "dfp_cia_aberta_2014.zip",
+      "note": "Rows with CD_CVM 4170 only, copied byte for byte by src/vale3_gate/data/extract_cvm.py"
+    },
+    "data/raw/cvm_vale/dfp_cia_aberta_2015.zip": {
+      "sha256": "0732a26afbe8a39d40adc6a6d83e09997fa8b4e8f2b3690122cb20d923a579dc",
+      "bytes": 5286,
+      "derived_from": "dfp_cia_aberta_2015.zip",
+      "note": "Rows with CD_CVM 4170 only, copied byte for byte by src/vale3_gate/data/extract_cvm.py"
+    },
+    "data/raw/cvm_vale/dfp_cia_aberta_2016.zip": {
+      "sha256": "eb89a3df049b0591f181ecd01466a7a02b0a2d2995bf94bab3cb461b2289c48d",
+      "bytes": 5657,
+      "derived_from": "dfp_cia_aberta_2016.zip",
+      "note": "Rows with CD_CVM 4170 only, copied byte for byte by src/vale3_gate/data/extract_cvm.py"
+    },
+    "data/raw/cvm_vale/dfp_cia_aberta_2017.zip": {
+      "sha256": "f437eff0cb378884b6eeaa97798b2cb8b5b41aeeab46dc10120a4970612557ff",
+      "bytes": 5582,
+      "derived_from": "dfp_cia_aberta_2017.zip",
+      "note": "Rows with CD_CVM 4170 only, copied byte for byte by src/vale3_gate/data/extract_cvm.py"
+    },
+    "data/raw/cvm_vale/dfp_cia_aberta_2018.zip": {
+      "sha256": "4520734cf1b8c4fb3cac0f17571207807315f8c0bd1829c6681153ef67605dc4",
+      "bytes": 5535,
+      "derived_from": "dfp_cia_aberta_2018.zip",
+      "note": "Rows with CD_CVM 4170 only, copied byte for byte by src/vale3_gate/data/extract_cvm.py"
+    },
+    "data/raw/cvm_vale/dfp_cia_aberta_2019.zip": {
+      "sha256": "d628025cb575534fbfcdfd0375ae194b30974a07c05f63d4d4f99a773f71f306",
+      "bytes": 5664,
+      "derived_from": "dfp_cia_aberta_2019.zip",
+      "note": "Rows with CD_CVM 4170 only, copied byte for byte by src/vale3_gate/data/extract_cvm.py"
+    },
+    "data/raw/cvm_vale/dfp_cia_aberta_2020.zip": {
+      "sha256": "dda3ecc892eaf073c24b697d684a064d37fc978db6b62ef6c7c788d0e9bf2b1c",
+      "bytes": 5703,
+      "derived_from": "dfp_cia_aberta_2020.zip",
+      "note": "Rows with CD_CVM 4170 only, copied byte for byte by src/vale3_gate/data/extract_cvm.py"
+    },
+    "data/raw/cvm_vale/dfp_cia_aberta_2021.zip": {
+      "sha256": "2059538d9a0e394cee12ec31c0a5dcc90bd3ff35f9be5d3a8297cb5b7fbd33fd",
+      "bytes": 5667,
+      "derived_from": "dfp_cia_aberta_2021.zip",
+      "note": "Rows with CD_CVM 4170 only, copied byte for byte by src/vale3_gate/data/extract_cvm.py"
+    },
+    "data/raw/cvm_vale/dfp_cia_aberta_2022.zip": {
+      "sha256": "2f964bb587280fda0909c7a566dc9c58c3eb1d25d6a6c54147ce829ae3fc4f09",
+      "bytes": 5576,
+      "derived_from": "dfp_cia_aberta_2022.zip",
+      "note": "Rows with CD_CVM 4170 only, copied byte for byte by src/vale3_gate/data/extract_cvm.py"
+    },
+    "data/raw/cvm_vale/dfp_cia_aberta_2023.zip": {
+      "sha256": "7b7c0a9219ffa61c87898937585468df7bf64cc9de31413c8ed9777bf7bb972c",
+      "bytes": 5621,
+      "derived_from": "dfp_cia_aberta_2023.zip",
+      "note": "Rows with CD_CVM 4170 only, copied byte for byte by src/vale3_gate/data/extract_cvm.py"
+    },
+    "data/raw/cvm_vale/dfp_cia_aberta_2024.zip": {
+      "sha256": "a548cad9e7101770318132ee3803e4559b1f1a77e9bad38ff7d69f089eeeeac5",
+      "bytes": 5681,
+      "derived_from": "dfp_cia_aberta_2024.zip",
+      "note": "Rows with CD_CVM 4170 only, copied byte for byte by src/vale3_gate/data/extract_cvm.py"
+    },
+    "data/raw/cvm_vale/dfp_cia_aberta_2025.zip": {
+      "sha256": "d0fdf73349b15797a231dfb96e124060e2ca97aebce478b817de497e70e65337",
+      "bytes": 5686,
+      "derived_from": "dfp_cia_aberta_2025.zip",
+      "note": "Rows with CD_CVM 4170 only, copied byte for byte by src/vale3_gate/data/extract_cvm.py"
+    },
+    "data/raw/cvm_vale/itr_cia_aberta_2011.zip": {
+      "sha256": "344d3fd799842bf741ec626f0f294c26a0a174a841d0715018f9fc8f8a75a17a",
+      "bytes": 10504,
+      "derived_from": "itr_cia_aberta_2011.zip",
+      "note": "Rows with CD_CVM 4170 only, copied byte for byte by src/vale3_gate/data/extract_cvm.py"
+    },
+    "data/raw/cvm_vale/itr_cia_aberta_2012.zip": {
+      "sha256": "70ded532afb353c4230bc04c24abfe14a48d151efb122c79e0ba2f5ba3edad87",
+      "bytes": 10244,
+      "derived_from": "itr_cia_aberta_2012.zip",
+      "note": "Rows with CD_CVM 4170 only, copied byte for byte by src/vale3_gate/data/extract_cvm.py"
+    },
+    "data/raw/cvm_vale/itr_cia_aberta_2013.zip": {
+      "sha256": "e0067616401f649eb57aa03141ca84cadfd70089873c97166e1ee71065ef5e88",
+      "bytes": 10265,
+      "derived_from": "itr_cia_aberta_2013.zip",
+      "note": "Rows with CD_CVM 4170 only, copied byte for byte by src/vale3_gate/data/extract_cvm.py"
+    },
+    "data/raw/cvm_vale/itr_cia_aberta_2014.zip": {
+      "sha256": "64061c92375b7af52d939f403d67e82ecf672f52599337af161720c589ba08b5",
+      "bytes": 10366,
+      "derived_from": "itr_cia_aberta_2014.zip",
+      "note": "Rows with CD_CVM 4170 only, copied byte for byte by src/vale3_gate/data/extract_cvm.py"
+    },
+    "data/raw/cvm_vale/itr_cia_aberta_2015.zip": {
+      "sha256": "6f67bf2666ad3b43321f5e8a6fe6f753edfc986c490f7f9aa4faccfc2a628bba",
+      "bytes": 10414,
+      "derived_from": "itr_cia_aberta_2015.zip",
+      "note": "Rows with CD_CVM 4170 only, copied byte for byte by src/vale3_gate/data/extract_cvm.py"
+    },
+    "data/raw/cvm_vale/itr_cia_aberta_2016.zip": {
+      "sha256": "3388929c1a98b0d1d75cd58e42cd04e2f2be214fa89e97f85963cfdf7bf5e09e",
+      "bytes": 11188,
+      "derived_from": "itr_cia_aberta_2016.zip",
+      "note": "Rows with CD_CVM 4170 only, copied byte for byte by src/vale3_gate/data/extract_cvm.py"
+    },
+    "data/raw/cvm_vale/itr_cia_aberta_2017.zip": {
+      "sha256": "2113f22b3ab98768f666b3222490747c5e72d04982b1a33a9226f2f7edc38db3",
+      "bytes": 11563,
+      "derived_from": "itr_cia_aberta_2017.zip",
+      "note": "Rows with CD_CVM 4170 only, copied byte for byte by src/vale3_gate/data/extract_cvm.py"
+    },
+    "data/raw/cvm_vale/itr_cia_aberta_2018.zip": {
+      "sha256": "5de8ca861f82f445aaf53d1d1e7e3f4717b1157ecabf867f39a992610efbec3d",
+      "bytes": 11597,
+      "derived_from": "itr_cia_aberta_2018.zip",
+      "note": "Rows with CD_CVM 4170 only, copied byte for byte by src/vale3_gate/data/extract_cvm.py"
+    },
+    "data/raw/cvm_vale/itr_cia_aberta_2019.zip": {
+      "sha256": "f97cc572c6efd950b83f1debff27acfc36f790dfcaba8ba120ff01e4681cc611",
+      "bytes": 11533,
+      "derived_from": "itr_cia_aberta_2019.zip",
+      "note": "Rows with CD_CVM 4170 only, copied byte for byte by src/vale3_gate/data/extract_cvm.py"
+    },
+    "data/raw/cvm_vale/itr_cia_aberta_2020.zip": {
+      "sha256": "c715380fa200419bfce816b388153ff394e17003e49a533b08acf83873810a9b",
+      "bytes": 11962,
+      "derived_from": "itr_cia_aberta_2020.zip",
+      "note": "Rows with CD_CVM 4170 only, copied byte for byte by src/vale3_gate/data/extract_cvm.py"
+    },
+    "data/raw/cvm_vale/itr_cia_aberta_2021.zip": {
+      "sha256": "876074995b7a2cbd7f73e2f0ed8826f8320104f53d57d597ae115e0f247efcac",
+      "bytes": 11907,
+      "derived_from": "itr_cia_aberta_2021.zip",
+      "note": "Rows with CD_CVM 4170 only, copied byte for byte by src/vale3_gate/data/extract_cvm.py"
+    },
+    "data/raw/cvm_vale/itr_cia_aberta_2022.zip": {
+      "sha256": "dfdb205dbfc3b3bb01e65aba9903e6bb942afa8a26188e1c4d97a9901ef434f5",
+      "bytes": 11255,
+      "derived_from": "itr_cia_aberta_2022.zip",
+      "note": "Rows with CD_CVM 4170 only, copied byte for byte by src/vale3_gate/data/extract_cvm.py"
+    },
+    "data/raw/cvm_vale/itr_cia_aberta_2023.zip": {
+      "sha256": "e9193bd866a05743965b9fe7c8eb978162fed84f4fa35368bbfd1e9b2556d9c2",
+      "bytes": 11255,
+      "derived_from": "itr_cia_aberta_2023.zip",
+      "note": "Rows with CD_CVM 4170 only, copied byte for byte by src/vale3_gate/data/extract_cvm.py"
+    },
+    "data/raw/cvm_vale/itr_cia_aberta_2024.zip": {
+      "sha256": "a07d3f4dccb94ee016c531717cad7c2db1dfc4ac3139e7d3b24b79886d09f877",
+      "bytes": 11225,
+      "derived_from": "itr_cia_aberta_2024.zip",
+      "note": "Rows with CD_CVM 4170 only, copied byte for byte by src/vale3_gate/data/extract_cvm.py"
+    },
+    "data/raw/cvm_vale/itr_cia_aberta_2025.zip": {
+      "sha256": "a9c0fd6fe44ca055a3a8cd377b2fafb52b985c210b96992fa8c511244310dbe4",
+      "bytes": 11234,
+      "derived_from": "itr_cia_aberta_2025.zip",
+      "note": "Rows with CD_CVM 4170 only, copied byte for byte by src/vale3_gate/data/extract_cvm.py"
+    },
+    "data/raw/cvm_vale/itr_cia_aberta_2026.zip": {
+      "sha256": "4c6bdca319ae1b1fae4e2921834b608df94c8796c9b2bc239ed6d1c2373c4397",
+      "bytes": 8393,
+      "derived_from": "itr_cia_aberta_2026.zip",
+      "note": "Rows with CD_CVM 4170 only, copied byte for byte by src/vale3_gate/data/extract_cvm.py"
+    },
+    "data/raw/ibovespa.json": {
+      "sha256": "44f25e21af03fb1b0016584a2f40a91eff8691e25ba0c7f2489839027cdd775b",
+      "bytes": 303015,
+      "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EBVSP?range=20y&interval=1d"
+    },
+    "data/raw/iron.csv": {
+      "sha256": "94f2e617c942cd5e04b16cc39a4bb3cf2518c101a901fc9e79cd66d3d4848328",
+      "bytes": 12189,
+      "source_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=PIORECRUSDM"
+    },
+    "data/raw/rio.json": {
+      "sha256": "2aa3a12303cb9aa7c8527351ad64a0a227f90c81ed64d4957edac984d885d409",
+      "bytes": 540933,
+      "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/RIO?range=20y&interval=1d"
+    },
+    "data/raw/usdbrl.json": {
+      "sha256": "5f726ce3aaac638e45428a1ae3fcfddb08b07c43fe39a512c71402867cc25e60",
+      "bytes": 545546,
+      "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/BRL=X?range=20y&interval=1d"
+    },
+    "data/raw/vale.json": {
+      "sha256": "4b2b108fecb6e7b561ea818dc14f4db8958e9e3a8154d5c6820d75f328bc5edf",
+      "bytes": 529095,
+      "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/VALE3.SA?range=20y&interval=1d"
+    }
+  },
+  "cvm_public_archives_not_included": {
+    "dfp_cia_aberta_2011.zip": {
+      "sha256": "858423fba40124d7a30abea4e70248f7251e1d2c792e9fcece5a57afd3115f34",
+      "bytes": 9225478,
+      "source_url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2011.zip"
+    },
+    "dfp_cia_aberta_2012.zip": {
+      "sha256": "3aff7a726d324d29924887eed45bbc58bc30b66cd9079bafe701d55efdfe0849",
+      "bytes": 9201737,
+      "source_url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2012.zip"
+    },
+    "dfp_cia_aberta_2013.zip": {
+      "sha256": "ef379ac9aab9567434ca6d36053d8bd1f0a2a47a0c65a2e1d218259da530e224",
+      "bytes": 9171449,
+      "source_url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2013.zip"
+    },
+    "dfp_cia_aberta_2014.zip": {
+      "sha256": "b8795dba134754475a485c0f88b6542face6613bb418d261caa011d90e032f28",
+      "bytes": 9079931,
+      "source_url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2014.zip"
+    },
+    "dfp_cia_aberta_2015.zip": {
+      "sha256": "39a7001be9eaa91a6acc83831c816794df4f92441d7702b80da6c4b234352b4e",
+      "bytes": 8987623,
+      "source_url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2015.zip"
+    },
+    "dfp_cia_aberta_2016.zip": {
+      "sha256": "772f06a73c5fe80534b61365ea5d03f9d8fcce21b87823bd5c9d48699bcf71d5",
+      "bytes": 9832691,
+      "source_url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2016.zip"
+    },
+    "dfp_cia_aberta_2017.zip": {
+      "sha256": "1ff8185d61759e49b406c55c5d0b593587c2e76e9032c95f836f7fea02fc9d58",
+      "bytes": 10150935,
+      "source_url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2017.zip"
+    },
+    "dfp_cia_aberta_2018.zip": {
+      "sha256": "280dcf5acd7bdb529acc186c9a1195092a1e06cf1e33ddcdca0b11c31261296f",
+      "bytes": 10237924,
+      "source_url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2018.zip"
+    },
+    "dfp_cia_aberta_2019.zip": {
+      "sha256": "bc82a1162b44686e8953b521e3424a5938b6661ff4655f832db4ea9488296a0d",
+      "bytes": 11185526,
+      "source_url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2019.zip"
+    },
+    "dfp_cia_aberta_2020.zip": {
+      "sha256": "8fb97d1887aed1e1e2d85e54cb133baf9f65b9f46f60fa8720f09c1f7a74362e",
+      "bytes": 12637854,
+      "source_url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2020.zip"
+    },
+    "dfp_cia_aberta_2021.zip": {
+      "sha256": "64b8693b709538a0357c5179ae02231cb380d0000956ee57a873a21d4efda2e4",
+      "bytes": 13283026,
+      "source_url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2021.zip"
+    },
+    "dfp_cia_aberta_2022.zip": {
+      "sha256": "14af8f3e11bdbd4d21398eb0c6be8e68b1e409ca7abe2658528bfe8e7fa1a636",
+      "bytes": 13448913,
+      "source_url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2022.zip"
+    },
+    "dfp_cia_aberta_2023.zip": {
+      "sha256": "9b301ce4bb1b6b351435a683784deec9d38c3f90ab6f2cb01729c12a9abf5bde",
+      "bytes": 13561710,
+      "source_url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2023.zip"
+    },
+    "dfp_cia_aberta_2024.zip": {
+      "sha256": "f52caa45b6fc202334d7b87bb9bb24830280f5ff6a29b8b8557894b26fed1be8",
+      "bytes": 13396144,
+      "source_url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2024.zip"
+    },
+    "dfp_cia_aberta_2025.zip": {
+      "sha256": "9fa64012518d104b7ceb294648331bf852bf4014b1ac141a67976823ce2b278d",
+      "bytes": 12806041,
+      "source_url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2025.zip"
+    },
+    "itr_cia_aberta_2011.zip": {
+      "sha256": "11f0d8cc47bad618a6e705a4615f8444d652967cc210dd29af8d18cad11b2a9a",
+      "bytes": 24581120,
+      "source_url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/ITR/DADOS/itr_cia_aberta_2011.zip"
+    },
+    "itr_cia_aberta_2012.zip": {
+      "sha256": "f1d642a1a644e2528ae96c7963e6319a87537d083d003f965cee637ff9d39842",
+      "bytes": 24650791,
+      "source_url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/ITR/DADOS/itr_cia_aberta_2012.zip"
+    },
+    "itr_cia_aberta_2013.zip": {
+      "sha256": "a336c9d5d5f2e4650bf2c16a80600daf3a423d7bbcd594f1d8dd94bf12f148ea",
+      "bytes": 24514311,
+      "source_url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/ITR/DADOS/itr_cia_aberta_2013.zip"
+    },
+    "itr_cia_aberta_2014.zip": {
+      "sha256": "c10271ea978a7da9c0fb2ef57d6b485dc9eb8032c0634479d8f4afa90ba0ead9",
+      "bytes": 24468760,
+      "source_url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/ITR/DADOS/itr_cia_aberta_2014.zip"
+    },
+    "itr_cia_aberta_2015.zip": {
+      "sha256": "2755f06e74668144620b4265e59db8149284252a1b3a5bb6404c0db22b21c64b",
+      "bytes": 24295580,
+      "source_url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/ITR/DADOS/itr_cia_aberta_2015.zip"
+    },
+    "itr_cia_aberta_2016.zip": {
+      "sha256": "3c2954a0d7e2c4c1c6dec157134e959fd0dea0ba53001d4bab01d04727d67c21",
+      "bytes": 23803768,
+      "source_url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/ITR/DADOS/itr_cia_aberta_2016.zip"
+    },
+    "itr_cia_aberta_2017.zip": {
+      "sha256": "f2e626260461ec4e04614d32212ca8dc5a1be7c5b56c261343eb8866c9ed5f26",
+      "bytes": 24127956,
+      "source_url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/ITR/DADOS/itr_cia_aberta_2017.zip"
+    },
+    "itr_cia_aberta_2018.zip": {
+      "sha256": "a551278c83e5c0584edd2a29b6035e34e833176176827e3f04a28f8373df536b",
+      "bytes": 23460448,
+      "source_url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/ITR/DADOS/itr_cia_aberta_2018.zip"
+    },
+    "itr_cia_aberta_2019.zip": {
+      "sha256": "dbfe1e32296563a9efdcb993ed5811876e3d50b778bc547fe004af15b9a75021",
+      "bytes": 24435666,
+      "source_url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/ITR/DADOS/itr_cia_aberta_2019.zip"
+    },
+    "itr_cia_aberta_2020.zip": {
+      "sha256": "4ca11b431eb21aa98f813a3c18086ca600f234f5eb0dcec0c51a8641fccbca0a",
+      "bytes": 27151708,
+      "source_url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/ITR/DADOS/itr_cia_aberta_2020.zip"
+    },
+    "itr_cia_aberta_2021.zip": {
+      "sha256": "c8723d5ccd4a6e99e9bc1566f2a558139cee1c2d96e4b940c4bcbedcb46a173a",
+      "bytes": 31230595,
+      "source_url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/ITR/DADOS/itr_cia_aberta_2021.zip"
+    },
+    "itr_cia_aberta_2022.zip": {
+      "sha256": "a45fb17f725c5170bcb92cf88b493671307e3975e716b0e66bef4ae467f4fe32",
+      "bytes": 32324770,
+      "source_url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/ITR/DADOS/itr_cia_aberta_2022.zip"
+    },
+    "itr_cia_aberta_2023.zip": {
+      "sha256": "0b961e8621724acc738dbb8028728af9f5caf8f2f1c4c1b089b991a7a6f3f355",
+      "bytes": 32350679,
+      "source_url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/ITR/DADOS/itr_cia_aberta_2023.zip"
+    },
+    "itr_cia_aberta_2024.zip": {
+      "sha256": "18bd7c2c3b45d42a1a408edb16e43bf62ba59bb27d0d592f12c69316e9600ccd",
+      "bytes": 32722911,
+      "source_url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/ITR/DADOS/itr_cia_aberta_2024.zip"
+    },
+    "itr_cia_aberta_2025.zip": {
+      "sha256": "bbca6411f19c9b58be2692b3ffb23f204d08eac8cb95ead571cd30622d33dad2",
+      "bytes": 31680648,
+      "source_url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/ITR/DADOS/itr_cia_aberta_2025.zip"
+    },
+    "itr_cia_aberta_2026.zip": {
+      "sha256": "c630a8e40df71c10d65dd05c902f8fa88b691b507bdde0a4382e0d0d784e30ad",
+      "bytes": 19634398,
+      "source_url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/ITR/DADOS/itr_cia_aberta_2026.zip"
+    }
+  }
+}

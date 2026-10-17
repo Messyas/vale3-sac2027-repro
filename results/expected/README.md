@@ -1,0 +1,9 @@
+# Independent references and corrected publication literals
+
+`paper_numbers.json` contains 245 corrected publication references: the original 199 scalar references, 20 additional-regressor confidence limits and 26 Gaussian class probabilities. Return percentages are fractions. Author-confirmed corrections, including PF/OLS direct rounding to -22.5%, are recorded in `docs/validation/reference_revisions/author_corrections.json`. No reporting-error exceptions remain.
+
+Publication comparisons use explicit half-display-unit intervals; counts require equality. Independently frozen full-precision comparisons retain absolute tolerance 0.0001, with 1e-10 for primary and classifier metrics. Additional-regressor intervals are also compared against the independently executed original implementation. Exact Table 5 and permutation comparisons require the pinned Linux environment.
+
+The primary, supplementary and classifier references were copied independently from the supplied study artifact. The earlier additional-regressor reference was generated in scikit-learn 1.9.1, NumPy 2.5.3 and pandas 3.0.5, as confirmed by the author. It was replaced by a separate execution of the original regressor implementation on the immutable dataset in the pinned Linux environment. The source SHA-256, dataset SHA-256 and package versions are recorded in `exploratory/pinned_reference_provenance.json`; the prior reference remains in the revision audit.
+
+This independent original-code execution is separate from the new package's regeneration. Outputs from the new implementation were not promoted to a reference. `PROVENANCE.json` identifies the consulted files without disclosing local paths. The reference figures retain the prior artifact's visual appearance; regenerated figures follow the corrected numerical definitions and need not match pixels or file hashes.

@@ -1,0 +1,5 @@
+* text=auto
+*.csv -text
+*.json -text
+*.zip -text
+*.png -text

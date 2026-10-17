@@ -1,0 +1,33 @@
+{
+  "source": "previous study artifact supplied for read-only consultation",
+  "files": [
+    {
+      "source_file": "src/vale3_gate/evaluation/protocol.py",
+      "sha256": "578d1eb8b3dce56c72fbe32a7cc8a9066bf87dd6b7439e9bf14e65612bb56a14"
+    },
+    {
+      "source_file": "exploratory/extended_regressors.py",
+      "sha256": "3d8f9d80bd5b6fe47424e3e410076e30a9d35f4b4260c6c9c4bb0a1f5b5fcbec"
+    },
+    {
+      "source_file": "exploratory/earlier_pipeline_replication.py",
+      "sha256": "e6fd4aa95ff7264a16d0f1db69a5c4d9e0fa3829b9ea35ea1c69f2c043a7c721"
+    },
+    {
+      "source_file": "exploratory/earlier_pipeline_permutation.py",
+      "sha256": "1bd1038a5af11910ddb1c55db4aadd1500fefabe28864b300a3d17e93d1d06cf"
+    },
+    {
+      "source_file": "data/processed/dataset.csv",
+      "sha256": "ef088f8ff8c1556f1ab3b2c0f2832f87846ebe501e68e68f30950cff8e83ccf1"
+    }
+  ],
+  "reference_values_replaced": true,
+  "replacement_scope": "Only the exploratory regressor reference, after author-confirmed environment correction; primary, supplementary and classifier references preserved.",
+  "superseded_environment": {
+    "scikit-learn": "1.9.1",
+    "numpy": "2.5.3",
+    "pandas": "3.0.5"
+  },
+  "replacement_provenance": "exploratory/pinned_reference_provenance.json"
+}

@@ -1,0 +1,3 @@
+condition,feature,removed_for_shift,n,mae,rmse,r2_os,cw_t,cw_p_one_sided,gate_approved
+Available at decision,peer_miner_return_1m,1,82,0.06573780129842427,0.08518626456829353,-0.019445622902081405,-1.931856121403502,0.9715630215745495,False
+Same month as target (look-ahead),peer_return_same_month_as_target,1,82,0.044682782477263636,0.05726571463015078,0.5393041655520378,5.01501241098808,1.535840557279539e-06,True

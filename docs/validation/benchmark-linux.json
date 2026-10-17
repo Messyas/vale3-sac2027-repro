@@ -1,0 +1,7 @@
+{
+  "exit_code": 0,
+  "elapsed_seconds": 285.440928187,
+  "command": "make all PYTHON=/opt/vale3-repro-env/bin/python",
+  "platform": "Linux",
+  "fresh_recalculation": true
+}

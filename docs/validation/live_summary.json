@@ -1,0 +1,9 @@
+{
+  "status": "complete",
+  "downloaded_sources": 37,
+  "cvm_extracts": 31,
+  "changed_rows": 168,
+  "live_dataset_sha256": "7a2a42ea55c67612e194464323cfdcc969aa903239a46ecedfe57fa6cfb46080",
+  "snapshot_dataset_sha256": "ef088f8ff8c1556f1ab3b2c0f2832f87846ebe501e68e68f30950cff8e83ccf1",
+  "byte_identical_cvm_extracts": 31
+}

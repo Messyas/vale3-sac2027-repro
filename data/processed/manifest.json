@@ -1,0 +1,274 @@
+{
+  "end_year": 2026,
+  "sources": [
+    {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/VALE3.SA?range=20y&interval=1d",
+      "file": "vale.json",
+      "bytes": 529095,
+      "sha256": "4b2b108fecb6e7b561ea818dc14f4db8958e9e3a8154d5c6820d75f328bc5edf",
+      "nonpositive_prices_excluded": []
+    },
+    {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EBVSP?range=20y&interval=1d",
+      "file": "ibovespa.json",
+      "bytes": 303015,
+      "sha256": "44f25e21af03fb1b0016584a2f40a91eff8691e25ba0c7f2489839027cdd775b",
+      "nonpositive_prices_excluded": []
+    },
+    {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/BRL=X?range=20y&interval=1d",
+      "file": "usdbrl.json",
+      "bytes": 545546,
+      "sha256": "5f726ce3aaac638e45428a1ae3fcfddb08b07c43fe39a512c71402867cc25e60",
+      "nonpositive_prices_excluded": []
+    },
+    {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/BHP?range=20y&interval=1d",
+      "file": "bhp.json",
+      "bytes": 552566,
+      "sha256": "f313271d03a605005274996af796ce286d66e0fde67dec9658ff95b18e6864c4",
+      "nonpositive_prices_excluded": []
+    },
+    {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/RIO?range=20y&interval=1d",
+      "file": "rio.json",
+      "bytes": 540933,
+      "sha256": "2aa3a12303cb9aa7c8527351ad64a0a227f90c81ed64d4957edac984d885d409",
+      "nonpositive_prices_excluded": []
+    },
+    {
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=PIORECRUSDM",
+      "file": "iron.csv",
+      "bytes": 12189,
+      "sha256": "94f2e617c942cd5e04b16cc39a4bb3cf2518c101a901fc9e79cd66d3d4848328"
+    },
+    {
+      "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2011.zip",
+      "file": "dfp_cia_aberta_2011.zip",
+      "bytes": 5246,
+      "sha256": "6214ceb438de5398b528ad07e06b119f63e402e0532c68e08c5c01bf70516a31"
+    },
+    {
+      "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/ITR/DADOS/itr_cia_aberta_2011.zip",
+      "file": "itr_cia_aberta_2011.zip",
+      "bytes": 10504,
+      "sha256": "344d3fd799842bf741ec626f0f294c26a0a174a841d0715018f9fc8f8a75a17a"
+    },
+    {
+      "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2012.zip",
+      "file": "dfp_cia_aberta_2012.zip",
+      "bytes": 5201,
+      "sha256": "5957a708fb18df599221b4eeaca70df53ef56badb6119126f34fb2f381210985"
+    },
+    {
+      "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/ITR/DADOS/itr_cia_aberta_2012.zip",
+      "file": "itr_cia_aberta_2012.zip",
+      "bytes": 10244,
+      "sha256": "70ded532afb353c4230bc04c24abfe14a48d151efb122c79e0ba2f5ba3edad87"
+    },
+    {
+      "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2013.zip",
+      "file": "dfp_cia_aberta_2013.zip",
+      "bytes": 5313,
+      "sha256": "da3b6699d0b223825e92000f709251edaad72d7f86edacdffeb7a1084bb147ad"
+    },
+    {
+      "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/ITR/DADOS/itr_cia_aberta_2013.zip",
+      "file": "itr_cia_aberta_2013.zip",
+      "bytes": 10265,
+      "sha256": "e0067616401f649eb57aa03141ca84cadfd70089873c97166e1ee71065ef5e88"
+    },
+    {
+      "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2014.zip",
+      "file": "dfp_cia_aberta_2014.zip",
+      "bytes": 5272,
+      "sha256": "0c77036d24ac8ab69366d1e86434f233e1ef4f877647ca03287145e0a952ee2f"
+    },
+    {
+      "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/ITR/DADOS/itr_cia_aberta_2014.zip",
+      "file": "itr_cia_aberta_2014.zip",
+      "bytes": 10366,
+      "sha256": "64061c92375b7af52d939f403d67e82ecf672f52599337af161720c589ba08b5"
+    },
+    {
+      "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2015.zip",
+      "file": "dfp_cia_aberta_2015.zip",
+      "bytes": 5286,
+      "sha256": "0732a26afbe8a39d40adc6a6d83e09997fa8b4e8f2b3690122cb20d923a579dc"
+    },
+    {
+      "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/ITR/DADOS/itr_cia_aberta_2015.zip",
+      "file": "itr_cia_aberta_2015.zip",
+      "bytes": 10414,
+      "sha256": "6f67bf2666ad3b43321f5e8a6fe6f753edfc986c490f7f9aa4faccfc2a628bba"
+    },
+    {
+      "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2016.zip",
+      "file": "dfp_cia_aberta_2016.zip",
+      "bytes": 5657,
+      "sha256": "eb89a3df049b0591f181ecd01466a7a02b0a2d2995bf94bab3cb461b2289c48d"
+    },
+    {
+      "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/ITR/DADOS/itr_cia_aberta_2016.zip",
+      "file": "itr_cia_aberta_2016.zip",
+      "bytes": 11188,
+      "sha256": "3388929c1a98b0d1d75cd58e42cd04e2f2be214fa89e97f85963cfdf7bf5e09e"
+    },
+    {
+      "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2017.zip",
+      "file": "dfp_cia_aberta_2017.zip",
+      "bytes": 5582,
+      "sha256": "f437eff0cb378884b6eeaa97798b2cb8b5b41aeeab46dc10120a4970612557ff"
+    },
+    {
+      "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/ITR/DADOS/itr_cia_aberta_2017.zip",
+      "file": "itr_cia_aberta_2017.zip",
+      "bytes": 11563,
+      "sha256": "2113f22b3ab98768f666b3222490747c5e72d04982b1a33a9226f2f7edc38db3"
+    },
+    {
+      "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2018.zip",
+      "file": "dfp_cia_aberta_2018.zip",
+      "bytes": 5535,
+      "sha256": "4520734cf1b8c4fb3cac0f17571207807315f8c0bd1829c6681153ef67605dc4"
+    },
+    {
+      "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/ITR/DADOS/itr_cia_aberta_2018.zip",
+      "file": "itr_cia_aberta_2018.zip",
+      "bytes": 11597,
+      "sha256": "5de8ca861f82f445aaf53d1d1e7e3f4717b1157ecabf867f39a992610efbec3d"
+    },
+    {
+      "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2019.zip",
+      "file": "dfp_cia_aberta_2019.zip",
+      "bytes": 5664,
+      "sha256": "d628025cb575534fbfcdfd0375ae194b30974a07c05f63d4d4f99a773f71f306"
+    },
+    {
+      "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/ITR/DADOS/itr_cia_aberta_2019.zip",
+      "file": "itr_cia_aberta_2019.zip",
+      "bytes": 11533,
+      "sha256": "f97cc572c6efd950b83f1debff27acfc36f790dfcaba8ba120ff01e4681cc611"
+    },
+    {
+      "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2020.zip",
+      "file": "dfp_cia_aberta_2020.zip",
+      "bytes": 5703,
+      "sha256": "dda3ecc892eaf073c24b697d684a064d37fc978db6b62ef6c7c788d0e9bf2b1c"
+    },
+    {
+      "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/ITR/DADOS/itr_cia_aberta_2020.zip",
+      "file": "itr_cia_aberta_2020.zip",
+      "bytes": 11962,
+      "sha256": "c715380fa200419bfce816b388153ff394e17003e49a533b08acf83873810a9b"
+    },
+    {
+      "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2021.zip",
+      "file": "dfp_cia_aberta_2021.zip",
+      "bytes": 5667,
+      "sha256": "2059538d9a0e394cee12ec31c0a5dcc90bd3ff35f9be5d3a8297cb5b7fbd33fd"
+    },
+    {
+      "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/ITR/DADOS/itr_cia_aberta_2021.zip",
+      "file": "itr_cia_aberta_2021.zip",
+      "bytes": 11907,
+      "sha256": "876074995b7a2cbd7f73e2f0ed8826f8320104f53d57d597ae115e0f247efcac"
+    },
+    {
+      "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2022.zip",
+      "file": "dfp_cia_aberta_2022.zip",
+      "bytes": 5576,
+      "sha256": "2f964bb587280fda0909c7a566dc9c58c3eb1d25d6a6c54147ce829ae3fc4f09"
+    },
+    {
+      "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/ITR/DADOS/itr_cia_aberta_2022.zip",
+      "file": "itr_cia_aberta_2022.zip",
+      "bytes": 11255,
+      "sha256": "dfdb205dbfc3b3bb01e65aba9903e6bb942afa8a26188e1c4d97a9901ef434f5"
+    },
+    {
+      "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2023.zip",
+      "file": "dfp_cia_aberta_2023.zip",
+      "bytes": 5621,
+      "sha256": "7b7c0a9219ffa61c87898937585468df7bf64cc9de31413c8ed9777bf7bb972c"
+    },
+    {
+      "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/ITR/DADOS/itr_cia_aberta_2023.zip",
+      "file": "itr_cia_aberta_2023.zip",
+      "bytes": 11255,
+      "sha256": "e9193bd866a05743965b9fe7c8eb978162fed84f4fa35368bbfd1e9b2556d9c2"
+    },
+    {
+      "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2024.zip",
+      "file": "dfp_cia_aberta_2024.zip",
+      "bytes": 5681,
+      "sha256": "a548cad9e7101770318132ee3803e4559b1f1a77e9bad38ff7d69f089eeeeac5"
+    },
+    {
+      "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/ITR/DADOS/itr_cia_aberta_2024.zip",
+      "file": "itr_cia_aberta_2024.zip",
+      "bytes": 11225,
+      "sha256": "a07d3f4dccb94ee016c531717cad7c2db1dfc4ac3139e7d3b24b79886d09f877"
+    },
+    {
+      "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2025.zip",
+      "file": "dfp_cia_aberta_2025.zip",
+      "bytes": 5686,
+      "sha256": "d0fdf73349b15797a231dfb96e124060e2ca97aebce478b817de497e70e65337"
+    },
+    {
+      "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/ITR/DADOS/itr_cia_aberta_2025.zip",
+      "file": "itr_cia_aberta_2025.zip",
+      "bytes": 11234,
+      "sha256": "a9c0fd6fe44ca055a3a8cd377b2fafb52b985c210b96992fa8c511244310dbe4"
+    },
+    {
+      "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/ITR/DADOS/itr_cia_aberta_2026.zip",
+      "file": "itr_cia_aberta_2026.zip",
+      "bytes": 8393,
+      "sha256": "4c6bdca319ae1b1fae4e2921834b608df94c8796c9b2bc239ed6d1c2373c4397"
+    }
+  ],
+  "features": {
+    "A": [
+      "iron_return_1m"
+    ],
+    "B": [
+      "iron_return_1m",
+      "iron_return_3m",
+      "ibovespa_return_1m",
+      "usdbrl_return_1m"
+    ],
+    "C": [
+      "iron_return_1m",
+      "iron_return_3m",
+      "ibovespa_return_1m",
+      "usdbrl_return_1m",
+      "vale_return_1m",
+      "vale_return_3m",
+      "vale_volatility_21d"
+    ],
+    "D": [
+      "iron_return_1m",
+      "iron_return_3m",
+      "ibovespa_return_1m",
+      "usdbrl_return_1m",
+      "vale_return_1m",
+      "vale_return_3m",
+      "vale_volatility_21d",
+      "operating_margin_ttm",
+      "cash_flow_to_assets_ttm",
+      "revenue_growth_yoy"
+    ]
+  },
+  "rows": 176,
+  "limitations": [
+    "Exploratory retrospective analysis; no untouched test claim.",
+    "BHP/RIO prior US close is a liquid equity proxy, not real-time iron ore spot.",
+    "Iron current vintage with assumed 60-day publication delay; not point-in-time certified.",
+    "CVM available archive versions only; historical completeness not certified.",
+    "Yahoo adjusted historical prices; corporate actions not independently reconciled.",
+    "Block E deferred: historical operational releases not yet assembled and reconciled."
+  ],
+  "dataset_sha256": "ef088f8ff8c1556f1ab3b2c0f2832f87846ebe501e68e68f30950cff8e83ccf1"
+}

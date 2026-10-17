@@ -1,0 +1,11 @@
+column,changed_rows,maximum_absolute_difference
+bhp_return_1m,138,6.167190753003302e-07
+iron_assumed_available_at,1,
+iron_return_1m,3,0.0
+iron_return_3m,4,0.0
+next_month_return,144,8.03086220191318e-07
+peer_miner_return_1m,162,4.4353973870092656e-07
+rio_return_1m,158,5.257070410935594e-07
+vale_return_1m,145,8.03086220191318e-07
+vale_return_3m,140,5.975739877997488e-07
+vale_volatility_21d,166,1.437773818960264e-07

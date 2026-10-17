@@ -1,0 +1,9 @@
+{
+  "source_sha256": "3d8f9d80bd5b6fe47424e3e410076e30a9d35f4b4260c6c9c4bb0a1f5b5fcbec",
+  "dataset_sha256": "ef088f8ff8c1556f1ab3b2c0f2832f87846ebe501e68e68f30950cff8e83ccf1",
+  "python": "3.12.15",
+  "numpy": "2.3.4",
+  "pandas": "2.3.3",
+  "sklearn": "1.7.2",
+  "scipy": "1.18.1"
+}
