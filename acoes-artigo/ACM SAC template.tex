@@ -1,0 +1,692 @@
+%%
+%% This is file `sample-sigconf-biblatex.tex',
+%% generated with the docstrip utility.
+%%
+%% The original source files were:
+%%
+%% samples.dtx  (with options: `all,proceedings,sigconf-biblatex')
+%% 
+%% IMPORTANT NOTICE:
+%% 
+%% For the copyright see the source file.
+%% 
+%% Any modified versions of this file must be renamed
+%% with new filenames distinct from sample-sigconf-biblatex.tex.
+%% 
+%% For distribution of the original source see the terms
+%% for copying and modification in the file samples.dtx.
+%% 
+%% This generated file may be distributed as long as the
+%% original source files, as listed above, are part of the
+%% same distribution. (The sources need not necessarily be
+%% in the same archive or directory.)
+%%
+%%
+%% Commands for TeXCount
+%TC:macro \cite [option:text,text]
+%TC:macro \citep [option:text,text]
+%TC:macro \citet [option:text,text]
+%TC:envir table 0 1
+%TC:envir table* 0 1
+%TC:envir tabular [ignore] word
+%TC:envir displaymath 0 word
+%TC:envir math 0 word
+%TC:envir comment 0 0
+%%
+%% The first command in your LaTeX source must be the \documentclass
+%% command.
+%%
+%% For submission and review of your manuscript please change the
+%% command to \documentclass[manuscript, screen, review]{acmart}.
+%%
+%% When submitting camera ready or to TAPS, please change the command
+%% to \documentclass[sigconf]{acmart} or whichever template is required
+%% for your publication.
+%%
+%% Camera-ready version (after acceptance):
+%% \documentclass[sigconf,natbib=false]{acmart}
+%%
+%% Blind review version for SAC (authors are hidden automatically):
+\documentclass[sigconf,review,anonymous,nonacm]{acmart}
+\setkeys{acmart.cls}{balance=false}
+
+\settopmatter{printacmref=false} % Remove o bloco de referência da ACM abaixo do abstract
+\setcopyright{none}             % Remove a nota de direitos autorais padrão
+\renewcommand\footnotetextcopyrightpermission[1]{} % Remove o rodapé da conferência na primeira página
+
+
+
+%% Bibliography database embedded so the project does not depend on an external .bib file.
+\begin{filecontents*}[overwrite,nowarn]{references-sac.bib}
+@article{bailey2014,
+  author = {Bailey, David H. and Borwein, Jonathan M. and L{\'o}pez de Prado, Marcos and Zhu, Qiji Jim},
+  title = {Pseudo-Mathematics and Financial Charlatanism: The Effects of Backtest Overfitting on Out-of-Sample Performance},
+  journal = {Notices of the American Mathematical Society}, volume = {61}, number = {5}, pages = {458--471}, year = {2014}}
+@article{bergmeir2012,
+  author = {Bergmeir, Christoph and Ben{\'i}tez, Jos{\'e} M.},
+  title = {On the use of cross-validation for time series predictor evaluation},
+  journal = {Information Sciences}, volume = {191}, pages = {192--213}, year = {2012}}
+@article{breiman2001,
+  author = {Breiman, Leo}, title = {Random Forests},
+  journal = {Machine Learning}, volume = {45}, number = {1}, pages = {5--32}, year = {2001}}
+@book{campbell1997,
+  author = {Campbell, John Y. and Lo, Andrew W. and MacKinlay, A. Craig},
+  title = {The Econometrics of Financial Markets},
+  publisher = {Princeton University Press}, address = {Princeton, NJ}, year = {1997}}
+@article{campbell2008,
+  author = {Campbell, John Y. and Thompson, Samuel B.},
+  title = {Predicting Excess Stock Returns Out of Sample: Can Anything Beat the Historical Average?},
+  journal = {The Review of Financial Studies}, volume = {21}, number = {4}, pages = {1509--1531}, year = {2008}}
+@article{clark2007,
+  author = {Clark, Todd E. and West, Kenneth D.},
+  title = {Approximately normal tests for equal predictive accuracy in nested models},
+  journal = {Journal of Econometrics}, volume = {138}, number = {1}, pages = {291--311}, year = {2007}}
+@article{cont2001,
+  author = {Cont, Rama},
+  title = {Empirical properties of asset returns: stylized facts and statistical issues},
+  journal = {Quantitative Finance}, volume = {1}, number = {2}, pages = {223--236}, year = {2001}}
+@book{cover2006,
+  author = {Cover, Thomas M. and Thomas, Joy A.},
+  title = {Elements of Information Theory}, edition = {2},
+  publisher = {Wiley}, address = {Hoboken, NJ}, year = {2006}}
+@inproceedings{dougherty1995,
+  author = {Dougherty, James and Kohavi, Ron and Sahami, Mehran},
+  title = {Supervised and Unsupervised Discretization of Continuous Features},
+  booktitle = {Proceedings of the 12th International Conference on Machine Learning}, publisher = {Morgan Kaufmann}, address = {San Francisco, CA},
+  pages = {194--202}, year = {1995}}
+@article{estrella1998,
+  author = {Estrella, Arturo and Mishkin, Frederic S.},
+  title = {Predicting {U.S.} Recessions: Financial Variables as Leading Indicators},
+  journal = {The Review of Economics and Statistics}, volume = {80}, number = {1}, pages = {45--61}, year = {1998}}
+@article{fama1965,
+  author = {Fama, Eugene F.},
+  title = {The Behavior of Stock-Market Prices},
+  journal = {The Journal of Business}, volume = {38}, number = {1}, pages = {34--105}, year = {1965}}
+@article{fama1970,
+  author = {Fama, Eugene F.},
+  title = {Efficient Capital Markets: A Review of Theory and Empirical Work},
+  journal = {The Journal of Finance}, volume = {25}, number = {2}, pages = {383--417}, year = {1970}}
+@inproceedings{fayyad1993,
+  author = {Fayyad, Usama M. and Irani, Keki B.},
+  title = {Multi-Interval Discretization of Continuous-Valued Attributes for Classification Learning},
+  booktitle = {Proceedings of the 13th International Joint Conference on Artificial Intelligence}, publisher = {Morgan Kaufmann}, address = {San Mateo, CA},
+  pages = {1022--1027}, year = {1993}}
+@article{gama2014,
+  author = {Gama, Jo{\~a}o and {\v{Z}}liobait{\.e}, Indr{\.e} and Bifet, Albert and Pechenizkiy, Mykola and Bouchachia, Abdelhamid},
+  title = {A Survey on Concept Drift Adaptation},
+  journal = {ACM Computing Surveys}, volume = {46}, number = {4}, pages = {44:1--44:37}, year = {2014}}
+@article{garcia2013,
+  author = {Garc{\'i}a, Salvador and Luengo, Juli{\'a}n and S{\'a}ez, Jos{\'e} Antonio and L{\'o}pez, Victoria and Herrera, Francisco},
+  title = {A Survey of Discretization Techniques: Taxonomy and Empirical Analysis in Supervised Learning},
+  journal = {IEEE Transactions on Knowledge and Data Engineering}, volume = {25}, number = {4}, pages = {734--750}, year = {2013}}
+@article{goyal2024,
+  author = {Goyal, Amit and Welch, Ivo and Zafirov, Athanasse},
+  title = {A Comprehensive 2022 Look at the Empirical Performance of Equity Premium Prediction},
+  journal = {The Review of Financial Studies}, volume = {37}, number = {11}, pages = {3490--3557}, year = {2024}}
+@article{gu2020,
+  author = {Gu, Shihao and Kelly, Bryan and Xiu, Dacheng},
+  title = {Empirical Asset Pricing via Machine Learning},
+  journal = {The Review of Financial Studies}, volume = {33}, number = {5}, pages = {2223--2273}, year = {2020}}
+@article{hamilton1989,
+  author = {Hamilton, James D.},
+  title = {A New Approach to the Economic Analysis of Nonstationary Time Series and the Business Cycle},
+  journal = {Econometrica}, volume = {57}, number = {2}, pages = {357--384}, year = {1989}}
+@article{harvey2016,
+  author = {Harvey, Campbell R. and Liu, Yan and Zhu, Heqing},
+  title = {\ldots and the Cross-Section of Expected Returns},
+  journal = {The Review of Financial Studies}, volume = {29}, number = {1}, pages = {5--68}, year = {2016}}
+@article{hoerl1970,
+  author = {Hoerl, Arthur E. and Kennard, Robert W.},
+  title = {Ridge Regression: Biased Estimation for Nonorthogonal Problems},
+  journal = {Technometrics}, volume = {12}, number = {1}, pages = {55--67}, year = {1970}}
+@article{holm1979,
+  author = {Holm, Sture},
+  title = {A Simple Sequentially Rejective Multiple Test Procedure},
+  journal = {Scandinavian Journal of Statistics}, volume = {6}, number = {2}, pages = {65--70}, year = {1979}}
+@book{hyndman2018,
+  author = {Hyndman, Rob J. and Athanasopoulos, George},
+  title = {Forecasting: Principles and Practice}, edition = {2},
+  publisher = {OTexts}, address = {Melbourne}, year = {2018}}
+@article{jarque1987,
+  author = {Jarque, Carlos M. and Bera, Anil K.},
+  title = {A Test for Normality of Observations and Regression Residuals},
+  journal = {International Statistical Review}, volume = {55}, number = {2}, pages = {163--172}, year = {1987}}
+@article{kaufman2012,
+  author = {Kaufman, Shachar and Rosset, Saharon and Perlich, Claudia and Stitelman, Ori},
+  title = {Leakage in Data Mining: Formulation, Detection, and Avoidance},
+  journal = {ACM Transactions on Knowledge Discovery from Data}, volume = {6}, number = {4}, pages = {15:1--15:21}, year = {2012}}
+@article{liu2002,
+  author = {Liu, Huan and Hussain, Farhad and Tan, Chew Lim and Dash, Manoranjan},
+  title = {Discretization: An Enabling Technique},
+  journal = {Data Mining and Knowledge Discovery}, volume = {6}, number = {4}, pages = {393--423}, year = {2002}}
+@book{lopezdeprado2018,
+  author = {L{\'o}pez de Prado, Marcos},
+  title = {Advances in Financial Machine Learning},
+  publisher = {Wiley}, address = {Hoboken, NJ}, year = {2018}}
+@article{mandelbrot1963,
+  author = {Mandelbrot, Benoit},
+  title = {The Variation of Certain Speculative Prices},
+  journal = {The Journal of Business}, volume = {36}, number = {4}, pages = {394--419}, year = {1963}}
+@article{massey1951,
+  author = {Massey, Frank J.},
+  title = {The {K}olmogorov--{S}mirnov Test for Goodness of Fit},
+  journal = {Journal of the American Statistical Association}, volume = {46}, number = {253}, pages = {68--78}, year = {1951}}
+@article{mckelvey1975,
+  author = {McKelvey, Richard D. and Zavoina, William},
+  title = {A Statistical Model for the Analysis of Ordinal Level Dependent Variables},
+  journal = {The Journal of Mathematical Sociology}, volume = {4}, number = {1}, pages = {103--120}, year = {1975}}
+@article{neweywest1987,
+  author = {Newey, Whitney K. and West, Kenneth D.},
+  title = {A Simple, Positive Semi-Definite, Heteroskedasticity and Autocorrelation Consistent Covariance Matrix},
+  journal = {Econometrica}, volume = {55}, number = {3}, pages = {703--708}, year = {1987}}
+@phdthesis{palhares2021,
+  author = {Palhares J{\'u}nior, Eduardo},
+  title = {Sistemas especialistas aplicados na an{\'a}lise de ciclos de mercado: um estudo comparativo utilizando indicadores antecedentes para classifica{\c{c}}{\~a}o das fases do ciclo econ{\^o}mico brasileiro},
+  school = {Escola Polit{\'e}cnica, Universidade de S{\~a}o Paulo}, address = {S{\~a}o Paulo}, year = {2021}}
+@misc{palhares2025,
+  author = {Palhares J{\'u}nior, Eduardo and Penachi, Rian and Souza, Adriano Honorato de and Silva, Nivaldo Rodrigues e and Souza, Wenndisson da Silva and Cardoso, Edgard Gon{\c{c}}alves},
+  title = {The effect of discretization on classification: a comparative study of machine learning methods applied to unusual discretization intervals for the characterization and prediction of economic variables},
+  howpublished = {Paper presented at III Confer{\^e}ncia Internacional de Pol{\'i}ticas P{\'u}blicas e Ci{\^e}ncia de Dados (Territ{\'o}rios Inteligentes)},
+  note = {Aveiro, Portugal}, year = {2025}}
+@article{palhares2026,
+  author = {Palhares J{\'u}nior, Eduardo and Araujo, Antonio Marcos Teixeira de and Souza, Adriano Honorato de and Silva, Noam Gadelha da and Souza, Wenndisson da Silva},
+  title = {Ensemble of machine learning applied to economic cycles analysis: a comparative study using antecedent macroeconomic indicators for {B}razilian {GDP} prediction classification},
+  journal = {Revista Brasileira de Planejamento e Desenvolvimento}, volume = {15}, number = {1}, pages = {24--48}, year = {2026}}
+@article{pedregosa2011,
+  author = {Pedregosa, Fabian and others},
+  title = {Scikit-learn: Machine Learning in {P}ython},
+  journal = {Journal of Machine Learning Research}, volume = {12}, pages = {2825--2830}, year = {2011}}
+@incollection{politis1992,
+  author = {Politis, Dimitris N. and Romano, Joseph P.},
+  title = {A Circular Block-Resampling Procedure for Stationary Data},
+  booktitle = {Exploring the Limits of Bootstrap}, editor = {LePage, Raoul and Billard, Lynne},
+  publisher = {Wiley}, address = {New York}, pages = {263--270}, year = {1992}}
+@article{rapach2010,
+  author = {Rapach, David E. and Strauss, Jack K. and Zhou, Guofu},
+  title = {Out-of-Sample Equity Premium Prediction: Combination Forecasts and Links to the Real Economy},
+  journal = {The Review of Financial Studies}, volume = {23}, number = {2}, pages = {821--862}, year = {2010}}
+@inproceedings{sculley2015,
+  author = {Sculley, D. and others},
+  title = {Hidden Technical Debt in Machine Learning Systems},
+  booktitle = {Advances in Neural Information Processing Systems 28}, publisher = {Curran Associates}, address = {Red Hook, NY},
+  pages = {2503--2511}, year = {2015}}
+@article{shapiro1965,
+  author = {Shapiro, Samuel S. and Wilk, Martin B.},
+  title = {An Analysis of Variance Test for Normality (Complete Samples)},
+  journal = {Biometrika}, volume = {52}, number = {3--4}, pages = {591--611}, year = {1965}}
+@article{sokolova2009,
+  author = {Sokolova, Marina and Lapalme, Guy},
+  title = {A Systematic Analysis of Performance Measures for Classification Tasks},
+  journal = {Information Processing \& Management}, volume = {45}, number = {4}, pages = {427--437}, year = {2009}}
+@article{welch2008,
+  author = {Welch, Ivo and Goyal, Amit},
+  title = {A Comprehensive Look at the Empirical Performance of Equity Premium Prediction},
+  journal = {The Review of Financial Studies}, volume = {21}, number = {4}, pages = {1455--1508}, year = {2008}}
+@article{wilson1927,
+  author = {Wilson, Edwin B.},
+  title = {Probable Inference, the Law of Succession, and Statistical Inference},
+  journal = {Journal of the American Statistical Association}, volume = {22}, number = {158}, pages = {209--212}, year = {1927}}
+@article{zaharia2018,
+  author = {Zaharia, Matei and others},
+  title = {Accelerating the Machine Learning Lifecycle with {MLflow}},
+  journal = {IEEE Data Engineering Bulletin}, volume = {41}, number = {4}, pages = {39--45}, year = {2018}}
+\end{filecontents*}
+%%
+%% \BibTeX command to typeset BibTeX logo in the docs
+\AtBeginDocument{%
+  \providecommand\BibTeX{{%
+    Bib\TeX}}}
+
+%% Rights management information.  This information is sent to you
+%% when you complete the rights form.  These commands have SAMPLE
+%% values in them; it is your responsibility as an author to replace
+%% the commands and values with those provided to you when you
+%% complete the rights form.
+
+% \setcopyright{acmlicensed}
+%\setcopyright{cc}
+%\setcctype[4.0]{by}
+
+% \copyrightyear{2027}
+% \acmYear{2027}
+% \acmDOI{XXXXXXX.XXXXXXX}
+% \acmConference[SAC'27]{The 42nd ACM/SIGAPP Symposium on Applied Computing}{April 5--9, 2027}{Gwangju, South Korea}
+% \acmISBN{979-X-XXXX-XXXX-X/27/04}
+
+
+\title{From Fixed Rules to Machine Learning: Out-of-Sample Evaluation and Model Promotion in a Financial Decision-Support Bot}
+
+% \author{Messyas Gois Fran\c{c}a}
+% \email{messyasgoisfranca@gmail.com}
+% \affiliation{%
+%   \institution{Instituto Federal do Amazonas, Campus Manaus Centro}
+%   \city{Manaus}
+%   \state{Amazonas}
+%   \country{Brazil}
+% }
+
+% \author{Eduardo Palhares J\'unior}
+% \email{eduardo.palharesjr@ifam.edu.br}
+% \affiliation{%
+%   \institution{Instituto Federal do Amazonas, Campus Distrito Industrial}
+%   \city{Manaus}
+%   \state{Amazonas}
+%   \country{Brazil}
+% }
+
+% \author{Anderson Gadelha Fontoura}
+% \email{anderson.fontoura@ifam.edu.br}
+% \affiliation{%
+%   \institution{Mechatronics Engineering, Universidade Estadual do Amazonas}
+%   \city{Manaus}
+%   \state{Amazonas}
+%   \country{Brazil}
+% }
+
+
+\begin{abstract}
+This paper evaluates a market monitoring bot whose machine learning model may drive decisions only after passing a promotion gate. The target is VALE3's next-month return, converted to down, sideways and up by Gaussian quantile cutoffs at $\pm 0.6745$ training standard deviations, a scheme derived from earlier work on the discretization of economic variables. We formalize this discretization, justify the Gaussian reference by aggregation, estimation efficiency and maximum entropy arguments, and check it against the empirical return distribution. An expanding-window evaluation uses only data available at each decision date and compares forecasts with the historical mean. Four prespecified configurations combine Ridge or Random Forest with the prior-month return of BHP and Rio Tinto, alone or with three accounting ratios. None beat the historical mean. Across 82 retrospective months from 2019 to 2025, out-of-sample $R^2$ ranged from $-1.9\%$ to $-22.0\%$, no Clark--West test was significant, and 76 to 82 of the 82 forecasts fell in the sideways class, as the Gaussian scheme predicts for low-variance forecasts. Eight months of 2026 showed the same pattern. Five further regressors from the model families of the earlier studies also failed to beat the historical mean. An exploratory replication of the earlier pipeline, which discretizes every variable and trains seven classifiers directly on the classes, found no combination that beat a majority-class forecast after accounting for the search over 42 combinations. The peer return is correlated with VALE3 in the same month but not in the following month. Substituting the target month's peer return, which was unavailable at the decision, raises out-of-sample $R^2$ to 53.9\% and would falsely pass the gate. A simulation gives 3.4\% approval without signal and 13.8\% at a true $R^2$ of 1\%. The current gate rejects the candidate, so the bot recommends waiting and executes no orders.
+\end{abstract}
+
+\begin{CCSXML}
+<ccs2012>
+  <concept><concept_id>10010147.10010257.10010293.10010294</concept_id><concept_desc>Computing methodologies~Machine learning</concept_desc><concept_significance>500</concept_significance></concept>
+  <concept><concept_id>10010405.10010455</concept_id><concept_desc>Applied computing~Economics</concept_desc><concept_significance>300</concept_significance></concept>
+  <concept><concept_id>10002951.10003227.10003351</concept_id><concept_desc>Information systems~Decision support systems</concept_desc><concept_significance>300</concept_significance></concept>
+</ccs2012>
+\end{CCSXML}
+
+\ccsdesc[500]{Computing methodologies~Machine learning}
+\ccsdesc[300]{Applied computing~Economics}
+\ccsdesc[300]{Information systems~Decision support systems}
+\keywords{Machine learning, RPA, time series, MLOps, out-of-sample evaluation, discretization, stock return prediction}
+
+\begin{document}
+\raggedbottom\relax
+\setlength{\emergencystretch}{1em}
+\maketitle
+
+\section{Introduction}
+Automation systems based on fixed rules are common in repetitive tasks in the financial market, but they carry a structural limitation. An if/else rule decides the same way regardless of how the economic scenario changes. Replacing that rule with a model that learns from historical data is a natural step, and this work documents that transition in a stock scraping and monitoring bot. Instead of comparing the price against predefined thresholds, the bot was redesigned to classify the expected monthly trend of the stock as down, sideways or up and to map that class to an action, which is to sell, wait or buy.
+
+The stock chosen as the target was VALE3, Vale's common share. Vale is the largest iron ore producer in Brazil and one of the largest in the world, and its share price is exposed to the international iron ore cycle and to the real--dollar exchange rate. The global miners BHP and Rio Tinto share the same exposure, and their shares, traded in New York, summarize every day how the market prices the iron ore sector.
+
+Predicting monthly returns is known to be difficult~\cite{fama1970,cont2001,welch2008}. For a single stock with a little over a decade of monthly data, a predictive gain of the size reported in the literature cannot be distinguished from noise. This changes the question that matters for an automated system. A model that drives buy and sell decisions must first show that it is better than a trivial forecast, and if it is not, the system should not act on it. An earlier version of this bot selected a model by macro F1 on a pooled panel of six mining and steel companies, using a monthly iron ore series whose publication timing could not be audited. That evaluation did not compare the model with the historical mean, and its dataset could not be rebuilt, so its results are not reported here.
+
+The three-class target follows a line of work on the discretization of economic variables~\cite{palhares2021,palhares2026,palhares2025}, in which class limits are placed at quantiles of a Gaussian distribution. Those studies showed that the position of the limits strongly affects classification results but did not state the probabilistic model behind them in a form that can be checked against data. This paper does that for the scheme it uses.
+
+The contributions are as follows. First, we formalize the Gaussian quantile discretization, derive the class probabilities of the schemes used in the earlier studies, and justify the Gaussian reference for monthly returns, checking it against the empirical VALE3 distribution. Second, we evaluate, with a protocol fixed before execution and using only information available at each decision date, whether economically motivated features improve the forecast of VALE3's next-month return over the historical mean. Third, we integrate that evaluation into the system as a promotion gate, so that the bot only acts on a model that passed it, and we measure how often the gate approves models of known strength. Finally, in exploratory analyses, we compare the proposed pipeline with the earlier one and with further model families. The paper documents the traceable integration of the model, the evaluation and the decision, and it does not propose a profitable strategy.
+
+Section~\ref{sec:background} reviews related work. Section~\ref{sec:discretization} describes the data and the discretization model. Section~\ref{sec:protocol} presents the evaluation protocol and the system. Section~\ref{sec:results} reports the results, and Section~\ref{sec:final} concludes.
+
+\section{Background and Related Work}
+\label{sec:background}
+
+\subsection{Predictability of Monthly Returns}
+The efficient market hypothesis states that prices already reflect available information, so future returns should be close to unpredictable~\cite{fama1970}. Early studies of stock prices found returns close to a random walk, with distributions that have more mass in the center and in the tails than a Gaussian~\cite{mandelbrot1963,fama1965}. Low autocorrelation, heavy tails and aggregational Gaussianity, the tendency of returns to look more normal as the time scale grows, are among the stylized facts of financial series~\cite{cont2001,campbell1997}. For this reason, forecasting models usually target returns, which are close to stationary, instead of price levels~\cite{hyndman2018}.
+
+For the aggregate equity premium, Welch and Goyal~\cite{welch2008} showed that most predictors proposed in the literature fail to beat the historical mean out of sample, and an update with data to 2021 reached the same conclusion~\cite{goyal2024}. Campbell and Thompson~\cite{campbell2008} showed that even successful predictors reach out-of-sample $R^2$ values of a few tenths of a percent per month, and forecast combination makes these gains more consistent, although they remain small~\cite{rapach2010}. Machine learning models applied to thousands of stocks report monthly out-of-sample $R^2$ of about 0.4\% to 1\%~\cite{gu2020}. Because many predictors have been tried on the same data, apparent gains must clear stricter significance thresholds~\cite{harvey2016}, and backtests selected among many configurations overstate future performance~\cite{bailey2014}.
+
+\subsection{Discretization of Continuous Targets}
+Discretization maps a continuous variable to a finite set of intervals. It is unsupervised when the limits ignore the class, as in equal-width or equal-frequency binning, and supervised when the limits are chosen to separate a known class, as in entropy-based methods~\cite{dougherty1995,fayyad1993}. Surveys show that the choice of method changes both accuracy and interpretability~\cite{liu2002,garcia2013}. When the variable being discretized is the target, the limits define the classification problem itself, so they cannot be tuned on the outcome without circularity.
+
+In economics, discrete states are usually linked to a latent continuous variable. Regime-switching models treat expansion and recession as hidden states of the growth rate~\cite{hamilton1989}, and probit models predict recessions through the Gaussian distribution function of a linear index~\cite{estrella1998}. The ordered probit generalizes this to several ordered classes defined by thresholds on a latent Gaussian variable~\cite{mckelvey1975}. The scheme used here has the same structure, with thresholds fixed by Gaussian quantiles.
+
+Palhares J{\'u}nior~\cite{palhares2021} classified phases of the Brazilian economic cycle from leading indicators using a binary discretization by the sign of the change and three-class and five-class discretizations based on the mean and standard deviation, and found that the discretization had a decisive effect on the results. A later study~\cite{palhares2026} confirmed that five-class schemes with very rare extreme classes caused convergence problems and adopted limits that leave 50\% of the data in the central class. Palhares J{\'u}nior et al.~\cite{palhares2025} compared symmetric and hybrid schemes for monthly GDP growth and found that the three-class schemes were the most stable, while five-class hybrids degraded in the rare classes. The present work adopts the three-class scheme with a 50\% central class from that line and states its probabilistic basis explicitly.
+
+\subsection{Leakage, Evaluation and Model Governance}
+Time-ordered evaluation is required for forecasting models because random cross-validation can use future observations to predict past ones~\cite{bergmeir2012}. More generally, leakage occurs when a feature contains information that would not be available when the prediction is made~\cite{kaufman2012}, and it is a common cause of financial backtests that fail in production~\cite{lopezdeprado2018}. In deployed systems, the model is a small part of a larger pipeline whose data dependencies and feedback loops create technical debt~\cite{sculley2015}. Experiment tracking and model registries such as MLflow record which model is in production and why~\cite{zaharia2018}, and concept drift detection decides when a model must be revised~\cite{gama2014}. The promotion gate proposed here combines these elements with a statistical test of predictive accuracy.
+
+\section{Data and Target Discretization}
+\label{sec:discretization}
+This section describes the data, the rule that controls when each value may be used, and the discretization that turns the forecast return into a class.
+
+\subsection{Data Collection and Engineering}
+Raw data are collected by an automation bot and stored with origin, date and hash. Prices of VALE3, Ibovespa, the USD/BRL exchange rate and the ADRs of BHP and Rio Tinto come from Yahoo Finance as adjusted daily closes, so that returns include dividends. Accounting data come from the quarterly and annual consolidated statements that Vale files with the Brazilian Securities Commission, CVM.
+
+The monthly dataset has one row per decision month, from January 2012 to August 2026. The decision date is the last B3 trading session of the month, and the target is the VALE3 return from that close to the close of the last session of the following month. A value may only appear in a row if it was public at that row's decision date. Table~\ref{tab:variables} shows how this rule was applied to each variable.
+
+\begin{table}
+  \caption{Variables and the date at which each value is available.}
+  \label{tab:variables}
+  \small
+  \begin{tabular}{@{}p{0.27\columnwidth}p{0.34\columnwidth}p{0.27\columnwidth}@{}}
+    \toprule
+    Variable & Definition & Available at \\
+    \midrule
+    Peer miner return & Average monthly return of the US-listed BHP and RIO & Last US close before the B3 decision date \\
+    Operating margin & Operating income / revenue, trailing 12 months & Day after the CVM filing was received \\
+    Cash flow to assets & 12-month operating cash flow / total assets & Day after the CVM filing was received \\
+    Revenue growth & 12-month revenue / previous 12-month revenue $-1$ & Day after the CVM filing was received \\
+    Target & VALE3 return to the next month-end close & Only after the next month-end close \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Twelve-month figures are computed as the year-to-date value plus the previous annual value minus the previous year-to-date value. When the most recent filing does not allow this calculation, the last complete quarter is used and its age is recorded. The median age of the accounting information at the decision date was 88 days. The monthly IMF iron ore series published by FRED was kept only as a diagnostic, because it is a monthly average subject to revision and its past publication dates could not be reconstructed. Rows without the target or without all features were removed, leaving 162 complete months from March 2013 to August 2026, and all four configurations were evaluated on exactly the same months.
+
+\subsection{Discretization Model}
+Let $r_{t+1}$ be the return of the month that follows decision date $t$, and let $\mathcal{T}_t$ be the set of returns whose month had already closed at $t$. The training mean and standard deviation are
+\begin{equation}
+  \hat{\mu}_t = \frac{1}{|\mathcal{T}_t|}\sum_{r \in \mathcal{T}_t} r, \qquad
+  \hat{\sigma}_t = \Big(\frac{1}{|\mathcal{T}_t|-1}\sum_{r \in \mathcal{T}_t} (r-\hat{\mu}_t)^2\Big)^{1/2}.
+\end{equation}
+A $K$-class discretization is defined by ordered cut points $-\infty = c_0 < c_1 < \dots < c_K = +\infty$ in units of $\hat{\sigma}_t$. A return $r$ is assigned to class
+\begin{equation}
+  D_t(r) = k \quad \text{if} \quad c_{k-1} < \frac{r - \hat{\mu}_t}{\hat{\sigma}_t} \le c_k, \qquad k = 1,\dots,K.
+  \label{eq:disc}
+\end{equation}
+If the standardized return follows a standard Gaussian with distribution function $\Phi$, the probability of class $k$ is
+\begin{equation}
+  \pi_k = \Phi(c_k) - \Phi(c_{k-1}),
+  \label{eq:probs}
+\end{equation}
+and, conversely, target proportions $\pi_1,\dots,\pi_K$ define the cut points through the quantile function
+\begin{equation}
+  c_k = \Phi^{-1}\Big(\sum_{j=1}^{k}\pi_j\Big).
+  \label{eq:quantile}
+\end{equation}
+For three symmetric classes with a 50\% central class, $\pi_1 = \pi_3 = 0.25$ and $\pi_2 = 0.50$, and Equation~\ref{eq:quantile} gives $c_2 = -c_1 = \Phi^{-1}(0.75) = 0.6745$. Table~\ref{tab:schemes} applies Equation~\ref{eq:probs} to the schemes tested in the earlier studies. Limits at one standard deviation leave 68.3\% of the data in the central class, and limits at two standard deviations leave only 2.3\% in each extreme class, which explains the convergence problems reported for five-class schemes~\cite{palhares2021,palhares2026}.
+
+\begin{table}
+  \caption{Discretization schemes and their class probabilities under a Gaussian reference.}
+  \label{tab:schemes}
+  \small
+  \begin{tabular}{lll}
+    \toprule
+    Cut points $c_k$ & Class probabilities (\%) & Used in \\
+    \midrule
+    $\pm 1$                  & 15.9 / 68.3 / 15.9           & \cite{palhares2021,palhares2026} \\
+    $\pm 0.6745$             & 25 / 50 / 25                 & \cite{palhares2025}, this work \\
+    $\pm 1, \pm 2$           & 2.3 / 13.6 / 68.3 / 13.6 / 2.3 & \cite{palhares2021,palhares2026} \\
+    $\pm 0.6745, \pm 1.6449$ & 5 / 20 / 50 / 20 / 5         & \cite{palhares2021,palhares2026,palhares2025} \\
+    $\pm 1, \pm 1.6449$      & 5 / 10.9 / 68.3 / 10.9 / 5   & \cite{palhares2025} \\
+    $\pm 0.6745, \pm 2$      & 2.3 / 22.7 / 50 / 22.7 / 2.3 & \cite{palhares2025} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+The model predicts the continuous return $\hat{r}_{t+1}$, and its class is $D_t(\hat{r}_{t+1})$, with the same $\hat{\mu}_t$, $\hat{\sigma}_t$ and cut points used for the observed return. As in the ordered probit~\cite{mckelvey1975}, a latent continuous variable is mapped to ordered classes by fixed thresholds. Here the thresholds are taken from the marginal distribution of the target, while the ordered probit estimates them by maximum likelihood. The scheme was fixed before execution and was not adjusted after the results were known.
+
+\subsection{Choice of the Gaussian Reference}
+Four arguments support the Gaussian reference for monthly returns. First, a monthly log return is the sum of about 21 daily log returns. Under weak dependence, the central limit theorem pulls the monthly distribution toward the Gaussian, which is the aggregational Gaussianity observed in financial data~\cite{cont2001,campbell1997}.
+
+Second, the Gaussian cut point $\hat{\mu}_t + z_p\hat{\sigma}_t$ estimates the $p$-quantile with fewer observations than the empirical quantile. If returns are Gaussian with variance $\sigma^2$, the asymptotic variances of the two estimators are
+\begin{equation}
+  \mathrm{Var}\big(\hat{\mu} + z_p\hat{\sigma}\big) \approx \frac{\sigma^2}{n}\Big(1 + \frac{z_p^2}{2}\Big), \qquad
+  \mathrm{Var}\big(\hat{q}_p\big) \approx \frac{p(1-p)}{n\,f(q_p)^2},
+\end{equation}
+where $f$ is the density at the quantile $q_p$. For $p = 0.75$, $z_p = 0.6745$ and $f(q_p) = 0.3178/\sigma$, which gives $1.23\,\sigma^2/n$ for the Gaussian cut point and $1.86\,\sigma^2/n$ for the empirical quartile. The empirical limit therefore has about 51\% more variance. With the minimum training window of 72 months, the standard error of the limit is $0.13\sigma$ instead of $0.16\sigma$, which matters because the limits are re-estimated at every decision.
+
+Third, among all distributions with a given mean and variance, the Gaussian has maximum entropy~\cite{cover2006}. When only the first two moments are estimated, it is the reference that adds the least information beyond them. Fourth, the Gaussian link is the basis of the probit models used for economic states~\cite{estrella1998,mckelvey1975} and of the earlier studies of this line~\cite{palhares2021,palhares2025}, so the class proportions remain comparable across them.
+
+The Gaussian is used only to place the limits. Over the 176 monthly returns from 2012 to 2026, the skewness is 0.48 and the excess kurtosis is 0.94. The Jarque--Bera test~\cite{jarque1987} gives a statistic of 13.2 with $p = 0.001$, and the Shapiro--Wilk test~\cite{shapiro1965} gives $W = 0.971$ with $p < 0.001$, so exact normality is rejected, as expected from heavy tails~\cite{mandelbrot1963}. Figure~\ref{fig:discretization} illustrates the Gaussian reference used to place the limits. The central class holds 54.5\% of the months, 96 of 176, against 50\% expected, and a two-sided binomial test gives $p = 0.26$. A Student $t$ distribution fitted to the same data has about six degrees of freedom and places 55.9\% of its mass within $\pm 0.6745$ of its own standard deviation, close to the observed value. Heavy tails move a few percentage points of mass to the center, and the 25/50/25 target remains a fair description of the realized classes.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{fig02_discretization_wide.png}
+  \caption{Three-class Gaussian discretization at $\pm 0.6745\sigma$. Adapted from~\cite{palhares2025}.}
+  \Description{A normal density split at minus and plus 0.6745 standard deviations into down 25 percent in orange, sideways 50 percent in gray and up 25 percent in blue.}
+  \label{fig:discretization}
+\end{figure*}
+
+\section{Evaluation Protocol and Promotion Gate}
+\label{sec:protocol}
+Figure~\ref{fig:architecture} presents the architecture of the system in eight layers, namely data sources, collection, data engineering, training, promotion gate, prediction API, decision bot and dashboard, plus a drift monitoring loop that triggers retraining. Every retrained model passes through the gate again.
+
+\subsection{Models and Training Window}
+The protocol was written and versioned before the evaluation was run, and it was executed once. Two blocks of features were defined. Block P contains only the peer miners' return, and block PF adds the three accounting ratios of Table~\ref{tab:variables}. Each block was combined with two regressors implemented in scikit-learn~\cite{pedregosa2011}. The first is Ridge regression~\cite{hoerl1970} with $\alpha = 1$ and standardized inputs, and the second is a Random Forest~\cite{breiman2001} with 300 trees, maximum depth 4, minimum leaf size 5 and a fixed seed. No hyperparameter was chosen using the evaluation months.
+
+Training uses an expanding window, following the time-ordered evaluation recommended for forecasting models~\cite{bergmeir2012}. At each decision date the models are refitted using only the months whose target was already known at that date, and the first forecast is made when 72 such months are available. The benchmark is the historical mean $\bar{y}_t = \hat{\mu}_t$ of the target in the same training window.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\linewidth]{fig01_architecture_column.png}
+  \caption{Architecture of the solution with the promotion gate between training and production.}
+  \Description{Eight boxes in two columns and four rows. The left column goes down from data sources (Yahoo Finance prices and CVM filings) to collection, data engineering and training. An arrow goes right from training to the promotion gate, highlighted in orange, which requires a positive out-of-sample R squared and a Clark-West p-value below 0.05 before MLflow promotion. The right column goes up from the gate to the prediction API, the decision bot and the dashboard. A dashed orange line from the dashboard back to training represents drift monitoring followed by gated retraining.}
+  \label{fig:architecture}
+\end{figure}
+
+
+\subsection{Metrics and Statistical Tests}
+The primary metric is the out-of-sample $R^2$ of Campbell and Thompson~\cite{campbell2008},
+\begin{equation}
+  R^2_{\mathrm{OS}} = 1 - \frac{\sum_t (y_t - \hat{y}_t)^2}{\sum_t (y_t - \bar{y}_t)^2},
+\end{equation}
+where $y_t$ is the realized return, $\hat{y}_t$ the model forecast and $\bar{y}_t$ the historical mean available at decision $t$. A positive value means that the model's squared error is smaller than that of the historical mean. Because the benchmark is nested in the model, predictive significance is assessed with the Clark--West test~\cite{clark2007}, which adjusts the loss difference for the noise added by estimating parameters that are zero under the null:
+\begin{equation}
+  f_t = (y_t - \bar{y}_t)^2 - \big[(y_t - \hat{y}_t)^2 - (\bar{y}_t - \hat{y}_t)^2\big], \qquad
+  \mathrm{CW} = \frac{\sqrt{T}\,\bar{f}}{\hat{\omega}},
+\end{equation}
+where $\bar{f}$ is the mean of $f_t$ over the $T$ forecasts and $\hat{\omega}^2$ is the Newey--West estimate of its long-run variance with three lags~\cite{neweywest1987}. The test is one-sided, where the raw asymptotic p-value ($p_{\mathrm{CW}}$) is obtained by comparing the $\mathrm{CW}$ statistic against a Student $t$ distribution with $T-1$ degrees of freedom. 
+
+To control the family-wise error rate across multiple comparisons, the raw p-values from the four candidate configurations are simultaneously adjusted using the step-down Holm method~\cite{holm1979}, yielding the adjusted significance indicator:
+\begin{equation}
+  p_{\mathrm{Holm}} = \min\big(1, \, \max_{j \le i} \, \{ (M - j + 1) \cdot p_{(j)} \} \big),
+\end{equation}
+where $p_{(1)} \le p_{(2)} \le \dots \le p_{(M)}$ represent the ordered raw p-values, and $M = 4$ denotes the total number of evaluated configurations. In parallel, a 95\% confidence interval for $R^2_{\mathrm{OS}}$ is obtained via a circular block bootstrap~\cite{politis1992} using a block length of six months and 10,000 resamples.
+
+MAE, RMSE, macro F1, and class confusion matrices are reported as secondary measures. Macro F1 averages the F1-score of each class with equal weight; thus, a baseline model that consistently predicts the majority class receives a low score despite achieving high nominal accuracy~\cite{sokolova2009}. The strict operational criterion fixed \emph{a priori} for a model configuration to be promoted as active in production required both a positive out-of-sample performance ($R^2_{\mathrm{OS}} > 0$) and a Holm-adjusted significance level below the threshold ($p_{\mathrm{Holm}} < 0.05$).
+
+The forecasts for decisions up to December 2025 form the retrospective evaluation, with 82 months from March 2019 to December 2025. The eight decisions from January to August 2026 form a short chronological check. Neither period is a fully independent test, because an earlier exploratory comparison had inspected part of the same months, using the lagged iron ore series and four cumulative feature blocks. In that exploration no block beat the historical mean in squared error, and a Ridge model with lagged iron ore reached a positive $R^2_{\mathrm{OS}}$ of about 2.8\% only after several configurations had been tried, so it is not treated as evidence~\cite{bailey2014}. With 82 observations, a two-sided test at $\alpha = 0.0125$ with 80\% power would detect a correlation of about $|r| = 0.36$, far above what the literature leads one to expect for monthly returns.
+
+
+%\subsection{Decision System and Promotion Gate}
+%After training, the candidate model is evaluated by the promotion gate, which repeats the protocol above with the same expanding window and benchmark. The gate decision is
+%\begin{equation}
+%  G = \mathbb{1}\big[R^2_{\mathrm{OS}} > 0\big]\cdot\mathbb{1}\big[p_{\mathrm{CW}} < 0.05\big],
+%\end{equation}
+%and the model is registered in MLflow~\cite{zaharia2018} under the production alias only if $G = 1$. Every training run, approved or not, is logged with its metrics and a tag indicating the gate result.
+
+\subsection{Decision System and Promotion Gate}
+After training, the candidate model is evaluated by the promotion
+gate, which repeats the protocol above with the same expanding
+window and benchmark. The gate decision indicator $G \in \{0,1\}$ is defined as:
+\begin{equation}
+  G = \mathbb{I}\big[R^2_{\mathrm{OS}} > 0\big] \cdot \mathbb{I}\big[p_{\mathrm{Holm}} < 0.05\big],
+\end{equation}
+where $\mathbb{I}[\cdot]$ denotes the indicator function, and the model is registered in MLflow~\cite{zaharia2018} under the production alias only if $G = 1$. Every training run, approved or not, is logged with its respective metrics and a tag indicating the gate result.
+
+
+The prediction API, built with FastAPI, returns the class and the expected return when an approved model exists. Otherwise it returns the mode \emph{no signal}, the reason and the gate metrics. The decision bot maps up to buy, down to sell and sideways to wait, and maps the \emph{no signal} mode to wait regardless of any other input. The decision is sent as a Telegram alert and published to the dashboard through Server-Sent Events. The system is a decision and alert mechanism and does not send orders to a broker.
+
+\subsection{Monitoring and MLOps}
+Drift monitoring compares the distribution of the production feature in two adjacent six-month windows with the Kolmogorov--Smirnov test~\cite{massey1951}. When drift is detected~\cite{gama2014}, the system retrains the model, and the new candidate goes through the same gate before it can replace the current one. Code, configuration, data hashes and gate results are versioned. The gate is covered by automated tests that require it to reproduce the retrospective $R^2_{\mathrm{OS}}$ of the frozen study, approve a synthetic series with a strong signal, reject pure noise, never use a target that was unknown at the decision date, and keep the API in \emph{no signal} mode when no model is approved.
+
+\section{Results and Discussion}
+\label{sec:results}
+
+\subsection{Data Description}
+Figure~\ref{fig:series} shows the VALE3 total-return index and its monthly returns. The monthly return has a mean of 1.3\% and a standard deviation of 10.1\%, and its first-order autocorrelation is 0.04, in line with the weak form of market efficiency. The price level has a persistent trend while the return oscillates around a stable mean, so the model targets the return.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{fig03_vale3_series.png}
+  \caption{VALE3 total-return index and monthly return, 2012--2026.}
+  \Description{Two stacked panels sharing a time axis from 2012 to 2026. The top panel shows the total-return index on a log scale falling to about 30 in early 2016, rising to about 400 in 2021 and ending near 470 in 2026. The bottom panel shows monthly returns as blue bars for gains and orange bars for losses, mostly between minus 15 and plus 15 percent, with the largest moves near plus or minus 30 percent in 2015 and 2016.}
+  \label{fig:series}
+\end{figure}
+
+Applied to the whole sample, the discretization produced 25.0\% down, 54.5\% sideways and 20.5\% up months. In the 82 retrospective months, with limits computed from each training window, there were 15 down, 54 sideways and 13 up months. A forecast that always says sideways would have a macro F1 of 0.265 in that period.
+
+
+
+
+\subsection{Same-Month and Next-Month Association}
+Figure~\ref{fig:correlations} explains much of what follows. The peer miners' return has a correlation of 0.743 with the VALE3 return in the same month, which confirms the economic link between them, and a correlation of $-0.010$ with the VALE3 return in the following month. The lagged IMF iron ore series has a correlation of $-0.113$ with the next-month return. With 176 observations, the approximate 95\% band for zero correlation is $\pm 1.96/\sqrt{176} = \pm 0.148$, so only the same-month correlation lies outside it.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{fig04_correlations.png}
+  \caption{Correlation of peer miners and lagged iron ore with VALE3 returns in the same and in the following month.}
+  \Description{Three bars. VALE3 against BHP and RIO in the same month: plus 0.743. Next-month VALE3 against BHP and RIO: minus 0.010. Next-month VALE3 against lagged iron ore: minus 0.113. Only the first bar exceeds the shaded band around zero.}
+  \label{fig:correlations}
+\end{figure}
+
+The information carried by the sector is incorporated into VALE3's price within the same month, and once the month is over little of it is left to predict the next one. This is what market efficiency predicts~\cite{fama1970}. A feature with a clear economic link to VALE3 can still be useless for forecasting the next month.
+
+\subsection{Out-of-Sample Results}
+Table~\ref{tab:results} presents the results. In the 82 retrospective months, all four configurations had a negative $R^2_{\mathrm{OS}}$, that is, a larger squared error than the historical mean. The best one, P / Ridge, had $R^2_{\mathrm{OS}}$ of $-1.9\%$ and an MAE of 0.0657, practically equal to the 0.0655 of the benchmark. The Random Forest configurations and the Ridge with accounting ratios were much worse, between $-13.7\%$ and $-22.0\%$. No Clark--West test came close to significance, and after the Holm adjustment all p-values were 1.000, so no configuration met the criterion fixed in advance. For P / Ridge the whole bootstrap interval lies below zero, from $-4.1\%$ to $-0.4\%$, which indicates that the model is worse than the historical mean. Clark--West p-values are not reported for 2026 because eight observations do not support the HAC variance estimate. All four one-sided values in that period exceeded 0.76.
+
+\begin{table*}
+  \caption{Out-of-sample results against the historical mean. MAE and RMSE in return fractions; CW p before the Holm adjustment.}
+  \label{tab:results}
+  \small
+  \begin{tabular}{llrrrcrrr}
+    \toprule
+    Period & Configuration & MAE & RMSE & $R^2_{\mathrm{OS}}$ & 95\% CI of $R^2_{\mathrm{OS}}$ & CW p & Macro F1 & Sideways forecasts \\
+    \midrule
+    2019--2025 ($n=82$) & P / Ridge       & 0.0657 & 0.0852 & $-1.9\%$  & $[-4.1\%, -0.4\%]$  & 0.972 & 0.265 & 82 / 82 \\
+                        & P / Forest      & 0.0670 & 0.0932 & $-22.0\%$ & $[-38.1\%, -1.9\%]$ & 0.662 & 0.267 & 81 / 82 \\
+                        & PF / Ridge      & 0.0710 & 0.0929 & $-21.2\%$ & $[-50.3\%, +1.4\%]$ & 0.629 & 0.291 & 76 / 82 \\
+                        & PF / Forest     & 0.0677 & 0.0900 & $-13.7\%$ & $[-21.4\%, -4.5\%]$ & 0.867 & 0.265 & 82 / 82 \\
+                        & Historical mean & 0.0655 & 0.0844 & 0         & --                  & --    & --    & --      \\
+    \addlinespace
+    2026 ($n=8$)        & P / Ridge       & 0.0513 & 0.0632 & $-2.3\%$  & -- & --    & 0.256 & 8 / 8 \\
+                        & P / Forest      & 0.0630 & 0.0720 & $-32.7\%$ & -- & --    & 0.256 & 8 / 8 \\
+                        & PF / Ridge      & 0.0565 & 0.0674 & $-16.3\%$ & -- & --    & 0.256 & 8 / 8 \\
+                        & PF / Forest     & 0.0633 & 0.0746 & $-42.6\%$ & -- & --    & 0.256 & 8 / 8 \\
+                        & Historical mean & 0.0521 & 0.0625 & 0         & -- & --    & --    & --    \\
+    \bottomrule
+  \end{tabular}
+\end{table*}
+
+In the eight months of 2026 all values remained negative, and P / Ridge was again the configuration closest to zero. Its MAE in 2026 was slightly below the benchmark, 0.0513 against 0.0521, but its RMSE was larger, and with eight observations this difference has no weight.
+
+
+
+
+Adding the accounting ratios did not help. These ratios change only once per quarter and are known with a median delay of almost three months, so they carry little information about the next month and increase the variance of the forecast, which is visible in the results of PF / Ridge.
+
+\subsection{Concentration in the Sideways Class}
+The forecasts fell in the sideways class in 76 to 82 of the 82 retrospective months and in all eight months of 2026. The discretization model of Section~\ref{sec:discretization} predicts this outcome. Let $h_t = 0.6745\,\hat{\sigma}_t$ be the half-width of the sideways band and $s$ the standard deviation of the forecast around the historical mean. If the forecast deviation is Gaussian, the probability that a forecast leaves the band is
+\begin{equation}
+  P_{\mathrm{out}} = \frac{1}{T}\sum_t 2\Big[1 - \Phi\Big(\frac{h_t}{s}\Big)\Big].
+  \label{eq:pout}
+\end{equation}
+The mean half-width was 7.6 percentage points, while $s$ was 0.4 points for P / Ridge and between 2.2 and 3.6 points for the other configurations. Equation~\ref{eq:pout} then gives expected counts of 0.0 non-sideways forecasts for P / Ridge, 0.1 for PF / Forest, 2.5 for P / Forest and 2.9 for PF / Ridge, against 0, 0, 1 and 6 observed. Figure~\ref{fig:bands} shows the case of P / Ridge, whose forecast stays close to the historical mean and never leaves the band.
+
+When the signal is weak, a regression model that minimizes squared error produces forecasts close to the mean, so $s$ is small relative to $h_t$ and the limits are rarely crossed. This is a mechanical consequence of the protocol. The macro F1 values of Table~\ref{tab:results}, between 0.256 and 0.291, are at the level of the forecast that always says sideways, 0.265. The three-class output adds no discriminative capacity to the regression. Narrowing the limits after seeing this result would only produce more up and down forecasts of the same quality, so it was not done.
+
+\subsection{Gate Decision and System Behavior}
+The gate, run on the current dataset, rejected the candidate model, P / Ridge, which is the production configuration. For decisions up to December 2025 it reproduced the frozen study, with 82 forecasts, $R^2_{\mathrm{OS}}$ of $-0.0194$ and Clark--West $p = 0.972$. With the eight months of 2026 included, the gate evaluated a cumulative total of 90 execution forecasts, yielding an \(R_{\mathrm{OS}}^{2}\) of \(-0.0196\) and \(p = 0.978\). The run was logged in MLflow with the tag \emph{rejected}, and no model was promoted. As a result, the API returns the \emph{no signal} mode, the decision bot recommends waiting and sends an alert that states the reason and the metrics, and the dashboard shows that no approved signal exists.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{fig07_forecast_bands.png}
+  \caption{Observed next-month return, P / Ridge forecast and sideways band.}
+  \Description{Gray bars show observed monthly returns from 2019 to 2026, ranging from about minus 15 to plus 29 percent. A light gray band from about minus 6 to plus 10 percent marks the sideways class computed from each training window. The blue forecast line stays between 0 and 3 percent, always inside the band.}
+  \label{fig:bands}
+\end{figure}
+
+
+This is the expected behavior of the system for the evidence available. Before the gate, the bot would turn the class of any trained model into a buy or sell recommendation, even if that model was worse than the historical mean. With the gate, the transition from fixed rules to a model only happens when the model shows an out-of-sample advantage, and the reason for not acting is visible to the user.
+
+\subsection{Effect of Look-Ahead Information}
+A deliberately invalid comparison replaces the peer-miner return available at the decision with the peer return from the same month as the target, which cannot be used for a real forecast~\cite{kaufman2012}. The shifted feature removes one complete row at the end of the dataset but leaves the same 82 retrospective forecast months. With the legitimate feature, P / Ridge has $R^2_{\mathrm{OS}}$ $=-1.9\%$, MAE of 0.0657 and Clark--West $p=0.972$, so the gate rejects it. With the look-ahead feature, $R^2_{\mathrm{OS}}$ rises to 53.9\%, MAE falls to 0.0447 and $p<0.001$, and the same gate would approve the model. Figure~\ref{fig:leakage} shows how information from after the decision creates an apparent forecasting gain.
+
+\subsection{Operating Characteristic of the Gate}
+A simulation anchored in the observed feature and return distributions evaluates the fixed gate at seven prespecified signal strengths, with 500 replicates per strength and the original decision dates and label availability. At a true $R^2$ of zero, the gate approves 3.4\% of replicates, with a 95\% Wilson interval~\cite{wilson1927} from 2.1\% to 5.4\%. Approval is 10.0\% at a true $R^2$ of 0.5\%, 13.8\% at 1\% and 27.6\% at 2\%. It first exceeds 50\% at the tested strength of 5\%, with 60.8\%, and 80\% at 10\%, with 86.4\%. Figure~\ref{fig:gatepower} shows the full curve with Wilson intervals, the 5\% nominal level and the range of effects cited in the literature.
+
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{fig08_leakage.png}
+  \caption{Out-of-sample $R^2$ with the legitimate and with the look-ahead peer return.}
+  \Description{Two bars: the legitimate feature yields minus 1.9 percent and the look-ahead feature, taken from the target month and unavailable at the decision, yields plus 53.9 percent. A horizontal line marks zero.}
+  \label{fig:leakage}
+\end{figure}
+
+Effects of the 0.4\% to 1\% size reported in the literature~\cite{gu2020} would rarely be approved with 82 monthly forecasts. That literature pools many stocks and uses a different benchmark, so the range is only an indication of scale. The low approval rate reflects the limited data available under the fixed gate and does not establish that the gate rule is wrong. The simulation is a sensitivity analysis based on synthetic targets and is not evidence that the real VALE3 series contains such a signal.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{fig09_gate_power.png}
+  \caption{Gate approval rate by true $R^2$ in 500 simulations per strength.}
+  \Description{Approval rises from 3.4 percent with no signal to 10.0 and 13.8 percent at true R squared of 0.5 and 1 percent, then to 27.6 percent at 2 percent, 60.8 percent at 5 percent, 86.4 percent at 10 percent and 99.2 percent at 20 percent. Error bars are 95 percent Wilson intervals, a dashed line marks 5 percent and a shaded range marks 0.4 to 1 percent.}
+  \label{fig:gatepower}
+\end{figure}
+
+\subsection{Exploratory Comparisons}
+The two comparisons in this subsection were defined after the primary results were known. They check whether the conclusion depends on the model family or on the order of the discretization, and their p-values are not part of the prespecified Holm adjustment.
+
+\subsubsection{Additional Regressors}
+The four configurations above were fixed before execution. To widen the comparison, the same protocol was run with five further regressors that correspond to the classifiers used in the earlier studies~\cite{palhares2021,palhares2026,palhares2025}. They are ordinary least squares, k-nearest neighbors with $k=5$, a decision tree, support vector regression with a radial kernel and a multilayer perceptron with one hidden layer of 32 units, all with default settings and standardized inputs where the method requires it. Gaussian naive Bayes has no regression counterpart and was left out. The models were not tuned, which keeps them free of choices based on the evaluation months, although tuned versions could behave differently. All results were computed on Linux with scikit-learn 1.7.2, NumPy 2.3.4 and pandas 2.3.3; other versions can change the unpruned decision tree. With the same code, Ridge and Random Forest reproduced the values of Table~\ref{tab:results} exactly.
+
+\begin{table}
+  \caption{Additional regressors on the 82 retrospective months.}
+  \label{tab:extended}
+  \footnotesize
+  \setlength{\tabcolsep}{3.5pt}
+  \begin{tabular}{llrcrrr}
+    \toprule
+    Block & Model & $R^2_{\mathrm{OS}}$ & 95\% CI & CW p & Macro F1 & Sideways \\
+    \midrule
+    P  & OLS  & $-2.0\%$   & $[-4.1\%, -0.4\%]$     & 0.971 & 0.265 & 82 \\
+       & kNN  & $-39.9\%$  & $[-64.9\%, -16.3\%]$   & 0.753 & 0.331 & 74 \\
+       & Tree & $-197.0\%$ & $[-308.8\%, -114.7\%]$ & 0.847 & 0.284 & 46 \\
+       & SVR  & $-29.4\%$  & $[-60.4\%, -3.1\%]$    & 0.783 & 0.260 & 77 \\
+       & MLP  & $-16.1\%$  & $[-43.5\%, +1.5\%]$    & 0.142 & 0.298 & 79 \\
+    \addlinespace
+    PF & OLS  & $-22.5\%$  & $[-53.7\%, +1.4\%]$    & 0.641 & 0.291 & 76 \\
+       & kNN  & $-27.3\%$  & $[-45.1\%, -12.8\%]$   & 0.918 & 0.258 & 78 \\
+       & Tree & $-114.3\%$ & $[-199.9\%, -48.1\%]$  & 0.298 & 0.414 & 52 \\
+       & SVR  & $-23.6\%$  & $[-70.8\%, +3.9\%]$    & 0.410 & 0.390 & 77 \\
+       & MLP  & $-601.1\%$ & $[-1215\%, -220\%]$    & 0.613 & 0.340 & 35 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Table~\ref{tab:extended} shows that all ten additional configurations had a negative $R^2_{\mathrm{OS}}$. Ordinary least squares is practically identical to Ridge, as expected with one or four standardized inputs. No Clark--West p-value was below 0.14, even without any adjustment for the number of models. The flexible models are the most informative. The decision tree and the multilayer perceptron produced many up and down forecasts. With the accounting ratios they reached a macro F1 of 0.414 and 0.340, and support vector regression reached 0.390, all above the 0.265 of the constant sideways forecast. The squared error of the tree and the perceptron, however, was two to seven times that of the historical mean. Their larger number of up and down forecasts comes from the higher variance of the forecasts, the same variance that inflates their squared error. A macro F1 gained in this way would not pass the gate, which is the intended behavior.
+
+\subsubsection{Earlier Discretization Pipeline}
+The earlier studies of this line discretize every input and the target with the same $\mu \pm k\sigma$ rule and train classifiers directly on the classes~\cite{palhares2021,palhares2026}, while the pipeline proposed here keeps the inputs continuous and discretizes only the forecast. To compare the two in the same case, the earlier pipeline was replicated on the 82 retrospective months with the seven classifiers of those studies, namely k-nearest neighbors, Gaussian naive Bayes, decision tree, Random Forest, logistic regression, support vector classifier and a multilayer perceptron, all with default settings. Three schemes of Table~\ref{tab:schemes} were used, with a full set of 13 variables and with the peer return alone. The full set adds lagged VALE3 returns and volatility, Ibovespa, USD/BRL, the individual BHP and RIO returns and the lagged iron ore series to the four features of Table~\ref{tab:variables}. Two protocols were run. The lagged iron ore series was excluded from the primary study because its publication dates could not be verified, and it was kept here only to reproduce the earlier variable set, which can only favor the earlier pipeline. The original protocol estimates $\mu$ and $\sigma$ of each variable on the whole sample and trains once on the months before March 2019. The point-in-time one uses the expanding window and training-window limits of Section~\ref{sec:protocol}.
+
+\begin{table}
+  \caption{Earlier pipeline with 13 discretized variables on the 82 retrospective months. PIT: point-in-time protocol.}
+  \label{tab:palhares}
+  \footnotesize
+  \setlength{\tabcolsep}{3.5pt}
+  \begin{tabular}{llrrrrl}
+    \toprule
+     & & \multicolumn{2}{c}{Accuracy} & \multicolumn{3}{c}{Macro F1} \\
+    \cmidrule(lr){3-4}\cmidrule(lr){5-7}
+    Protocol & Scheme & Maj. & Best & Maj. & Median & Best \\
+    \midrule
+    Original & $\pm 1$                  & 0.780 & 0.780 & 0.292 & 0.292 & 0.394 LR \\
+                  & $\pm 0.67$& 0.634 & 0.634 & 0.259 & 0.373 & 0.460 DT \\
+                  & $\pm 0.67, \pm 1.64$ & 0.634 & 0.634 & 0.155 & 0.208 & 0.232 DT \\
+    \addlinespace
+    PIT & $\pm 1$                  & 0.805 & 0.817 & 0.297 & 0.321 & 0.393 DT \\
+                  & $\pm 0.67$& 0.659 & 0.622 & 0.265 & 0.291 & 0.353 DT \\
+                  & $\pm 0.67, \pm 1.64$ & 0.659 & 0.659 & 0.159 & 0.183 & 0.217 NN \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+With many identical discretized rows, k-nearest neighbors breaks distance ties differently across platforms; on Windows the point-in-time permutation p-value becomes 0.556, with the same conclusion. Table~\ref{tab:palhares} reports accuracy and macro F1 against the majority class of each training window, with the median and the best of the seven classifiers. In accuracy, which was the main metric of the earlier studies, only one of the 42 point-in-time combinations exceeded the majority forecast, by one month. The $\pm 1$ scheme explains why accuracy looks high in this setting, since the central class alone holds about 80\% of the test months. With the peer return alone, most classifiers repeated the majority class in every month, the same concentration observed for the regression.
+
+Macro F1 shows larger differences. The best result, 0.460 for a decision tree with the $\pm 0.6745$ scheme under the original protocol, is well above the 0.259 of the majority forecast. However, it was the maximum of 42 combinations. A permutation test that shuffles the test labels 2,000 times and records the best macro F1 among all combinations in each shuffle gives $p = 0.06$, with a 95th percentile of 0.462 for the maximum under no signal. Under the point-in-time protocol the best value was 0.393, with $p = 0.53$. The original protocol also uses whole-sample means and standard deviations, which include information from the test months. Neither pipeline finds a signal in this case. The difference is that the earlier one, evaluated by its best macro F1 without a trivial benchmark and without accounting for the search, would have reported an apparent gain, while the proposed one measures the forecast against the historical mean and blocks it at the gate.
+
+\subsection{Limitations}
+%The evaluation covers a single stock and a little over a decade of monthly data. The minimum detectable correlation, about 0.36, is much larger than the effects reported in the literature, so a weak but real signal could go undetected. The BHP and Rio Tinto return is a dollar-priced equity proxy for the iron ore sector, which differs from the spot price of iron ore, and a daily iron ore series with known publication dates was not available. Adjusted prices from Yahoo Finance were not independently reconciled with every corporate event, and the CVM files provide the latest version of each filing, so earlier versions of restated statements could not be recovered. The Gaussian reference places the class limits well for this series, but the returns are skewed and heavy-tailed, so a scheme with more than three classes would need its extreme limits checked against the empirical tails. The retrospective months had been partially inspected in an exploratory stage, and the 2026 check has only eight observations. No economic simulation with transaction costs was performed, and no direct comparison between the fixed-rule bot and the model-driven bot was made. The earlier version of the study, based on a six-company panel, could not be reproduced because its dataset was not preserved.
+
+Several limitations affect this study. First, the evaluation focuses on a single asset over a single decade, yielding a high minimum detectable correlation ($\approx 0.36$) that may overlook weak predictive signals. Second, the peer-miner returns serve as a dollar-priced equity proxy rather than the direct spot price of iron ore, and an audited daily iron ore series was unavailable. Third, Yahoo Finance price data were not independently reconciled for all corporate events, and CVM accounting files provide only final restated versions. Fourth, while the Gaussian reference fits the three-class scheme, the empirical skewness and heavy tails require explicit verification for finer discretizations. Finally, the retrospective sample underwent partial exploratory inspection, the 2026 validation contains only eight observations, no transaction costs or direct rule-based comparisons were simulated, and the original six-company panel dataset could not be recovered.
+
+
+\section{Conclusion}
+\label{sec:final}
+This work documented the replacement of a fixed decision rule by a machine learning model in a market monitoring bot, and the evaluation that controls this replacement. The three-class target was formalized as a Gaussian quantile discretization. Its class probabilities follow from the Gaussian distribution function, the Gaussian cut points are more efficient than empirical quantiles in short training windows, and the realized class shares of VALE3 are close to the 25/50/25 target despite heavy tails. The same model explains why low-variance forecasts almost never leave the sideways class.
+
+Under an out-of-sample evaluation using only data available at the decision date, none of the four configurations fixed in advance beat the historical mean in forecasting VALE3's next-month return, and the three-class output added no discriminative capacity. The peer miners' return explains VALE3's movement in the same month but not in the next, which is consistent with an efficient incorporation of sector information.
+
+The main practical result is the promotion gate. The system only lets a model drive decisions after it beats a simple benchmark out of sample, applies the same rule to models produced by drift-triggered retraining, and reports clearly when there is no approved signal. With the current data, the correct output of the bot is to wait. The result is limited to the features, horizon and protocol tested here, and under them the data do not justify automated buy or sell decisions. The replication of the earlier pipeline reached the same conclusion and showed that, without a trivial benchmark and a correction for the number of configurations tried, a selected classifier can appear useful when it is not.
+
+As future work, it is recommended to collect a daily iron ore series with publication dates, keep the protocol fixed and accumulate new months as an independent evaluation, test other horizons and discretization schemes with the same gate, and perform an economic evaluation with transaction costs before any comparison between rule-based and model-based decisions.
+
+\begin{acks}
+This work was developed in the AX Academy Digital Transformation program (INOVA/IFAM).
+\end{acks}
+
+\enlargethispage{2pt}
+\bibliographystyle{ACM-Reference-Format}\bibliography{references-sac}\end{document}
