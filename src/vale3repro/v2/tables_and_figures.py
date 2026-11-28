@@ -285,7 +285,7 @@ def fig_horizon_power(hz_df: pd.DataFrame):
 def fig_decision_mapping(map_df: pd.DataFrame):
     fig, axes = plt.subplots(1, 2, figsize=(12.0, 4.8))
     styles = {
-        "marginal": ("Marginal (±0.6745 σ_y, v1)", ORANGE, "o", "--"),
+        "marginal": ("Marginal (±0.6745 σ_y)", ORANGE, "o", "--"),
         "forecast_dist": ("Forecast distribution (25/75%)", BLUE, "s", "-"),
         "cond_prob": ("Conditional prob. (0.45/0.55)", TEAL, "^", "-"),
         "cost_zone": ("Cost-aware dead-zone (±50 bps)", PURPLE, "D", "-"),
