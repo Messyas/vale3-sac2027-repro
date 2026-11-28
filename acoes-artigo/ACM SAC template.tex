@@ -335,7 +335,12 @@ Applying marginal bands $\hat{\mu}_t \pm 0.6745\hat{\sigma}_{y,t}$ to point fore
 \end{equation}
 At $R^2 = 5\%$, $0.6745/\sqrt{0.05}=3.02$ SDs gives $P_{\mathrm{out}}^{\mathrm{oracle}} = 0.26\%$ (0.2 calls in 82 months), and at $R^2 = 1\%$, $P_{\mathrm{out}}^{\mathrm{oracle}} \approx 1.5 \times 10^{-11}$---suppressing directional actions even when a predictive model passes the gate.
 
-To decouple statistical validation from action mapping without look-ahead bias, we benchmark three point-in-time decision layers against marginal cutoffs: (1) \textbf{Forecast-distribution quantiles (\texttt{forecast\_dist}):} tracks past forecast deviations $d_s = \hat{y}_s - \bar{y}_s$ ($s<t$), issuing SELL if $d_t < \hat{q}_{0.25}(d_{1:t-1})$, BUY if $d_t > \hat{q}_{0.75}(d_{1:t-1})$, else WAIT (12-period warm-up via $\pm 0.6745\hat{\sigma}_d$); (2) \textbf{Conditional directional probability (\texttt{cond\_prob}):} computes $p_t^{\uparrow} = \Phi((\hat{y}_t - \bar{y}_t)/\hat{\sigma}_{t\mid t-1})$ using GARCH(1,1)/EWMA volatility $\hat{\sigma}_{t\mid t-1}$, issuing BUY ($\ge 0.55$), SELL ($\le 0.45$), else WAIT; and (3) \textbf{Cost-aware dead-zone (\texttt{cost\_zone}):} compares $\hat{y}_t - r_{f,t}$ against round-trip hurdle $\pm \tau = \pm 2c_{\mathrm{tc}}$ ($\pm 50$\,bps at $c_{\mathrm{tc}}=25$\,bps).
+To decouple statistical validation from action mapping without introducing look-ahead bias, we evaluate three strictly point-in-time decision layers alongside the marginal-return baseline:
+\begin{enumerate}
+  \item \textbf{Forecast-distribution quantiles (\texttt{forecast\_dist}):} tracks past out-of-sample forecast deviations $d_s = \hat{y}_s - \bar{y}_s$ ($s < t$) and issues SELL if $d_t < \hat{q}_{0.25}(d_{1:t-1})$, BUY if $d_t > \hat{q}_{0.75}(d_{1:t-1})$, and WAIT otherwise (activating after 12 initial forecasts, with expanding $\pm 0.6745\,\hat{\sigma}_d$ warm-up).
+  \item \textbf{Conditional directional probability (\texttt{cond\_prob}):} computes $p_t^{\uparrow} = \Phi((\hat{y}_t - \bar{y}_t)/\hat{\sigma}_{t\mid t-1})$ using conditional volatility $\hat{\sigma}_{t\mid t-1}$ from GARCH(1,1)/EWMA, issuing BUY if $p_t^{\uparrow} \ge 0.55$, SELL if $p_t^{\uparrow} \le 0.45$, and WAIT otherwise.
+  \item \textbf{Cost-aware economic dead-zone (\texttt{cost\_zone}):} compares excess forecast return against a round-trip hurdle $\tau = 2 c_{\mathrm{tc}}$ (50\,bps for $c_{\mathrm{tc}} = 25$\,bps), issuing BUY if $\hat{y}_t - r_{f,t} > \tau$, SELL if $\hat{y}_t - r_{f,t} < -\tau$, and WAIT otherwise.
+\end{enumerate}
 
 \section{Models, Sequential Promotion Gates, and Economic Protocol}
 \label{sec:methodology}
@@ -420,10 +425,13 @@ Figure~\ref{fig:arch} summarizes the vertical methodological pipeline separating
 \end{figure}
 
 \subsection{Feature Blocks and Prespecified Model Suite}
-We evaluate three point-in-time feature blocks on common complete-case dates: \textbf{P} (lagged sector-peer return), \textbf{PM} (peer return plus 1-month return, 3-month momentum, and 21-day volatility), and \textbf{PF} (peer return plus the three CVM ratios, for the 13 equities). Nine prespecified model families are benchmarked against the expanding historical mean $\bar{y}_t$ using strictly internal expanding-window CV or BIC:
-\textbf{Classical econometrics:} stationary \textbf{ARIMAX}$(p,0,q)$ ($p\in\{0,1\}$, BIC-selected), seasonal \textbf{SARIMAX}$(1,0,0)\times(1,0,0)_{12}$, and \textbf{GARCH\_ARX} (ARX(1)-GARCH(1,1)).
-\textbf{Penalized linear:} fixed \textbf{Ridge} ($\alpha=1.0$), \textbf{RidgeCV} ($\alpha\in\{0.1,1,10,50,200\}$, 3-fold expanding CV), and \textbf{ElasticNet} (expanding CV), which nest $\bar{y}_t$ and anchor empirical asset pricing~\cite{kelly2024}.
-\textbf{Non-linear ML \& combination:} regularized \textbf{RandomForest} (150 trees, depth 3, min leaf 8), \textbf{GradBoost} (50 trees, depth 2, lr 0.05, subsample 0.8), and an equal-weight \textbf{Ensemble} averaging RidgeCV, ElasticNet, ARIMAX, RandomForest, and GradBoost~\cite{rapach2010}. On extended monthly (2005--2026) and weekly (2012--2026) horizons we run the core subset (Ridge, RidgeCV, ElasticNet, RandomForest, GradBoost, Ensemble) across P and PM.
+For each asset we evaluate three point-in-time feature blocks on common complete-case dates: \textbf{P} (lagged sector-peer return), \textbf{PM} (peer return plus lagged 1-month return, 3-month momentum, and 21-day realized volatility), and \textbf{PF} (peer return plus the three CVM accounting ratios, for the 13 equities). Across every asset and block, nine prespecified model families are benchmarked against the expanding historical mean $\bar{y}_t$ using strictly internal expanding-window CV or BIC:
+\begin{itemize}
+  \item \textbf{Classical time-series econometrics:} stationary \textbf{ARIMAX}$(p,0,q)$ ($p \in \{0,1\}$, BIC-selected with standardized regressors), seasonal \textbf{SARIMAX}$(1,0,0)\times(1,0,0)_{12}$ (testing whether annual seasonality aids or harms monthly returns), and \textbf{GARCH\_ARX} (ARX(1)-GARCH(1,1) producing mean and conditional volatility forecasts).
+  \item \textbf{Penalized linear models:} fixed \textbf{Ridge} ($\alpha = 1.0$), \textbf{RidgeCV} ($\alpha \in \{0.1, 1, 10, 50, 200\}$, internal 3-fold expanding CV), and \textbf{ElasticNet} (internal expanding CV). Penalized linear estimators nest $\bar{y}_t$, anchor CW theory, and serve as standard shrinkage baselines in empirical asset pricing~\cite{kelly2024}.
+  \item \textbf{Non-linear ML and forecast combination:} regularized \textbf{RandomForest} (150 trees, max depth 3, min leaf 8), regularized \textbf{GradBoost} (50 trees, depth 2, lr 0.05, subsampling 0.8), and an equal-weight \textbf{Ensemble} averaging RidgeCV, ElasticNet, ARIMAX, RandomForest, and GradBoost~\cite{rapach2010}.
+\end{itemize}
+On extended monthly (2005--2026) and weekly (2012--2026) horizons we evaluate the core subset (Ridge, RidgeCV, ElasticNet, RandomForest, GradBoost, and Ensemble) across blocks P and PM.
 
 \subsection{Clark--West Statistic and Non-Linear Validity}
 \label{sec:cw}
@@ -448,23 +456,30 @@ Within each asset, the promotion gate screens all $M$ candidates jointly via ste
 \end{equation}
 and controls cross-panel multiplicity via Benjamini--Hochberg FDR~\cite{benjamini1995}.
 
-Under recurring retraining---periodic or triggered by a 6-month KS drift test ($p_{\mathrm{KS}}<0.05$)---the gate is re-tested on overlapping expanding windows $t_1 < \dots < t_K \le T_{\max}$. Naive repeated $p_{\mathrm{CW}}(t_k)<\alpha$ violates Type I error. We benchmark three sequential safeguards:
-(1) \textbf{Two-step confirmation (hysteresis):} requires two consecutive passes;
-(2) \textbf{Lan--DeMets O'Brien--Fleming (OBF) alpha-spending~\cite{obrien1979,landemets1983}:} spends $\alpha^*(s)=2[1-\Phi(z_{1-\alpha/2}/\sqrt{s})]$ at information fraction $s_k = t_k/T_{\max}$, requiring $p_{\mathrm{CW}}(t_k) < \Delta\alpha_k = \alpha^*(s_k) - \alpha^*(s_{k-1})$; and
-(3) \textbf{Self-normalized anytime-valid CW e-process~\cite{delapena1999,ramdas2023}:} after 12-period burn-in, sets predictable RMS $\hat{s}_{j-1} = \big((j-1)^{-1}\sum_{i=1}^{j-1} f_i^2\big)^{1/2}$, clipped step $u_j = \mathrm{clip}(f_j/\hat{s}_{j-1}, -6, 6)$, and mixture over $\Lambda = \{0.05, 0.10, 0.20, 0.35, 0.50\}$:
-\begin{equation}
-  E_t = \frac{1}{|\Lambda|}\sum_{\lambda \in \Lambda}\prod_{j=1}^{t}\exp\!\left(\lambda u_j - \frac{1}{2}\lambda^2 u_j^2\right).
-  \label{eq:eprocess}
-\end{equation}
-Since $\cosh(\lambda u)\le\exp(\lambda^2 u^2/2)$, $E_t$ is a nonnegative supermartingale under any conditionally symmetric martingale-difference null, guaranteeing by Ville's inequality $\Pr(\exists t\ge 1 : E_t \ge 1/\alpha \mid H_0)\le\alpha$ under arbitrary peeking or drift triggers (threshold $M/\alpha$ for $M$ candidates).
+Under recurring retraining---whether scheduled periodically or triggered by a 6-month KS drift test ($p_{\mathrm{KS}}<0.05$)---the gate is re-tested on overlapping expanding windows $t_1 < \dots < t_K \le T_{\max}$. Naive repeated $p_{\mathrm{CW}}(t_k)<\alpha$ violates nominal Type I error. We benchmark three sequential safeguards:
+\begin{enumerate}
+  \item \textbf{Two-step confirmation (hysteresis):} promotes only after two consecutive passing audits.
+  \item \textbf{Lan--DeMets O'Brien--Fleming (OBF) alpha-spending~\cite{obrien1979,landemets1983}:} spends cumulative error $\alpha^*(s)=2[1-\Phi(z_{1-\alpha/2}/\sqrt{s})]$ at information fraction $s_k = t_k/T_{\max}$, requiring $p_{\mathrm{CW}}(t_k) < \Delta\alpha_k$ where $\Delta\alpha_k = \alpha^*(s_k) - \alpha^*(s_{k-1})$.
+  \item \textbf{Self-normalized anytime-valid CW e-process~\cite{delapena1999,ramdas2023}:} after a 12-period burn-in, defines predictable RMS scale $\hat{s}_{j-1} = \big((j-1)^{-1}\sum_{i=1}^{j-1} f_i^2\big)^{1/2}$, clipped step $u_j = \mathrm{clip}(f_j/\hat{s}_{j-1}, -6, 6)$, and mixture over $\Lambda = \{0.05,\allowbreak 0.10,\allowbreak 0.20,\allowbreak 0.35,\allowbreak 0.50\}$:
+  \begin{equation}
+    E_t = \frac{1}{|\Lambda|}\sum_{\lambda \in \Lambda}\prod_{j=1}^{t}\exp\!\left(\lambda u_j - \frac{1}{2}\lambda^2 u_j^2\right).
+    \label{eq:eprocess}
+  \end{equation}
+  Since $\cosh(\lambda u)\le\exp(\lambda^2 u^2/2)$, $E_t$ is a nonnegative supermartingale under any conditionally symmetric martingale-difference null, guaranteeing by Ville's inequality $\Pr(\exists t\ge 1 : E_t \ge 1/\alpha \mid H_0)\le\alpha$ under arbitrary continuous peeking or data-dependent drift triggers (threshold $M/\alpha$ for $M$ candidates).
+\end{enumerate}
 
 \subsection{Economic Evaluation, Rule-Based Benchmarks, and Naive Heuristics}
 \label{sec:econ_protocol}
-We evaluate a long-only allocation state machine: $\mathrm{BUY}\mapsto w_t=1$, $\mathrm{SELL}\mapsto w_t=0$ (monthly CDI for B3; 0\% USD cash for DJI), and $\mathrm{WAIT}\mapsto w_t=w_{t-1}$ ($w_0=0$). Under one-way cost $c_{\mathrm{tc}}\in\{0,10,25,50\}$\,bps,
+We evaluate a transparent long-only allocation state machine: $\mathrm{BUY}\mapsto w_t=1$ (100\% asset), $\mathrm{SELL}\mapsto w_t=0$ (100\% risk-free cash: monthly Brazilian CDI for B3 assets, 0\% USD cash for DJI to avoid currency mismatch), and $\mathrm{WAIT}\mapsto w_t=w_{t-1}$ ($w_0=0$). Under one-way cost $c_{\mathrm{tc}}\in\{0,10,25,50\}$\,bps,
 \begin{equation}
   r_{p,t+1} = w_t r_{t+1} + (1 - w_t) r_{f,t+1} - |w_t - w_{t-1}|\,c_{\mathrm{tc}}.
 \end{equation}
-We report annualized return, excess Sharpe ratio, max drawdown, monthly turnover, and annualized $\mathrm{CER} = 12(\bar{r}_p - \frac{\gamma}{2}\hat{\sigma}_p^2)$ ($\gamma=3$~\cite{campbell2008}). Un-gated ML (P/Ridge, PM/Ensemble across Marginal, ForecastDist, CostZone, plus an \emph{ex-post} best-$R^2_{\mathrm{OS}}$ hindsight bound) and gated ML (fallback to CDI, SMA-10m, or CVM rule) are compared against: \textbf{Market benchmarks:} Buy-and-Hold ($w_t\equiv 1$) and Cash/CDI ($w_t\equiv 0$); \textbf{Rule-based benchmarks:} \emph{CVM Fundamentalist Rule} (score counting positive TTM operating margin, CFO/assets, and YoY revenue growth: $3\to\mathrm{BUY}$, $\le 1\to\mathrm{SELL}$, $2\to\mathrm{WAIT}$) and \emph{SMA-10m Trend Rule} (close above 10-month SMA $\to\mathrm{BUY}$, else $\mathrm{SELL}$~\cite{faber2007}); and \textbf{Naive heuristics:} \emph{Naive Contrarian}, \emph{Naive 1m-Momentum}, and \emph{Naive Random Monkey} (uniform $\{\mathrm{SELL},\mathrm{WAIT},\mathrm{BUY}\}$ across 1,000 seeds~\cite{malkiel1973}).
+We report annualized return, excess Sharpe ratio, max drawdown, monthly turnover, and annualized $\mathrm{CER} = 12(\bar{r}_p - \frac{\gamma}{2}\hat{\sigma}_p^2)$ ($\gamma=3$~\cite{campbell2008}). Un-gated ML (P/Ridge and PM/Ensemble across Marginal, ForecastDist, and CostZone layers, plus an \emph{ex-post} best-$R^2_{\mathrm{OS}}$ hindsight bound) and gated ML (fallback to CDI, SMA-10m, or a CVM fundamentalist rule) are compared against:
+\begin{itemize}
+  \item \textbf{Market benchmarks:} Buy-and-Hold ($w_t\equiv 1$) and Cash/CDI ($w_t\equiv 0$).
+  \item \textbf{Rule-based benchmarks:} \emph{CVM Fundamentalist Rule} (point-in-time score counting positive TTM operating margin, CFO/assets, and YoY revenue growth: $3\to\mathrm{BUY}$, $\le 1\to\mathrm{SELL}$, $2\to\mathrm{WAIT}$) and \emph{SMA-10m Trend Rule} (close above 10-month SMA $\to\mathrm{BUY}$, else $\mathrm{SELL}$~\cite{faber2007}).
+  \item \textbf{Naive / behavioral heuristics:} \emph{Naive Contrarian} (``buy after a down month, sell after an up month''), \emph{Naive 1m-Momentum} (``buy after an up month, sell after a down month''), and \emph{Naive Random Monkey} (uniform $\{\mathrm{SELL},\mathrm{WAIT},\mathrm{BUY}\}$ averaged across 1,000 seeds~\cite{malkiel1973}).
+\end{itemize}
 
 \section{Results and Discussion}
 \label{sec:results}
@@ -770,18 +785,32 @@ Tables~\ref{tab:bt_panel}--\ref{tab:bt_vale3} and Figure~\ref{fig:backtest} repo
   \label{fig:backtest}
 \end{figure*}
 
-Four economic insights stand out: (1) \textbf{$R^2_{\mathrm{OS}}$ and Sharpe are decoupled:} under Brazil's high CDI ($+9.2\%$ annualized), even the \emph{Random Monkey} beats Buy-and-Hold in CER ($+2.8\%$ vs.\ $+1.8\%$) and outperforms SMA-10m Trend Rule ($+3.8\%$, Sharpe 0.07) and Naive Contrarian ($+5.0\%$, Sharpe $-0.03$), while \emph{Naive 1m-Momentum} matches un-gated \texttt{PM/Ensemble (ForecastDist)} in Sharpe (0.33) before 46.3\% turnover erodes 3.3\,p.p.\ by 50\,bps; (2) \textbf{Un-gated ML carries sharp single-asset downside:} on VALE3 (Table~\ref{tab:bt_vale3}), Buy-and-Hold and CVM Fundamentalist Rule returned $+206\%$ ($+17.8\%$/yr, Sharpe 0.40) and Random Monkey $+117\%$ ($+12.2\%$/yr), whereas un-gated \texttt{P/Ridge (ForecastDist)} fell to $+12.8\%$ total ($+1.8\%$/yr, Sharpe $-0.18$) and \texttt{PM/Ensemble (ForecastDist)} to $+7.8\%$/yr; (3) \textbf{Marginal cutoffs collapse ML into cash} ($<0.7\%$ monthly turnover, reproducing CDI); and (4) \textbf{Gated fallback drives economic value:} \textbf{Gated ML (Fallback CVM Fund.)} achieves $+15.3\%$ median ($+16.5\%$ mean) annual return, median Sharpe 0.34 (mean \textbf{0.38}), and 3.4\% turnover (invariant across 0--50\,bps), while \textbf{Gated ML (Fallback CDI)} maximizes risk-averse utility ($\mathrm{CER}=+8.8\%$, 0\% drawdown).
+Four practical insights emerge from the economic audit:
+\begin{enumerate}
+  \item \textbf{Statistical $R^2_{\mathrm{OS}}$ and portfolio Sharpe are decoupled.} In Brazil's high-interest environment (median CDI $+9.2\%$ annualized, 0\% volatility), any strategy spending roughly half its time in CDI captures mechanical volatility dampening: even the \emph{Random Monkey} beats Buy-and-Hold in CER ($+2.8\%$ vs.\ $+1.8\%$) and outperforms SMA-10m Trend Rule ($+3.8\%$, Sharpe 0.07) and Naive Contrarian ($+5.0\%$, Sharpe $-0.03$). Likewise, \emph{Naive 1m-Momentum} matches un-gated \texttt{PM/Ensemble (ForecastDist)} in median Sharpe (0.33) before 46.3\% turnover erodes 3.3\,p.p.\ from 0 to 50\,bps.
+  \item \textbf{Un-gated ML creates severe single-asset downside.} On VALE3 (Table~\ref{tab:bt_vale3}), Buy-and-Hold and CVM Fundamentalist Rule returned $+206\%$ ($+17.8\%$/yr, Sharpe 0.40) and Random Monkey returned $+117\%$ ($+12.2\%$/yr), whereas un-gated \texttt{P/Ridge (ForecastDist)} collapsed to $+12.8\%$ total ($+1.8\%$/yr, Sharpe $-0.18$) and \texttt{PM/Ensemble (ForecastDist)} fell to $+7.8\%$/yr---losing to random darts.
+  \item \textbf{Marginal cutoffs collapse un-gated ML into cash.} Across all 15 assets, every un-gated Marginal ML policy trades $<0.7\%$ per month and essentially reproduces Cash/CDI ($+9.2\%$, Sharpe 0.00).
+  \item \textbf{Gated fallback defines practical economic value.} When the promotion gate rejects unvalidated ML, the fallback dominates economic outcomes: \textbf{Gated ML (Fallback CVM Fund.)} achieves $+15.3\%$ median ($+16.5\%$ mean) annual return, median Sharpe 0.34 (mean \textbf{0.38}), and 3.4\% turnover (invariant from 0 to 50\,bps), whereas \textbf{Gated ML (Fallback CDI)} delivers the highest risk-averse utility ($\mathrm{CER}=+8.8\%$, 0\% drawdown).
+\end{enumerate}
 
 \subsection{Limitations}
 \label{sec:limitations}
-Four caveats qualify our results: (1) \textbf{Low single-asset monthly power (central limitation):} $T=82$ gives only 12.4\% single-CW power (5.3\% Holm-4) at $R^2=1\%$, requiring $T\approx 1{,}000$ for 80\% power; rejections indicate insufficient evidence for deployment, not proof of zero predictability. (2) \textbf{Universe selection:} selecting liquid B3 blue chips introduces mild survivorship bias in Buy-and-Hold levels (though not relative to each asset's expanding mean); CMIN3 and BPAC11 lacked history. (3) \textbf{Public-data vintages:} Yahoo closes were not audited per corporate action, CVM annual archives retain final restated filings, and bank DRE 3.01/3.05 follows financial-institution accounting. (4) \textbf{Forward check and economic gating:} the untouched 2026 check spans 8 months (35 weeks), and integrating joint statistical-and-economic (CER/Sharpe) gating remains future work.
+Several limitations qualify our conclusions:
+\begin{enumerate}
+  \item \textbf{Low statistical power on single-asset monthly series (central limitation).} As shown in Section~\ref{sec:power}, $T=82$ months yield only 12.4\% single-CW power (5.3\% under 4-candidate Holm) for a realistic 1\% monthly $R^2$, and 80\% power requires $T\approx 1{,}000$ periods. Empirical rejections therefore establish that single-asset evidence does not justify deployment---not proof that true predictability is zero.
+  \item \textbf{Universe selection and survivorship.} Selecting liquid B3 blue chips by contemporary prominence introduces mild survivorship bias in Buy-and-Hold levels (though not relative to each asset's expanding mean); CMIN3 and BPAC11 were excluded due to insufficient pre-evaluation history.
+  \item \textbf{Public-data vintage caveats.} Yahoo Finance adjusted closes were not independently audited per corporate action, CVM annual archives retain final restated filing versions rather than guaranteed unrevised historical vintages, and bank DRE 3.01/3.05 follows financial-institution accounting.
+  \item \textbf{Forward-check length and economic gating.} The untouched 2026 check contains 8 monthly (35 weekly) observations, and because passing a statistical MSPE gate does not guarantee net-of-cost profitability, integrating joint statistical-and-economic (CER/Sharpe) gating remains future work.
+\end{enumerate}
 
 \section{Conclusion}
 \label{sec:conclusion}
 
-We developed and audited a statistical model-promotion framework for financial forecasting across 15 Brazilian and US assets and three horizons. Combining $R^2_{\mathrm{OS}}>0$ with Holm-adjusted Clark--West tests restores finite-sample Type I error ($\le 4.5\%$) across linear, penalized, time-series, and non-linear ML families. Three methodological results generalize broadly: expanding-window Gaussian cutoffs drift sharply from 25/50/25 under volatility shifts (37.5--72.9\% sideways across 15 assets), which rolling/EWMA volatility mitigates; marginal cutoffs suppress directional signals even at $R^2=5\text{--}10\%$, whereas decoupled forecast-distribution or conditional-probability layers unlock 3--4$\times$ higher Sharpe once gated; and repeated promotion testing inflates false promotion to 14.4\% (13.0\% under 2-step confirmation), whereas OBF alpha-spending and our anytime-valid CW e-process strictly preserve sequential control.
+This paper developed and audited a statistical model-promotion framework for financial forecasting across 15 Brazilian and US assets and three time horizons. We demonstrated via Monte Carlo simulation that combining $R^2_{\mathrm{OS}} > 0$ with the Clark--West test and Holm correction controls finite-sample Type I error ($\le 4.5\%$) across linear, penalized, time-series, and non-linear ML families.
 
-Empirically, across 711 configurations, penalized linear shrinkage (RidgeCV, ElasticNet) and ensembles consistently beat ARIMAX, GARCH-ARX, tree ensembles, and seasonal SARIMAX; zero configurations survive panel FDR or e-process gating, and the lone per-asset Holm survivor (ITUB4) fails in 2026. Net-of-cost backtests confirm that withholding unvalidated ML in favor of low-turnover fundamentalist rules or CDI protects capital, while low finite-sample power defines a fundamental boundary of single-asset model promotion.
+Three methodological findings generalize beyond any single asset. First, realized class proportions under expanding-window Gaussian cutoffs are \emph{not} close to 25/50/25 when volatility shifts across regimes (ranging from 37.5\% to 72.9\% sideways across 15 assets); rolling or EWMA volatility materially reduces this lag. Second, applying marginal return cutoffs directly to conditional-mean forecasts suppresses directional signals even under strong true predictability ($R^2 = 5\text{--}10\%$); decoupling the decision layer via forecast-distribution quantiles or conditional probabilities unlocks 3--4$\times$ higher Sharpe once a model passes statistical gating. Third, repeated promotion testing across recurring retraining cycles inflates false promotion up to 14.4\% (and 13.0\% even with 2-step confirmation), whereas Lan--DeMets O'Brien--Fleming alpha-spending and our self-normalized anytime-valid CW e-process rigorously maintain sequential Type I error control.
+
+Empirically, across 711 real-data configurations, penalized linear shrinkage (RidgeCV, ElasticNet) and forecast combinations consistently outperform ARIMAX, GARCH-ARX, tree ensembles, and seasonal SARIMAX; zero configurations survive panel-wide FDR or sequential e-process gating, and the lone per-asset Holm survivor (ITUB4) fails in the untouched 2026 check. Net-of-cost backtests confirm that withholding unvalidated ML---and falling back explicitly to low-turnover fundamentalist rules or CDI---protects against turnover erosion and random-level downside, while establishing low statistical power on finite monthly histories as a fundamental boundary of single-asset model promotion.
 
 \begin{acks}
 This work was developed in the AX Academy Digital Transformation program (INOVA/IFAM).
