@@ -1,0 +1,7 @@
+{
+  "url": "https://query1.finance.yahoo.com/v8/finance/chart/GGBR4.SA?period1=1072915200&period2=1790812800&interval=1d&events=div%2Csplits",
+  "file": "yahoo/ggbr4.json",
+  "bytes": 631611,
+  "sha256": "7bad5cac5f610225df25f1dc057dadc166de0deba71113a582dd84d5b2940a8e",
+  "retrieved_at_utc": "2026-11-28T00:21:47.696013+00:00"
+}

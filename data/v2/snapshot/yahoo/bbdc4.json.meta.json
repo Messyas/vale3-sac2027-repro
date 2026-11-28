@@ -1,0 +1,7 @@
+{
+  "url": "https://query1.finance.yahoo.com/v8/finance/chart/BBDC4.SA?period1=1072915200&period2=1790812800&interval=1d&events=div%2Csplits",
+  "file": "yahoo/bbdc4.json",
+  "bytes": 535913,
+  "sha256": "2530fa4f828df822388761e51f5bdca2356c5e3c2d2685ec9d83561d3a6f7fed",
+  "retrieved_at_utc": "2026-11-28T00:21:41.395658+00:00"
+}

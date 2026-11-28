@@ -1,0 +1,7 @@
+{
+  "url": "https://query1.finance.yahoo.com/v8/finance/chart/VALE3.SA?period1=1072915200&period2=1790812800&interval=1d&events=div%2Csplits",
+  "file": "yahoo/vale3.json",
+  "bytes": 601748,
+  "sha256": "9406dcb7a7846f2841eaa39a98ce1ae925d0dc38a6bfbc1ea90051cbf097bf31",
+  "retrieved_at_utc": "2026-11-28T00:21:59.294798+00:00"
+}

@@ -1,0 +1,7 @@
+{
+  "url": "https://query1.finance.yahoo.com/v8/finance/chart/XLP?period1=1072915200&period2=1790812800&interval=1d&events=div%2Csplits",
+  "file": "yahoo/xlp.json",
+  "bytes": 626593,
+  "sha256": "8cf7e2941a975774cd103c8a0c2de5d83f962d5b7fc7c721f4413c41ffe9d7a9",
+  "retrieved_at_utc": "2026-11-28T00:22:05.981472+00:00"
+}

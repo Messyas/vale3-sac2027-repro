@@ -1,0 +1,7 @@
+{
+  "url": "https://query1.finance.yahoo.com/v8/finance/chart/XLE?period1=1072915200&period2=1790812800&interval=1d&events=div%2Csplits",
+  "file": "yahoo/xle.json",
+  "bytes": 632981,
+  "sha256": "4109a1fa9ab8c46c11ac8c2cfc3ee64d1db833ac0451578810ba50ae44ada927",
+  "retrieved_at_utc": "2026-11-28T00:22:02.726611+00:00"
+}

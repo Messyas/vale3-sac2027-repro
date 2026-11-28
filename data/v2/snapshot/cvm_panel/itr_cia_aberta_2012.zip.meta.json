@@ -1,0 +1,25 @@
+{
+  "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/ITR/DADOS/itr_cia_aberta_2012.zip",
+  "source_sha256": "f1d642a1a644e2528ae96c7963e6319a87537d083d003f965cee637ff9d39842",
+  "source_bytes": 24650791,
+  "retrieved_at_utc": "2026-11-28T00:22:19.472795+00:00",
+  "file": "cvm_panel/itr_cia_aberta_2012.zip",
+  "bytes": 104107,
+  "sha256": "50154a7c08f0f46429e104c47d8ac9e21c1f89e96aeb049ed70af0898867a37f",
+  "company_codes": [
+    906,
+    1023,
+    2437,
+    3980,
+    4030,
+    4170,
+    5410,
+    9512,
+    14320,
+    18112,
+    19348,
+    21610,
+    22187,
+    23264
+  ]
+}

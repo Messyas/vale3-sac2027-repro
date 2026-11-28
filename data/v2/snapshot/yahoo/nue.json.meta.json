@@ -1,0 +1,7 @@
+{
+  "url": "https://query1.finance.yahoo.com/v8/finance/chart/NUE?period1=1072915200&period2=1790812800&interval=1d&events=div%2Csplits",
+  "file": "yahoo/nue.json",
+  "bytes": 617522,
+  "sha256": "2e7e70852c4def39ae08a692d80153d7dcd6ca67adff5214dda381e59de23716",
+  "retrieved_at_utc": "2026-11-28T00:21:53.030235+00:00"
+}

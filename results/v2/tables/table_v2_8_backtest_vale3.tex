@@ -1,0 +1,25 @@
+\begin{tabular}{llrrrrrrr}
+\toprule
+Type & Strategy & Total Ret & Ann Ret & Sharpe & Max DD & CER & Turnover & Invested \\
+\midrule
+naive\_heuristic & Naive\_Momentum1m & +449.7\% & +28.3\% & 0.83 & -25.5\% & +20.0\% & 37.8\% & 56.1\% \\
+expost\_bound & ML\_ExPostBest\_CostZone & +307.6\% & +22.8\% & 0.68 & -25.7\% & +16.6\% & 3.7\% & 40.2\% \\
+expost\_bound & ML\_ExPostBest\_ForecastDist & +155.3\% & +14.7\% & 0.50 & -12.9\% & +12.5\% & 8.5\% & 18.3\% \\
+benchmark & Buy\_and\_Hold & +206.3\% & +17.8\% & 0.40 & -32.1\% & +7.7\% & 0.0\% & 100.0\% \\
+gated\_ml & Gated\_ML\_FallbackFund & +205.6\% & +17.8\% & 0.40 & -32.1\% & +7.7\% & 1.2\% & 100.0\% \\
+ungated\_ml & ML\_PRidge\_CostZone & +205.6\% & +17.8\% & 0.40 & -32.1\% & +7.7\% & 1.2\% & 100.0\% \\
+fixed\_rule & Fixed\_Fundamentalist & +205.6\% & +17.8\% & 0.40 & -32.1\% & +7.7\% & 1.2\% & 100.0\% \\
+naive\_heuristic & Naive\_RandomMonkey & +117.1\% & +12.2\% & 0.21 & -30.1\% & +7.1\% & 33.4\% & 50.0\% \\
+ungated\_ml & ML\_PMEnsemble\_CostZone & +92.1\% & +10.0\% & 0.14 & -36.5\% & +3.8\% & 17.1\% & 64.6\% \\
+gated\_ml & Gated\_ML\_FallbackSMA10 & +83.3\% & +9.3\% & 0.11 & -48.5\% & +3.7\% & 20.7\% & 50.0\% \\
+fixed\_rule & Fixed\_SMA10m & +83.3\% & +9.3\% & 0.11 & -48.5\% & +3.7\% & 20.7\% & 50.0\% \\
+benchmark & Cash\_CDI & +82.5\% & +9.2\% & 0.00 & 0.0\% & +8.8\% & 0.0\% & 0.0\% \\
+ungated\_ml & ML\_PRidge\_Marginal & +82.5\% & +9.2\% & 0.00 & 0.0\% & +8.8\% & 0.0\% & 0.0\% \\
+expost\_bound & ML\_ExPostBest\_Marginal & +82.5\% & +9.2\% & 0.00 & 0.0\% & +8.8\% & 0.0\% & 0.0\% \\
+ungated\_ml & ML\_PMEnsemble\_Marginal & +82.5\% & +9.2\% & 0.00 & 0.0\% & +8.8\% & 0.0\% & 0.0\% \\
+gated\_ml & Gated\_ML\_FallbackCDI & +82.5\% & +9.2\% & 0.00 & 0.0\% & +8.8\% & 0.0\% & 0.0\% \\
+ungated\_ml & ML\_PMEnsemble\_ForecastDist & +67.3\% & +7.8\% & -0.00 & -27.0\% & +5.1\% & 22.0\% & 31.7\% \\
+ungated\_ml & ML\_PRidge\_ForecastDist & +12.8\% & +1.8\% & -0.18 & -32.1\% & -4.0\% & 8.5\% & 69.5\% \\
+naive\_heuristic & Naive\_Contrarian & -12.6\% & -2.0\% & -0.51 & -33.6\% & -5.4\% & 36.6\% & 43.9\% \\
+\bottomrule
+\end{tabular}

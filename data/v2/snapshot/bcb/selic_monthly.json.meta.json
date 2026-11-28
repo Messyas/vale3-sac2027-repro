@@ -1,0 +1,7 @@
+{
+  "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.4390/dados?formato=json&dataInicial=01/01/2004&dataFinal=30/09/2026",
+  "file": "bcb/selic_monthly.json",
+  "bytes": 10102,
+  "sha256": "46092c7bf330a45a1bd4149726dfd07acfaa7e85bb40bad077c9791e49c88720",
+  "retrieved_at_utc": "2026-11-28T00:22:10.827944+00:00"
+}

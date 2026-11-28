@@ -1,0 +1,7 @@
+{
+  "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EBVSP?period1=1072915200&period2=1790812800&interval=1d&events=div%2Csplits",
+  "file": "yahoo/ibov.json",
+  "bytes": 340219,
+  "sha256": "ef7398664d0c8254a2215884e37719e67a61ba9673a6cc955d00eed3732b9379",
+  "retrieved_at_utc": "2026-11-28T00:21:49.741993+00:00"
+}

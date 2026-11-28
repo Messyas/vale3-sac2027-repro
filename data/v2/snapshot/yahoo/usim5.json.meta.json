@@ -1,0 +1,7 @@
+{
+  "url": "https://query1.finance.yahoo.com/v8/finance/chart/USIM5.SA?period1=1072915200&period2=1790812800&interval=1d&events=div%2Csplits",
+  "file": "yahoo/usim5.json",
+  "bytes": 613838,
+  "sha256": "0fc26e87e107505913ccbbee789fd39392bc99e8a554745138bba89428aec261",
+  "retrieved_at_utc": "2026-11-28T00:21:58.157966+00:00"
+}

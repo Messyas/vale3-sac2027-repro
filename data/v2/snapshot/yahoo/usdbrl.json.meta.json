@@ -1,0 +1,7 @@
+{
+  "url": "https://query1.finance.yahoo.com/v8/finance/chart/BRL%3DX?period1=1072915200&period2=1790812800&interval=1d&events=div%2Csplits",
+  "file": "yahoo/usdbrl.json",
+  "bytes": 594408,
+  "sha256": "b4ce5e30bcd392240a1509263da589b52db9bb1b0dcd607a8f763b877150fd82",
+  "retrieved_at_utc": "2026-11-28T00:21:57.224231+00:00"
+}

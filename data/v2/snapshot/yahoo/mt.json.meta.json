@@ -1,0 +1,7 @@
+{
+  "url": "https://query1.finance.yahoo.com/v8/finance/chart/MT?period1=1072915200&period2=1790812800&interval=1d&events=div%2Csplits",
+  "file": "yahoo/mt.json",
+  "bytes": 630666,
+  "sha256": "9c5cab97832f8d509cfc4a2c003a7c44a9e415ad544f66973081244bcd424592",
+  "retrieved_at_utc": "2026-11-28T00:21:52.056895+00:00"
+}

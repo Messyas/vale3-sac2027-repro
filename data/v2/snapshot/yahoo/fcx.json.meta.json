@@ -1,0 +1,7 @@
+{
+  "url": "https://query1.finance.yahoo.com/v8/finance/chart/FCX?period1=1072915200&period2=1790812800&interval=1d&events=div%2Csplits",
+  "file": "yahoo/fcx.json",
+  "bytes": 627366,
+  "sha256": "8c9b394cd923009e3c705be5a63a381e3a2b0f27e1f1418e3c989495e0e73dde",
+  "retrieved_at_utc": "2026-11-28T00:21:46.528443+00:00"
+}

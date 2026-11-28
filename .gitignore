@@ -6,3 +6,8 @@ __pycache__/
 results/output/
 /figures/
 *.egg-info/
+acoes-artigo/*.aux
+acoes-artigo/*.bbl
+acoes-artigo/*.blg
+acoes-artigo/*.log
+acoes-artigo/*.out

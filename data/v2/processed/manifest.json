@@ -1,0 +1,9 @@
+{
+  "assets": 15,
+  "files": {
+    "panel_monthly_cvm.csv": "174faac51e2671b12818865ce4ecb1a7b0065a4e71b878842f983b4d107fbc7e",
+    "panel_monthly_long.csv": "61f0aff9c76aeb2ab1d8f6fac4be02b118d2917d2b627201e202794cbd5d8c2c",
+    "panel_weekly.csv": "921721eacd2f090efcfa3b9bd8e372c86491f0e850815a02457712b4caca5154",
+    "panel_audit.csv": "44d6f0e4e484362301c87edc4de4ee56d1a4bd2dc48a47f410a7902490da6666"
+  }
+}

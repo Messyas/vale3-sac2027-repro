@@ -1,0 +1,7 @@
+{
+  "url": "https://query1.finance.yahoo.com/v8/finance/chart/XLI?period1=1072915200&period2=1790812800&interval=1d&events=div%2Csplits",
+  "file": "yahoo/xli.json",
+  "bytes": 627325,
+  "sha256": "01a0da43b956278387088f1e6b3145cc79a139ef21c76a782db19bd48595a35a",
+  "retrieved_at_utc": "2026-11-28T00:22:04.906457+00:00"
+}

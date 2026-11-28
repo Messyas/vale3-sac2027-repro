@@ -1,0 +1,7 @@
+{
+  "url": "https://query1.finance.yahoo.com/v8/finance/chart/AXIA3.SA?period1=1072915200&period2=1790812800&interval=1d&events=div%2Csplits",
+  "file": "yahoo/axia3.json",
+  "bytes": 624521,
+  "sha256": "19b1473b5514fc469538a2d93c6d52dd87be93edd98708a716eb91f526e8b604",
+  "retrieved_at_utc": "2026-11-28T00:21:38.405014+00:00"
+}

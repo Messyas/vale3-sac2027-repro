@@ -1,0 +1,7 @@
+{
+  "url": "https://query1.finance.yahoo.com/v8/finance/chart/CSNA3.SA?period1=1072915200&period2=1790812800&interval=1d&events=div%2Csplits",
+  "file": "yahoo/csna3.json",
+  "bytes": 612094,
+  "sha256": "8759cbdba0e1b475253277b0c812132363652d50696270dd7a43ba307dc7aa65",
+  "retrieved_at_utc": "2026-11-28T00:21:43.449383+00:00"
+}

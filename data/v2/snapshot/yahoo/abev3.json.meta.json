@@ -1,0 +1,7 @@
+{
+  "url": "https://query1.finance.yahoo.com/v8/finance/chart/ABEV3.SA?period1=1072915200&period2=1790812800&interval=1d&events=div%2Csplits",
+  "file": "yahoo/abev3.json",
+  "bytes": 628313,
+  "sha256": "413798d6397655ef676242f0ff4738a5eda1e5096a5344feabbbd64f1631e38b",
+  "retrieved_at_utc": "2026-11-28T00:21:37.351611+00:00"
+}

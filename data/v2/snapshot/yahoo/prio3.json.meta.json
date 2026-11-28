@@ -1,0 +1,7 @@
+{
+  "url": "https://query1.finance.yahoo.com/v8/finance/chart/PRIO3.SA?period1=1072915200&period2=1790812800&interval=1d&events=div%2Csplits",
+  "file": "yahoo/prio3.json",
+  "bytes": 434427,
+  "sha256": "6125bb29040bd13b6bc329de795dec4eed88cb209beffeee1a4a6834711d7ee9",
+  "retrieved_at_utc": "2026-11-28T00:21:55.118898+00:00"
+}

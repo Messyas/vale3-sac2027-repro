@@ -1,0 +1,7 @@
+{
+  "url": "https://query1.finance.yahoo.com/v8/finance/chart/WEGE3.SA?period1=1072915200&period2=1790812800&interval=1d&events=div%2Csplits",
+  "file": "yahoo/wege3.json",
+  "bytes": 621651,
+  "sha256": "eeef7cc35cc09afea60154dd1ab73aa7b8a99e0d81987c6b9e43c3ab55fcf260",
+  "retrieved_at_utc": "2026-11-28T00:22:00.421048+00:00"
+}

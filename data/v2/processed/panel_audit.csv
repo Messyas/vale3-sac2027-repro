@@ -1,0 +1,16 @@
+asset,sector,cluster,monthly_p_rows,monthly_pf_rows,monthly_long_p_rows,weekly_p_rows,median_fund_age_days
+VALE3,Mining & Steel,mining_steel,176,162,260,765,88.0
+GGBR4,Mining & Steel,mining_steel,176,163,260,765,91.0
+CSNA3,Mining & Steel,mining_steel,176,161,260,765,92.0
+USIM5,Mining & Steel,mining_steel,176,162,260,765,74.5
+PETR4,Oil & Gas,b3_liquid,176,163,260,765,91.0
+PRIO3,Oil & Gas,b3_liquid,176,162,0,765,119.5
+AXIA3,Utilities,b3_liquid,176,161,260,765,92.0
+WEGE3,Industrials,b3_liquid,176,163,260,765,62.0
+ABEV3,Consumer Staples,b3_liquid,176,163,260,765,91.0
+B3SA3,Financial Services,b3_liquid,176,163,0,765,91.0
+ITUB4,Banks,b3_liquid,176,139,260,765,91.0
+BBDC4,Banks,b3_liquid,176,161,0,765,212.0
+BBAS3,Banks,b3_liquid,176,162,260,765,212.0
+IBOV,Index,indices,176,0,260,765,
+DJI,Index,indices,176,0,260,765,

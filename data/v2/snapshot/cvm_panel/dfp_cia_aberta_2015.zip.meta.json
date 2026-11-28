@@ -1,0 +1,25 @@
+{
+  "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2015.zip",
+  "source_sha256": "39a7001be9eaa91a6acc83831c816794df4f92441d7702b80da6c4b234352b4e",
+  "source_bytes": 8987623,
+  "retrieved_at_utc": "2026-11-28T00:22:29.769475+00:00",
+  "file": "cvm_panel/dfp_cia_aberta_2015.zip",
+  "bytes": 49316,
+  "sha256": "bdb522924e7e5bbb52a770860a49e1d1c2d189d1721ee610f086cea9654ea4ba",
+  "company_codes": [
+    906,
+    1023,
+    2437,
+    3980,
+    4030,
+    4170,
+    5410,
+    9512,
+    14320,
+    18112,
+    19348,
+    21610,
+    22187,
+    23264
+  ]
+}

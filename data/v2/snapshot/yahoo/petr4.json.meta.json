@@ -1,0 +1,7 @@
+{
+  "url": "https://query1.finance.yahoo.com/v8/finance/chart/PETR4.SA?period1=1072915200&period2=1790812800&interval=1d&events=div%2Csplits",
+  "file": "yahoo/petr4.json",
+  "bytes": 617581,
+  "sha256": "f61a545a11ca6a3eceffc7d92af2cc54c86e1614a334a08707a95eac7be641c7",
+  "retrieved_at_utc": "2026-11-28T00:21:54.026009+00:00"
+}

@@ -1,0 +1,7 @@
+{
+  "url": "https://query1.finance.yahoo.com/v8/finance/chart/XOM?period1=1072915200&period2=1790812800&interval=1d&events=div%2Csplits",
+  "file": "yahoo/xom.json",
+  "bytes": 619403,
+  "sha256": "ea523ed48251842f267cf6053afcf4083285e1b1c03a32f98a6c863a7ace49c8",
+  "retrieved_at_utc": "2026-11-28T00:22:08.123328+00:00"
+}

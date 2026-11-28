@@ -1,0 +1,7 @@
+{
+  "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EDJI?period1=1072915200&period2=1790812800&interval=1d&events=div%2Csplits",
+  "file": "yahoo/dji.json",
+  "bytes": 553033,
+  "sha256": "44c67acfe0252750740ecb407bb1cea791c9dc587d3d7149c1e5f500f45fd57b",
+  "retrieved_at_utc": "2026-11-28T00:21:45.393283+00:00"
+}

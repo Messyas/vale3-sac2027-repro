@@ -1,0 +1,233 @@
+# Multi-asset and multi-horizon configuration for v2 revision.
+# All 13 B3 equities are selected by objective liquidity / Ibovespa relevance
+# plus full Mining & Steel cluster coverage, alongside Ibovespa and Dow Jones.
+# Excluded from the balanced 2012-2026 panel due to short listing history (< 72m
+# pre-evaluation training): CMIN3 (IPO Feb 2021) and BPAC11 (unit listing Feb 2017).
+
+collection:
+  yahoo_start: "2004-01-01"
+  yahoo_end_exclusive: "2026-10-01"
+  last_decision_month: "2026-08"
+  retrospect_through: "2025-12"
+  first_cvm_year: 2011
+  last_cvm_year: 2026
+  bcb_start: "01/01/2004"
+  bcb_end: "30/09/2026"
+  retries: 3
+  timeout_seconds: 90
+
+horizons:
+  monthly_cvm:
+    first_month: "2012-01"
+    last_decision_month: "2026-08"
+    retrospect_through: "2025-12"
+    min_train: 72
+  monthly_long:
+    first_month: "2005-01"
+    last_decision_month: "2026-08"
+    retrospect_through: "2025-12"
+    min_train: 72
+  weekly:
+    first_date: "2012-01-01"
+    last_decision_date: "2026-08-31"
+    retrospect_through: "2025-12-31"
+    min_train: 156  # 3 years of weekly observations
+
+inference:
+  alpha: 0.05
+  nw_lags_monthly: 3
+  nw_lags_weekly: 4
+  cutoff: 0.6745
+  bootstrap_resamples: 5000
+  bootstrap_block_monthly: 6
+  bootstrap_block_weekly: 12
+  seed: 2027
+  transaction_costs_bps: [0, 10, 25, 50]
+  cer_gamma: 3.0
+
+aux_symbols:
+  bhp: "BHP"
+  rio: "RIO"
+  fcx: "FCX"
+  nue: "NUE"
+  mt: "MT"
+  xom: "XOM"
+  cvx: "CVX"
+  xle: "XLE"
+  xlu: "XLU"
+  xli: "XLI"
+  xlp: "XLP"
+  xlf: "XLF"
+  xlb: "XLB"
+  gspc: "^GSPC"
+  usdbrl: "BRL=X"
+
+assets:
+  # --- Cluster 1: Mining & Steel (B3) ---
+  - id: VALE3
+    name: "Vale"
+    symbol: "VALE3.SA"
+    market: "B3"
+    sector: "Mining & Steel"
+    cluster: "mining_steel"
+    cvm_codes: [4170]
+    peers: ["bhp", "rio"]
+    is_bank: false
+    long_history_eligible: true
+
+  - id: GGBR4
+    name: "Gerdau"
+    symbol: "GGBR4.SA"
+    market: "B3"
+    sector: "Mining & Steel"
+    cluster: "mining_steel"
+    cvm_codes: [3980]
+    peers: ["nue", "mt"]
+    is_bank: false
+    long_history_eligible: true
+
+  - id: CSNA3
+    name: "CSN"
+    symbol: "CSNA3.SA"
+    market: "B3"
+    sector: "Mining & Steel"
+    cluster: "mining_steel"
+    cvm_codes: [4030]
+    peers: ["bhp", "rio", "mt"]
+    is_bank: false
+    long_history_eligible: true
+
+  - id: USIM5
+    name: "Usiminas"
+    symbol: "USIM5.SA"
+    market: "B3"
+    sector: "Mining & Steel"
+    cluster: "mining_steel"
+    cvm_codes: [14320]
+    peers: ["nue", "mt"]
+    is_bank: false
+    long_history_eligible: true
+
+  # --- Cluster 2: Most Liquid Cross-Sector B3 Blue Chips ---
+  - id: PETR4
+    name: "Petrobras"
+    symbol: "PETR4.SA"
+    market: "B3"
+    sector: "Oil & Gas"
+    cluster: "b3_liquid"
+    cvm_codes: [9512]
+    peers: ["xom", "cvx"]
+    is_bank: false
+    long_history_eligible: true
+
+  - id: PRIO3
+    name: "PRIO"
+    symbol: "PRIO3.SA"
+    market: "B3"
+    sector: "Oil & Gas"
+    cluster: "b3_liquid"
+    cvm_codes: [22187]
+    peers: ["xom", "cvx", "xle"]
+    is_bank: false
+    long_history_eligible: false
+
+  - id: AXIA3
+    name: "Axia Energia (ex-Eletrobras)"
+    symbol: "AXIA3.SA"
+    market: "B3"
+    sector: "Utilities"
+    cluster: "b3_liquid"
+    cvm_codes: [2437]
+    peers: ["xlu"]
+    is_bank: false
+    long_history_eligible: true
+
+  - id: WEGE3
+    name: "WEG"
+    symbol: "WEGE3.SA"
+    market: "B3"
+    sector: "Industrials"
+    cluster: "b3_liquid"
+    cvm_codes: [5410]
+    peers: ["xli"]
+    is_bank: false
+    long_history_eligible: true
+
+  - id: ABEV3
+    name: "Ambev"
+    symbol: "ABEV3.SA"
+    market: "B3"
+    sector: "Consumer Staples"
+    cluster: "b3_liquid"
+    cvm_codes: [18112, 23264]
+    peers: ["xlp"]
+    is_bank: false
+    long_history_eligible: true
+
+  - id: B3SA3
+    name: "B3"
+    symbol: "B3SA3.SA"
+    market: "B3"
+    sector: "Financial Services"
+    cluster: "b3_liquid"
+    cvm_codes: [21610]
+    peers: ["xlf"]
+    is_bank: false
+    long_history_eligible: false
+
+  - id: ITUB4
+    name: "Itau Unibanco"
+    symbol: "ITUB4.SA"
+    market: "B3"
+    sector: "Banks"
+    cluster: "b3_liquid"
+    cvm_codes: [19348]
+    peers: ["xlf"]
+    is_bank: true
+    long_history_eligible: true
+
+  - id: BBDC4
+    name: "Bradesco"
+    symbol: "BBDC4.SA"
+    market: "B3"
+    sector: "Banks"
+    cluster: "b3_liquid"
+    cvm_codes: [906]
+    peers: ["xlf"]
+    is_bank: true
+    long_history_eligible: false
+
+  - id: BBAS3
+    name: "Banco do Brasil"
+    symbol: "BBAS3.SA"
+    market: "B3"
+    sector: "Banks"
+    cluster: "b3_liquid"
+    cvm_codes: [1023]
+    peers: ["xlf"]
+    is_bank: true
+    long_history_eligible: true
+
+  # --- Cluster 3: Broad Equity Market Indices (Block P only) ---
+  - id: IBOV
+    name: "Ibovespa"
+    symbol: "^BVSP"
+    market: "B3"
+    sector: "Index"
+    cluster: "indices"
+    cvm_codes: []
+    peers: ["gspc"]
+    is_bank: false
+    long_history_eligible: true
+
+  - id: DJI
+    name: "Dow Jones"
+    symbol: "^DJI"
+    market: "US"
+    sector: "Index"
+    cluster: "indices"
+    cvm_codes: []
+    peers: ["gspc"]
+    is_bank: false
+    long_history_eligible: true
+
