@@ -1,0 +1,629 @@
+%% ACM sigconf blind review format (nonacm) - Versão em Português
+\documentclass[sigconf,review,anonymous,nonacm]{acmart}
+\setkeys{acmart.cls}{balance=false}
+
+\settopmatter{printacmref=false}
+\setcopyright{none}
+\renewcommand\footnotetextcopyrightpermission[1]{}
+
+\usepackage[brazilian]{babel}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{multirow}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\definecolor{pipeBlue}{HTML}{2A78D6}
+\definecolor{pipeOrange}{HTML}{D95F02}
+\definecolor{pipeTeal}{HTML}{1B9E77}
+\definecolor{pipeSlate}{HTML}{4A5568}
+\setlength{\textfloatsep}{9pt plus 2pt minus 2pt}
+\setlength{\dbltextfloatsep}{9pt plus 2pt minus 2pt}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{2pt}
+
+\AtBeginDocument{\providecommand\BibTeX{{Bib\TeX}}}
+
+\title{Quando um Modelo de Previsão Financeira Deve Ser Promovido? Testes Sequenciais, Camadas de Decisão Desacopladas e Evidência Multiativos}
+
+\begin{abstract}
+Promover um modelo de aprendizado de máquina (AM) para previsão de retornos à alocação em produção exige critérios estatísticos que bloqueiem preditores não validados sem suprimir sinais genuínos nem inflar falsas promoções ao longo de reavaliações repetidas. Desenvolvemos e auditamos um arcabouço estatístico de promoção de modelos em um painel \emph{point-in-time} de 15 ativos---quatro ações brasileiras de mineração e siderurgia (VALE3, GGBR4, CSNA3, USIM5), nove \emph{blue chips} líquidas multissetoriais da B3 (PETR4, PRIO3, AXIA3, WEGE3, ABEV3, B3SA3, ITUB4, BBDC4, BBAS3) e dois índices amplos (Ibovespa e Dow Jones)---cobrindo horizontes mensal com dados da CVM (2012--2026), mensal estendido (2005--2026) e semanal (2012--2026) em nove famílias econométricas e de AM (ARIMAX, SARIMAX, GARCH-ARX, Ridge, RidgeCV, ElasticNet, Random Forest, Gradient Boosting e Ensemble).
+
+Apresentamos quatro contribuições. Primeiro, nossa auditoria de tamanho em amostra finita do teste de Clark--West (CW) entre estimadores lineares, penalizados, de séries temporais e não lineares sob processos nulos i.i.d.\ e bloco-heterocedásticos mostra que o CW isolado infla levemente árvores flexíveis (6,0--6,5\%), enquanto o portão conjunto ($R^2_{\mathrm{OS}}>0 \wedge p_{\mathrm{CW}}<0{,}05$) restaura o tamanho para $\le 4{,}5\%$ e a correção de Holm mantém o erro familiar de 4 candidatos em 3,0\% (contra 8,5\% sem ajuste). Segundo, diagnosticamos uma \emph{armadilha de discretização marginal}: aplicar cortes marginais ($\hat{\mu}_t \pm 0{,}6745\hat{\sigma}_{y,t}$) sobre previsões da média condicional suprime sinais direcionais mesmo com $R^2=5\%$ verdadeiro (taxa direcional de 1,7\%, Sharpe de 0,12), enquanto camadas desacopladas por quantis da distribuição de previsões ou probabilidades condicionais elevam a atividade para 49--51\% e o Sharpe para 0,47--0,48; nos 15 ativos, a proporção lateral em janela expansiva desvia de 50\% (37,5--72,9\%) conforme mudanças de volatilidade ($\sigma_{\mathrm{eval}}/\bar{\sigma}_{\mathrm{train}}$), mitigadas por volatilidade móvel/EWMA. Terceiro, testes repetidos em janelas sobrepostas inflam a falsa promoção de 2,8\% (teste único) para 7,1\% (gatilho por deriva) e 14,4\% (mensal), enquanto o gasto de alfa de Lan--DeMets O'Brien--Fleming (0,3--1,8\%) e um \emph{e-process} CW \emph{anytime-valid} (0,1--0,7\%) controlam rigorosamente o risco sequencial. Quarto, em 711 configurações reais, modelos lineares penalizados e \emph{ensembles} superam ARIMAX, GARCH-ARX e SARIMAX; apenas ITUB4 passa no Holm por ativo, mas falha no BH-FDR do painel, no \emph{e-process} e torna-se negativa em 2026. \emph{Backtests} líquidos de custos (0--50\,bps) contra Buy-and-Hold, CDI, regras transparentes (fundamentalista CVM e SMA-10m) e heurísticas ingênuas confirmam que o \emph{fallback} protegido preserva capital, enquanto curvas de poder mostram que detectar $R^2$ mensal de 1\% com 80\% de poder exige $\sim 1{.}000$ meses---tornando o baixo poder em séries mensais individuais uma limitação estrutural central.
+\end{abstract}
+
+\begin{CCSXML}
+<ccs2012>
+  <concept><concept_id>10010147.10010257.10010293.10010294</concept_id><concept_desc>Computing methodologies~Machine learning</concept_desc><concept_significance>500</concept_significance></concept>
+  <concept><concept_id>10010405.10010455</concept_id><concept_desc>Applied computing~Economics</concept_desc><concept_significance>300</concept_significance></concept>
+  <concept><concept_id>10002951.10003227.10003351</concept_id><concept_desc>Information systems~Decision support systems</concept_desc><concept_significance>300</concept_significance></concept>
+</ccs2012>
+\end{CCSXML}
+
+\ccsdesc[500]{Computing methodologies~Machine learning}
+\ccsdesc[300]{Applied computing~Economics}
+\ccsdesc[300]{Information systems~Decision support systems}
+\keywords{Aprendizado de máquina, promoção de modelos, testes sequenciais, e-valores anytime-valid, avaliação fora da amostra, discretização, custos de transação}
+
+\begin{document}
+\raggedbottom\relax
+\setlength{\emergencystretch}{1em}
+\maketitle
+
+\section{Introdução}
+\label{sec:intro}
+
+Modelos de aprendizado de máquina (AM) para previsão de retornos prometem adaptação a regimes de mercado, porém retornos mensais e semanais apresentam razão sinal-ruído muito baixa~\cite{fama1970,cont2001,welch2008,goyal2024}. Promover um preditor não validado à alocação real expõe carteiras a giro excessivo, vazamento temporal (\emph{look-ahead}) e sobreajuste de \emph{backtest}~\cite{bailey2014,lopezdeprado2018}, enquanto filtros \emph{ad hoc} arriscam descartar sinais legítimos. Uma resposta metodológica rigorosa é o \emph{portão estatístico de promoção}: um modelo candidato só orienta decisões após superar um referencial transparente fora da amostra sob estrito controle \emph{point-in-time}, recorrendo a um referencial de contingência (\emph{fallback}) caso contrário.
+
+Operacionalizar testes econométricos de previsão como critério recorrente de promoção expõe quatro modos de falha raramente tratados em conjunto em AM financeiro: (1) o teste de Clark--West (CW)~\cite{clark2007} foi derivado para modelos lineares aninhados por mínimos quadrados, exigindo verificação do erro Tipo I em amostra finita para estimadores penalizados, de séries temporais e não lineares, junto a testes não aninhados como Giacomini--White~\cite{giacomini2006}; (2) discretizar previsões da média condicional por quantis marginais do retorno ($\hat{\mu}_t \pm 0{,}6745\hat{\sigma}_{y,t}$)~\cite{palhares2025,palhares2026} suprime ações direcionais porque $\sigma_{\hat{y}}^2 \approx R^2\sigma_y^2 \ll \sigma_y^2$, enquanto mudanças de volatilidade distorcem proporções de classe em janelas expansivas; (3) retestar portões com $\alpha$ fixo em janelas expansivas sobrepostas durante retreinamentos periódicos ou por deriva de conceito~\cite{gama2014} induz inflação severa por parada opcional (\emph{optional stopping}); e (4) horizontes mensais individuais ($T \approx 82$) possuem poder estatístico muito baixo para $R^2$ mensais realistas de 0,4--1,0\%~\cite{gu2020}, além de menor erro quadrático não garantir ganhos líquidos sobre Buy-and-Hold, renda fixa, regras transparentes ou heurísticas ingênuas~\cite{campbell2008,malkiel1973}.
+
+Abordamos os quatro problemas em um arcabouço reprodutível de promoção de modelos avaliado em um \textbf{painel \emph{point-in-time} de 15 ativos e três horizontes}---quatro ações de mineração e siderurgia (VALE3, GGBR4, CSNA3, USIM5), nove \emph{blue chips} líquidas da B3 (PETR4, PRIO3, AXIA3, WEGE3, ABEV3, B3SA3, ITUB4, BBDC4, BBAS3) e dois índices amplos (Ibovespa e Dow Jones)---nas séries mensal CVM (2012--2026), mensal estendida (2005--2026) e semanal (2012--2026). Nossas quatro contribuições são:
+\begin{itemize}
+  \item \textbf{Tamanho em amostra finita e poder por horizonte.} Auditamos o erro Tipo I do CW e do portão conjunto em dez famílias lineares, penalizadas, de séries temporais e não lineares sob processos nulos i.i.d.\ e bloco-heterocedásticos, incorporamos controle de multiplicidade de Holm no portão e traçamos curvas de poder até $T=1{.}000$ períodos.
+  \item \textbf{Armadilha de discretização marginal e regimes de volatilidade.} Explicamos o desvio da classe lateral em janela expansiva via $\sigma_{\mathrm{eval}}/\bar{\sigma}_{\mathrm{train}}$, mostramos que volatilidade móvel/EWMA reduz o atraso de regime e comparamos cortes marginais a três camadas de decisão desacopladas \emph{point-in-time} em dados sintéticos e reais.
+  \item \textbf{Portão sequencial de promoção.} Quantificamos a inflação do Tipo I em reauditorias periódicas e por deriva Kolmogorov--Smirnov (KS), mostrando que a confirmação em 2 passos falha, e validamos dois remédios formais: gasto de alfa de Lan--DeMets O'Brien--Fleming e um \emph{e-process} CW \emph{anytime-valid} autonormalizado.
+  \item \textbf{Benchmark econométrico vs.\ AM multiativos e auditoria econômica.} Em 711 configurações reais comparamos ARIMAX, SARIMAX e GARCH-ARX contra modelos lineares regularizados e árvores, analisamos o caso instrutivo de ITUB4 (aprovado no Holm por ativo, mas reprovado no FDR do painel, no \emph{e-process} e em 2026) e avaliamos carteiras líquidas (0--50\,bps) contra regras e heurísticas ingênuas.
+\end{itemize}
+
+\section{Fundamentação e Trabalhos Relacionados}
+\label{sec:background}
+
+\subsection{Previsibilidade de Retornos e Modelos Econométricos vs.\ AM}
+A eficiência informacional fraca implica rápida precificação da informação pública, deixando retornos futuros com baixa autocorrelação, caudas pesadas e agrupamento de volatilidade~\cite{fama1970,mandelbrot1963,fama1965,cont2001,campbell1997}. A maioria dos preditores históricos falha em superar a média histórica expansiva fora da amostra~\cite{welch2008,goyal2024}; restrições econômicas e combinações de previsões geram $R^2_{\mathrm{OS}}$ mensais modestos~\cite{campbell2008,rapach2010}, enquanto grandes painéis de AM atingem 0,4--1,0\%~\cite{gu2020}. Estimadores lineares penalizados como Ridge~\cite{hoerl1970} permanecem referências centrais na precificação empírica de ativos~\cite{kelly2024} ao lado de ARIMAX~\cite{hyndman2018} e GARCH~\cite{bollerslev1986}, exigindo controle de múltiplos testes e sobreajuste sempre que muitos modelos ou ativos são avaliados~\cite{bailey2014,harvey2016,holm1979,benjamini1995}.
+
+\subsection{Discretização do Alvo e Mapeamento de Decisão}
+Mapear variáveis econômicas contínuas em estados discretos é prática consolidada em sistemas de decisão~\cite{dougherty1995,garcia2013,mckelvey1975}, incluindo esquemas gaussianos ($\pm 1\sigma$, $\pm 0{,}6745\sigma$ visando 25/50/25) para ciclos macroeconômicos brasileiros~\cite{palhares2021,palhares2025,palhares2026}. Aplicar cortes da distribuição marginal diretamente sobre \emph{previsões} de regressão, contudo, confunde a dispersão dos retornos com a variância bem menor das esperanças condicionais. O F1 Macro~\cite{sokolova2009} expõe o colapso para a classe majoritária, enquanto a validação econômica exige Sharpe líquido, \emph{drawdown} máximo, giro e Retorno Equivalente Certo (CER)~\cite{campbell2008} frente a regras de tendência~\cite{faber2007,moskowitz2012} e heurísticas aleatórias~\cite{malkiel1973}.
+
+\subsection{Testes de Previsão e Promoção Sequencial de Modelos}
+Janelas expansivas cronológicas e alinhamento \emph{point-in-time} evitam vazamento temporal~\cite{bergmeir2012,kaufman2012,lopezdeprado2018}. Comparações aninhadas contra a média histórica usam o teste CW ajustado por MSPE~\cite{clark2007} com variância HAC de Newey--West~\cite{neweywest1987}, verificados por Giacomini--White~\cite{giacomini2006} e \emph{bootstrap} circular em blocos~\cite{politis1992}. Quando o retreinamento ocorre periodicamente ou por testes de deriva KS~\cite{massey1951,gama2014}, reavaliações em históricos sobrepostos geram inflação por parada opcional, exigindo gasto sequencial de alfa~\cite{obrien1979,landemets1983} ou \emph{e-processes} \emph{anytime-valid}~\cite{delapena1999,ramdas2023}.
+
+\section{Dados, Regimes de Volatilidade e Mapeamento de Decisão}
+\label{sec:data}
+
+\subsection{Painel Multiativos Point-in-Time}
+Construímos um \emph{snapshot} público imutável e verificado por \emph{hash} criptográfico com 15 ativos em três agrupamentos (Tabela~\ref{tab:assets}): \textbf{Mineração \& Siderurgia (4 ações B3):} VALE3, GGBR4, CSNA3, USIM5 (pareadas a pares globais listados nos EUA: BHP, RIO, NUE, MT); \textbf{Blue Chips Líquidas Multissetoriais da B3 (9 ações):} PETR4, PRIO3 (Petróleo \& Gás), AXIA3 (Energia Elétrica, antiga Eletrobras), WEGE3 (Bens Industriais), ABEV3 (Consumo), B3SA3 (Serviços Financeiros) e ITUB4, BBDC4, BBAS3 (Bancos), selecionadas por liquidez/Ibovespa e pareadas a ETFs/ações setoriais dos EUA (XOM, CVX, XLE, XLU, XLI, XLP, XLF)---excluindo CMIN3 (IPO fev./2021) e BPAC11 (units fev./2017) por histórico insuficiente para a janela mínima de 72 meses; e \textbf{Índices Amplos (2):} Ibovespa (IBOV) e Dow Jones (DJI), pareados ao S\&P~500 (\^{}GSPC).
+
+Fechamentos ajustados por proventos vêm do Yahoo Finance (2004--2026), demonstrações consolidadas trimestrais (ITR) e anuais (DFP) de 31 arquivos da CVM (2011--2026) reduzidas deterministicamente aos 14 códigos de emissor (unificando a reorganização da Ambev de 2013 do código CVM 18112 para 23264) e a taxa livre de risco mensal brasileira da série BCB SGS 4391 (CDI). Toda variável obedece à disponibilidade \emph{point-in-time}: datas de decisão são o último pregão do período; pares dos EUA para ativos da B3 usam o último fechamento norte-americano estritamente \emph{anterior} à data de decisão na B3; indicadores contábeis da CVM (margem operacional TTM, fluxo de caixa operacional sobre ativos e crescimento anual de receita de BPA~1, DRE~3.01/3.05 e DFC\_MI~6.01---notando que em bancos DRE~3.01/3.05 reflete receita de intermediação financeira e resultado antes dos impostos) entram um dia corrido após o recebimento (\texttt{DT\_RECEB + 1}); e o treino exclui qualquer linha cujo fechamento-alvo realizado (\texttt{label\_available\_at}) ocorra após a data de decisão. Construímos três horizontes: (i) \textbf{Mensal CVM (2012--2026)}, $R_{\min}=72$ meses, retrospectivo até dez./2025 ($T \approx 59\text{--}96$; $T=82$ na VALE3) mais verificação prospectiva intacta de 8 meses em jan.--ago./2026; (ii) \textbf{Mensal Estendido (2005--2026)}, 12 ativos ($T=180$ meses); e (iii) \textbf{Semanal (2012--2026)}, 15 ativos ($R_{\min}=156$, $T \approx 574$ semanas).
+
+\begin{table*}[t]
+  \caption{Cobertura do painel multiativos (2005--2026) e auditoria mensal de regimes de volatilidade. Train SD é o desvio padrão médio de treino expansivo; Eval SD é o DP realizado na avaliação; Exp., Roll36 e EWMA Side.\ reportam a fração lateral realizada sob cortes $\pm 0{,}6745\hat{\sigma}$.}
+  \label{tab:assets}
+  \footnotesize
+  \renewcommand{\arraystretch}{0.91}
+  \begin{tabular}{llrrrrrrrrr}
+    \toprule
+    Ativo & Setor & PF (m) & Longo (m) & Semanal & Train SD & Eval SD & Razão DP & Exp.\ Lat. & Roll36 Lat. & EWMA Lat. \\
+    \midrule
+    VALE3 & Mineração \& Sid. & 162 & 260 & 765 & 11.0\% & 8.3\% & 0.76 & 65.6\% & 57.3\% & 57.3\% \\
+    GGBR4 & Mineração \& Sid. & 163 & 260 & 765 & 14.1\% & 10.4\% & 0.74 & 70.8\% & 63.5\% & 64.6\% \\
+    CSNA3 & Mineração \& Sid. & 161 & 260 & 765 & 19.3\% & 14.5\% & 0.75 & 68.8\% & 57.3\% & 53.1\% \\
+    USIM5 & Mineração \& Sid. & 162 & 260 & 765 & 20.5\% & 13.0\% & 0.63 & 72.9\% & 62.5\% & 61.5\% \\
+    PETR4 & Petróleo \& Gás & 163 & 260 & 765 & 14.0\% & 10.9\% & 0.78 & 72.9\% & 61.5\% & 61.5\% \\
+    PRIO3 & Petróleo \& Gás & 162 & -- & 765 & 23.3\% & 16.8\% & 0.72 & 71.9\% & 56.2\% & 63.5\% \\
+    AXIA3 & Energia Elétrica & 161 & 260 & 765 & 16.4\% & 13.6\% & 0.83 & 68.8\% & 55.2\% & 57.3\% \\
+    WEGE3 & Bens Industriais & 163 & 260 & 765 & 7.7\% & 9.5\% & 1.23 & 47.9\% & 49.0\% & 53.1\% \\
+    ABEV3 & Consumo & 163 & 260 & 765 & 6.2\% & 7.4\% & 1.20 & 40.6\% & 47.9\% & 41.7\% \\
+    B3SA3 & Serv.\ Financeiros & 163 & -- & 765 & 9.0\% & 10.6\% & 1.17 & 37.5\% & 40.6\% & 38.5\% \\
+    ITUB4 & Bancos & 139 & 260 & 765 & 8.4\% & 8.3\% & 0.99 & 53.1\% & 52.1\% & 53.1\% \\
+    BBDC4 & Bancos & 161 & -- & 765 & 9.2\% & 9.9\% & 1.08 & 39.6\% & 43.8\% & 43.8\% \\
+    BBAS3 & Bancos & 162 & 260 & 765 & 12.4\% & 9.9\% & 0.80 & 69.8\% & 58.3\% & 64.6\% \\
+    IBOV & Índice & -- & 260 & 765 & 6.3\% & 6.3\% & 1.00 & 57.3\% & 56.2\% & 59.4\% \\
+    DJI & Índice & -- & 260 & 765 & 3.8\% & 4.7\% & 1.24 & 46.9\% & 51.0\% & 52.1\% \\
+    \bottomrule
+  \end{tabular}
+\end{table*}
+
+\subsection{Regimes de Volatilidade e Proporções Realizadas}
+\label{sec:volatility}
+Cortes por quantis gaussianos $\hat{\mu}_t \pm 0{,}6745\hat{\sigma}_t$ visam proporções de 25/50/25 (queda, lateralidade e alta) com variância de estimação 51\% menor que quartis amostrais ($1{,}23\,\sigma^2/n$ vs.\ $1{,}86\,\sigma^2/n$) e entropia máxima dados dois momentos~\cite{cover2006}. Contudo, as proporções realizadas permanecem próximas de 25/50/25 \emph{apenas} ex post na amostra completa (ex.: 25,0\% / 54,5\% / 20,5\% na VALE3, $n=176$). Sob janelas expansivas estritas nos 82 meses elegíveis de PF da VALE3, as frações mudam para 18,3\% / 65,9\% / 15,9\% (65,6\% lateral nos 96 meses pós-72m).
+
+A Tabela~\ref{tab:assets} e a Figura~\ref{fig:vol} explicam esse desvio nos 15 ativos. Seja $r = \sigma_{\mathrm{eval}}/\bar{\sigma}_{\mathrm{train}}$; uma mudança de volatilidade gaussiana altera a probabilidade lateral esperada de 50\% para
+\begin{equation}
+  P_{\mathrm{sideways}}(r) = 2\Phi\!\left(\frac{0{,}6745}{r}\right) - 1.
+  \label{eq:volshift}
+\end{equation}
+Na VALE3, a turbulência de 2015--2016 elevou $\bar{\sigma}_{\mathrm{train}} = 11{,}3\%$ (meses PF; 11,0\% nos 96 meses) frente a $\sigma_{\mathrm{eval}} = 8{,}4\%$ em 2019--2025 ($r=0{,}75$), prevendo~\eqref{eq:volshift} 63,1\% lateral (vs.\ 65,9\% observado). No painel completo, toda ação cíclica com menor volatilidade pós-2018 ($r=0{,}63\text{--}0{,}83$) atinge 65,6--72,9\% de lateralidade, enquanto ativos com alta de volatilidade ($r=1{,}08\text{--}1{,}24$: BBDC4, B3SA3, ABEV3, WEGE3, DJI) caem para 37,5--47,9\%. Substituir o DP expansivo por DP móvel de 36 meses ou EWMA ($\lambda=0{,}94$) reduz o desvio médio absoluto frente a 50\% de 14,3\,p.p.\ (expansivo) para 6,8\,p.p.\ (móvel-36m) e 8,0\,p.p.\ (EWMA).
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.90\textwidth]{fig_v2_02_volatility_regimes.png}
+  \caption{Auditoria de regimes de volatilidade ($N=15$). (a) Fração lateral realizada em janela expansiva acompanha $2\Phi(0{,}6745/r)-1$. (b) Volatilidade móvel de 36 meses e EWMA reduzem o atraso de regime em direção a 50\%.}
+  \Description{Gráfico em dois painéis mostrando a razão de volatilidade versus a fração lateral realizada em janela expansiva nos 15 ativos acompanhando a curva gaussiana à esquerda, e a comparação entre janelas expansiva, móvel de 36 meses e EWMA à direita.}
+  \label{fig:vol}
+\end{figure*}
+
+\subsection{Armadilha de Discretização Marginal e Camadas Desacopladas}
+\label{sec:mapping}
+Aplicar bandas marginais $\hat{\mu}_t \pm 0{,}6745\hat{\sigma}_{y,t}$ diretamente a previsões pontuais $\hat{y}_t$ cria um defeito estrutural: para um preditor oráculo $\hat{y}_t = \mathbb{E}[y_t \mid X_t]$ com $R^2$ populacional, $\sigma_{\hat{y}} = \sqrt{R^2}\,\sigma_y$, logo a probabilidade de cruzar a banda marginal é
+\begin{equation}
+  P_{\mathrm{out}}^{\mathrm{oracle}}(R^2) = 2\left[1 - \Phi\!\left(\frac{0{,}6745}{\sqrt{R^2}}\right)\right].
+  \label{eq:oracle_suppression}
+\end{equation}
+Com $R^2 = 5\%$, $0{,}6745/\sqrt{0{,}05}=3{,}02$ desvios resulta em $P_{\mathrm{out}}^{\mathrm{oracle}} = 0{,}26\%$ (0,2 sinais em 82 meses), e com $R^2 = 1\%$, $P_{\mathrm{out}}^{\mathrm{oracle}} \approx 1{,}5 \times 10^{-11}$---suprimindo decisões direcionais mesmo após o modelo ser aprovado no portão.
+
+Para desacoplar validação estatística e mapeamento de decisão sem viés \emph{look-ahead}, avaliamos três camadas estritamente \emph{point-in-time} frente ao corte marginal:
+\begin{enumerate}
+  \item \textbf{Quantis da distribuição de previsões (\texttt{forecast\_dist}):} acompanha desvios passados $d_s = \hat{y}_s - \bar{y}_s$ ($s < t$) e emite SELL se $d_t < \hat{q}_{0{,}25}(d_{1:t-1})$, BUY se $d_t > \hat{q}_{0{,}75}(d_{1:t-1})$ e WAIT caso contrário (após 12 previsões iniciais, com aquecimento via $\pm 0{,}6745\,\hat{\sigma}_d$).
+  \item \textbf{Probabilidade direcional condicional (\texttt{cond\_prob}):} calcula $p_t^{\uparrow} = \Phi((\hat{y}_t - \bar{y}_t)/\hat{\sigma}_{t\mid t-1})$ com volatilidade condicional $\hat{\sigma}_{t\mid t-1}$ de GARCH(1,1)/EWMA, emitindo BUY se $p_t^{\uparrow} \ge 0{,}55$, SELL se $p_t^{\uparrow} \le 0{,}45$ e WAIT no intervalo.
+  \item \textbf{Zona neutra ajustada a custos (\texttt{cost\_zone}):} compara o retorno previsto em excesso ao piso ida-e-volta $\tau = 2 c_{\mathrm{tc}}$ (50\,bps para $c_{\mathrm{tc}} = 25$\,bps), emitindo BUY se $\hat{y}_t - r_{f,t} > \tau$, SELL se $\hat{y}_t - r_{f,t} < -\tau$ e WAIT no meio.
+\end{enumerate}
+
+\section{Modelos, Portões Sequenciais e Protocolo Econômico}
+\label{sec:methodology}
+
+A Figura~\ref{fig:arch} resume o fluxo metodológico vertical separando estimação \emph{point-in-time}, testes sequenciais de promoção, mapeamento desacoplado de decisão, alocação de contingência e reauditoria por deriva.
+
+\begin{figure}[t]
+  \centering
+  \begin{tikzpicture}[
+    font=\sffamily,
+    stage/.style={
+      rectangle, rounded corners=2.5pt, draw=#1, fill=#1!7,
+      line width=0.75pt, align=center, inner sep=5pt,
+      text width=5.35cm
+    },
+    half/.style={
+      rectangle, rounded corners=2.5pt, draw=#1, fill=#1!7,
+      line width=0.75pt, align=center, inner sep=4.5pt,
+      text width=3.05cm
+    },
+    gatebox/.style={
+      rectangle, rounded corners=2.5pt, draw=pipeOrange, fill=pipeOrange!9,
+      line width=0.95pt, align=center, inner sep=5pt,
+      text width=5.35cm
+    },
+    auditbox/.style={
+      rectangle, rounded corners=2.5pt, draw=pipeSlate, fill=pipeSlate!6,
+      dashed, line width=0.75pt, align=center, inner sep=5pt,
+      text width=5.35cm
+    },
+    flow/.style={-{Stealth[length=2.1mm,width=1.5mm]}, line width=0.8pt, draw=pipeSlate},
+    passflow/.style={-{Stealth[length=2.1mm,width=1.5mm]}, line width=0.85pt, draw=pipeTeal},
+    rejflow/.style={-{Stealth[length=2.1mm,width=1.5mm]}, line width=0.85pt, draw=pipeOrange},
+    loopflow/.style={-{Stealth[length=2.1mm,width=1.5mm]}, line width=0.75pt, dashed, draw=pipeSlate}
+  ]
+    % Vertical spine
+    \node[stage=pipeBlue] (data) at (0, 0) {%
+      {\footnotesize\textbf{1. Painel Point-in-Time}}\\[2pt]
+      {\scriptsize Yahoo (2004--26), CVM \texttt{+1d}, BCB CDI;\\15 ativos, 3 horizontes}};
+    \node[stage=pipeBlue, below=0.58cm of data] (est) {%
+      {\footnotesize\textbf{2. Estimação Expansiva}}\\[2pt]
+      {\scriptsize 9 famílias econométricas e de AM;\\CV / BIC interno estrito ($R_{\min}$)}};
+    \node[gatebox, below=0.58cm of est] (gate) {%
+      {\footnotesize\textbf{3. Portão Sequencial de Promoção}}\\[2pt]
+      {\scriptsize $R^2_{\mathrm{OS}}>0 \;\wedge\; p_{\mathrm{Holm}}<\alpha$;\\OBF / E-process ($E_t \ge M/\alpha$)}};
+
+    % Forked outcome branches
+    \coordinate (fork) at ([yshift=-0.42cm]gate.south);
+    \node[half=pipeTeal, anchor=north] (dec) at ([xshift=-1.78cm, yshift=-0.52cm]fork) {%
+      {\footnotesize\textbf{4. Camada de Decisão}}\\[2pt]
+      {\scriptsize Quantis / prob.\ GARCH\\ou zona de custos}};
+    \node[half=pipeSlate, anchor=north] (fallback) at ([xshift=1.78cm, yshift=-0.52cm]fork) {%
+      {\footnotesize\textbf{5b. Regra de Fallback}}\\[2pt]
+      {\scriptsize CDI livre de risco ou\\regra CVM / SMA-10m}};
+    \node[half=pipeTeal, below=0.58cm of dec] (exec) {%
+      {\footnotesize\textbf{5a. Alocação Ativa}}\\[2pt]
+      {\scriptsize Long-only BUY/WAIT/SELL\\líquido de $0\text{--}50$\,bps}};
+
+    % Bottom re-audit stage
+    \node[auditbox, anchor=north] (drift) at ([yshift=-0.62cm]exec.south -| gate.center) {%
+      {\footnotesize\textbf{6. Reauditoria Sequencial}}\\[2pt]
+      {\scriptsize Agenda periódica ou deriva KS 6m ($p_{\mathrm{KS}}<0{,}05$)}};
+
+    % Forward arrows
+    \draw[flow] (data.south) -- (est.north);
+    \draw[flow] (est.south) -- (gate.north);
+    \draw[passflow] ([xshift=-0.95cm]gate.south) |- ([yshift=0.46cm]dec.north)
+      node[pos=0.75, above=2pt, text=pipeTeal] {\scriptsize\textbf{Aprovado}} -- (dec.north);
+    \draw[rejflow] ([xshift=0.95cm]gate.south) |- ([yshift=0.46cm]fallback.north)
+      node[pos=0.75, above=2pt, text=pipeOrange] {\scriptsize\textbf{Rejeitado}} -- (fallback.north);
+    \draw[passflow] (dec.south) -- (exec.north);
+
+    % Dashed monitoring feedback
+    \draw[loopflow] (exec.south) -- (exec.south |- drift.north);
+    \draw[loopflow] (fallback.south) -- node[fill=white, inner sep=2pt, align=center, font=\sffamily\scriptsize, text=pipeSlate] {Retorno $y_t$\\\& dif.\ CW $f_t$} (fallback.south |- drift.north);
+    \draw[loopflow] (drift.west) -- ++(-1.12, 0) |- (est.west)
+      node[pos=0.25, rotate=90, fill=white, inner sep=2pt, font=\sffamily\scriptsize, text=pipeSlate] {Retreinar e retestar};
+  \end{tikzpicture}
+  \caption{Fluxo metodológico vertical separando estimação \emph{point-in-time}, teste sequencial de promoção (Holm + OBF / \emph{e-process}), mapeamento desacoplado, alocação de \emph{fallback} e reauditoria por deriva.}
+  \Description{Fluxograma vertical em uma coluna com seis etapas: Painel Point-in-Time segue para Estimação Expansiva e Portão Sequencial de Promoção. Modelos aprovados vão para Camada de Decisão e Alocação Ativa à esquerda; rejeitados seguem para Regra de Fallback à direita. Retornos realizados e diferenciais CW alimentam a Reauditoria Sequencial, retornando pela margem esquerda à Estimação Expansiva.}
+  \label{fig:arch}
+\end{figure}
+
+\subsection{Blocos de Atributos e Famílias de Modelos}
+Para cada ativo avaliamos três blocos \emph{point-in-time} em datas comuns completas: \textbf{P} (retorno defasado do par setorial), \textbf{PM} (par setorial mais retorno de 1 mês, momento de 3 meses e volatilidade de 21 dias) e \textbf{PF} (par setorial mais os três indicadores CVM, nas 13 ações). Nove famílias pré-especificadas são comparadas à média histórica expansiva $\bar{y}_t$ usando CV expansiva ou BIC estritamente internos:
+\begin{itemize}
+  \item \textbf{Econometria clássica:} \textbf{ARIMAX}$(p,0,q)$ estacionário ($p \in \{0,1\}$, seleção BIC com regressores padronizados), \textbf{SARIMAX}$(1,0,0)\times(1,0,0)_{12}$ sazonal (testando se sazonalidade anual ajuda ou degrada retornos mensais) e \textbf{GARCH\_ARX} (ARX(1)-GARCH(1,1) gerando previsões de média e volatilidade condicional).
+  \item \textbf{Lineares penalizados:} \textbf{Ridge} fixo ($\alpha = 1{,}0$), \textbf{RidgeCV} ($\alpha \in \{0{,}1, 1, 10, 50, 200\}$, CV expansiva em 3 dobras) e \textbf{ElasticNet} (CV expansiva interna). Estimadores lineares penalizados aninham $\bar{y}_t$, ancoram a teoria CW e servem de referência padrão em precificação empírica~\cite{kelly2024}.
+  \item \textbf{AM não linear e combinação:} \textbf{RandomForest} regularizada (150 árvores, profundidade 3, folha mínima 8), \textbf{GradBoost} regularizado (50 árvores, profundidade 2, taxa 0,05, subamostragem 0,8) e um \textbf{Ensemble} equiponderado de RidgeCV, ElasticNet, ARIMAX, RandomForest e GradBoost~\cite{rapach2010}.
+\end{itemize}
+Nos horizontes mensal estendido (2005--2026) e semanal (2012--2026) executamos o núcleo rápido (Ridge, RidgeCV, ElasticNet, RandomForest, GradBoost e Ensemble) nos blocos P e PM.
+
+\subsection{Estatística de Clark--West e Validade Não Linear}
+\label{sec:cw}
+A acurácia contínua principal é o $R^2$ fora da amostra de Campbell--Thompson~\cite{campbell2008}:
+\begin{equation}
+  R^2_{\mathrm{OS}} = 1 - \frac{\sum_{t=1}^{T}(y_t - \hat{y}_t)^2}{\sum_{t=1}^{T}(y_t - \bar{y}_t)^2}.
+  \label{eq:r2os}
+\end{equation}
+O diferencial de perda ajustado por MSPE de Clark--West (2007)~\cite{clark2007} soma $(\hat{y}_t - \bar{y}_t)^2$:
+\begin{equation}
+  f_t = (y_t - \bar{y}_t)^2 - (y_t - \hat{y}_t)^2 + (\hat{y}_t - \bar{y}_t)^2 = 2(y_t - \bar{y}_t)(\hat{y}_t - \bar{y}_t),
+  \label{eq:cw}
+\end{equation}
+resultando em $\mathrm{CW} = \sqrt{T}\,\bar{f}/\hat{\omega}$ com variância HAC de Bartlett/Newey--West~\cite{neweywest1987} ($L=3$ mensal, $L=4$ semanal) e cauda superior unilateral $t_{T-1}$ ($p_{\mathrm{CW}}$). Para qualquer preditor $\mathcal{F}_{t-1}$-mensurável $\hat{y}_t$ sob $\mathbb{E}[y_t\mid\mathcal{F}_{t-1}]=\mu$, $\mathbb{E}[f_t\mid\mathcal{F}_{t-1}] = 2(\hat{y}_t-\bar{y}_t)(\mu-\bar{y}_t) \to 0$; contudo, estimadores não lineares de alta variância podem inflar $(\hat{y}_t-\bar{y}_t)^2$ gerando $\bar{f}>0$ apesar de $R^2_{\mathrm{OS}}<0$. Exigir $R^2_{\mathrm{OS}}>0$ e $p_{\mathrm{CW}}<\alpha$ impede essa patologia. Auditamos o tamanho em amostra finita em dez famílias (Seção~\ref{sec:size}) e validamos resultados reais com Giacomini--White~\cite{giacomini2006} e \emph{bootstrap} circular em blocos~\cite{politis1992}.
+
+\subsection{Portões Multicandidato e Sequenciais de Promoção}
+\label{sec:seqgate}
+Dentro de cada ativo, o portão avalia os $M$ candidatos conjuntamente pelo ajuste sequencial de Holm~\cite{holm1979},
+\begin{equation}
+  G_m = \mathbb{I}\!\left[R^2_{\mathrm{OS},m} > 0\right] \cdot \mathbb{I}\!\left[p_{\mathrm{Holm},m} < \alpha\right], \qquad \alpha = 0{,}05,
+  \label{eq:gate}
+\end{equation}
+e controla a multiplicidade entre os 15 ativos via Benjamini--Hochberg FDR~\cite{benjamini1995}.
+
+Sob retreinamento recorrente---periódico ou disparado por teste KS de 6 meses ($p_{\mathrm{KS}}<0{,}05$)---o portão é retestado em janelas expansivas sobrepostas $t_1 < \dots < t_K \le T_{\max}$. Repetir ingenuamente $p_{\mathrm{CW}}(t_k)<\alpha$ viola o erro Tipo I. Comparamos três salvaguardas:
+\begin{enumerate}
+  \item \textbf{Confirmação em dois passos (histerese):} promove apenas após duas aprovações consecutivas.
+  \item \textbf{Gasto de alfa Lan--DeMets O'Brien--Fleming (OBF)~\cite{obrien1979,landemets1983}:} gasta erro acumulado $\alpha^*(s)=2[1-\Phi(z_{1-\alpha/2}/\sqrt{s})]$ na fração de informação $s_k = t_k/T_{\max}$, exigindo $p_{\mathrm{CW}}(t_k) < \Delta\alpha_k = \alpha^*(s_k) - \alpha^*(s_{k-1})$.
+  \item \textbf{E-process CW anytime-valid autonormalizado~\cite{delapena1999,ramdas2023}:} após aquecimento de 12 períodos, define escala previsível $\hat{s}_{j-1} = \big((j-1)^{-1}\sum_{i=1}^{j-1} f_i^2\big)^{1/2}$, passo limitado $u_j = \mathrm{clip}(f_j/\hat{s}_{j-1}, -6, 6)$ e mistura em $\Lambda = \{0{,}05,\allowbreak 0{,}10,\allowbreak 0{,}20,\allowbreak 0{,}35,\allowbreak 0{,}50\}$:
+  \begin{equation}
+    E_t = \frac{1}{|\Lambda|}\sum_{\lambda \in \Lambda}\prod_{j=1}^{t}\exp\!\left(\lambda u_j - \frac{1}{2}\lambda^2 u_j^2\right).
+    \label{eq:eprocess}
+  \end{equation}
+  Como $\cosh(\lambda u)\le\exp(\lambda^2 u^2/2)$, $E_t$ é uma supermartingala não negativa sob qualquer nula de diferença martingala condicionalmente simétrica, garantindo pela desigualdade de Ville $\Pr(\exists t\ge 1 : E_t \ge 1/\alpha \mid H_0)\le\alpha$ sob espionagem contínua ou gatilhos dependentes dos dados (limiar $M/\alpha$ para $M$ candidatos).
+\end{enumerate}
+
+\subsection{Avaliação Econômica, Regras e Heurísticas Ingênuas}
+\label{sec:econ_protocol}
+Avaliamos uma máquina de estados \emph{long-only}: $\mathrm{BUY}\mapsto w_t=1$ (100\% ativo), $\mathrm{SELL}\mapsto w_t=0$ (100\% caixa livre de risco: CDI mensal na B3; 0\% caixa em USD no DJI), e $\mathrm{WAIT}\mapsto w_t=w_{t-1}$ ($w_0=0$). Sob custo unilateral $c_{\mathrm{tc}}\in\{0,10,25,50\}$\,bps,
+\begin{equation}
+  r_{p,t+1} = w_t r_{t+1} + (1 - w_t) r_{f,t+1} - |w_t - w_{t-1}|\,c_{\mathrm{tc}}.
+\end{equation}
+Reportamos retorno anualizado, Sharpe em excesso, \emph{drawdown} máximo, giro mensal e $\mathrm{CER} = 12(\bar{r}_p - \frac{\gamma}{2}\hat{\sigma}_p^2)$ ($\gamma=3$~\cite{campbell2008}). AM sem portão (P/Ridge e PM/Ensemble em Marginal, ForecastDist e CostZone, mais um limite superior \emph{ex-post} pelo maior $R^2_{\mathrm{OS}}$) e AM com portão (\emph{fallback} em CDI, SMA-10m ou regra fundamentalista CVM) são comparados a:
+\begin{itemize}
+  \item \textbf{Referenciais de mercado:} Buy-and-Hold ($w_t\equiv 1$) e Caixa/CDI ($w_t\equiv 0$).
+  \item \textbf{Referenciais baseados em regras:} \emph{Regra Fundamentalista CVM} (escore \emph{point-in-time} somando margem operacional TTM, FCO/ativos e crescimento anual de receita positivos: $3\to\mathrm{BUY}$, $\le 1\to\mathrm{SELL}$, $2\to\mathrm{WAIT}$) e \emph{Regra de Tendência SMA-10m} (fechamento acima da média móvel de 10 meses $\to\mathrm{BUY}$, senão $\mathrm{SELL}$~\cite{faber2007}).
+  \item \textbf{Heurísticas ingênuas:} \emph{Contrarian 1m} (compra após queda, vende após alta), \emph{Momentum 1m} (compra após alta, vende após queda) e \emph{Macaco Aleatório} ($\{\mathrm{SELL},\mathrm{WAIT},\mathrm{BUY}\}$ uniforme em 1.000 sementes~\cite{malkiel1973}).
+\end{itemize}
+
+\section{Resultados e Discussão}
+\label{sec:results}
+
+\subsection{Auditoria de Tamanho do Clark--West em Amostra Finita}
+\label{sec:size}
+A Tabela~\ref{tab:size} e a Figura~\ref{fig:size} auditam o erro Tipo I empírico sob $H_0$ ($R^2=0$, $T=82$ ancorado na VALE3) sob permutação i.i.d.\ e ruído em blocos de 6 meses com inversão de sinal (\texttt{block\_het}).
+
+\begin{table}[t]
+  \caption{Erro Tipo I empírico sob $H_0$ ($T=82$, $\alpha = 5\%$ nominal) entre famílias de modelos, DGPs e definições de portão.}
+  \label{tab:size}
+  \footnotesize
+  \renewcommand{\arraystretch}{0.91}
+  \setlength{\tabcolsep}{2.4pt}
+  \begin{tabular}{lllrrrrrr}
+    \toprule
+    Modelo & Blc & DGP & Reps & CW & Portão & GW & E-Proc & $R^2$ Med. \\
+    \midrule
+    OLS & P & iid & 1000 & 3.6\% & 3.6\% & 0.8\% & 0.2\% & $-1.0\%$ \\
+    Ridge & P & iid & 1000 & 2.6\% & 2.6\% & 1.0\% & 0.3\% & $-1.0\%$ \\
+    Ridge & PF & iid & 1000 & 2.8\% & 1.7\% & 0.0\% & 0.6\% & $-6.3\%$ \\
+    Ridge & P & block\_het & 1000 & 3.5\% & 3.5\% & 0.4\% & 0.6\% & $-1.0\%$ \\
+    ElasticNet & PF & iid & 200 & 1.0\% & 1.0\% & 0.5\% & 0.0\% & $-0.8\%$ \\
+    ARX1 & P & iid & 1000 & 5.3\% & 5.2\% & 0.6\% & 0.3\% & $-2.0\%$ \\
+    RandomForest & P & iid & 200 & 6.5\% & 4.5\% & 0.0\% & 1.0\% & $-9.9\%$ \\
+    RandomForest & PF & iid & 200 & 4.0\% & 3.0\% & 0.0\% & 0.5\% & $-9.4\%$ \\
+    RandomForest & PF & block\_het & 200 & 6.0\% & 4.5\% & 0.5\% & 1.5\% & $-8.5\%$ \\
+    GradBoost & PF & iid & 200 & 1.5\% & 1.5\% & 0.0\% & 0.0\% & $-7.3\%$ \\
+    kNN & PF & iid & 200 & 4.5\% & 2.0\% & 0.0\% & 0.0\% & $-18.1\%$ \\
+    Tree & PF & iid & 200 & 6.5\% & 0.0\% & 0.0\% & 0.0\% & $-122.8\%$ \\
+    SVR & PF & iid & 200 & 3.5\% & 0.0\% & 0.0\% & 0.0\% & $-23.6\%$ \\
+    MLP & PF & iid & 200 & 3.0\% & 0.0\% & 0.0\% & 0.0\% & $-603.3\%$ \\
+    \addlinespace
+    Family-4 (Unadj.) & P+PF & iid & 200 & -- & 8.5\% & -- & -- & -- \\
+    Family-4 (Holm) & P+PF & iid & 200 & -- & 3.0\% & -- & -- & -- \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.93\linewidth]{fig_v2_03_cw_size_audit.png}
+  \caption{Erro Tipo I empírico sob $H_0$ (intervalos de Wilson de 95\%). O portão conjunto ($R^2_{\mathrm{OS}}>0 \wedge p_{\mathrm{CW}}<0{,}05$) restaura o tamanho para $\le 4{,}5\%$ em todas as famílias não lineares.}
+  \Description{Gráfico de barras de erro horizontais do erro Tipo I empírico sob H0 com intervalos de Wilson de 95 por cento em 14 especificações de modelo e DGP comparando CW isolado, portão conjunto e Giacomini-White.}
+  \label{fig:size}
+\end{figure}
+
+Três resultados se destacam. Primeiro, modelos lineares/penalizados (OLS, Ridge, ElasticNet) permanecem conservadores (1,0--3,6\%) sob nulas i.i.d.\ e bloco-heterocedásticas, enquanto ARX(1) fica próximo do nominal (5,2\%). Segundo, o CW \emph{isolado} ultrapassa levemente 5\% em árvores de alta variância (6,5\% em RandomForest-P e Tree; 6,0\% em RandomForest-PF bloco-heterocedástico), ao passo que o portão conjunto $R^2_{\mathrm{OS}}>0$ restaura o tamanho para $\le 4{,}5\%$ em todo modelo não linear (0,0\% em Tree, SVR e MLP com sobreajuste). Terceiro, testar 4 candidatos sem correção eleva o erro familiar para 8,5\%, reduzido pelo Holm para 3,0\%; Giacomini--White ($\le 1{,}0\%$) e o \emph{e-process} ($\le 1{,}5\%$) mantêm-se estritamente conservadores.
+
+\subsection{Análise de Poder por Horizonte: Limite Estrutural}
+\label{sec:power}
+A Figura~\ref{fig:power} traça o poder do portão em $T \in \{82,\allowbreak 180,\allowbreak 300,\allowbreak 600,\allowbreak 1{,}000\}$ (inovações $t_6$, 1.000 replicações). Sob previsibilidade mensal realista ($R^2 = 1{,}0\%$~\cite{gu2020}), o poder de um CW único é de apenas \textbf{12,4\%} em $T=82$ (\textbf{5,3\%} sob Holm-4), subindo para 24,9\% em $T=180$ (12,4\% Holm) e 36,8\% em $T=300$. Atingir 80\% de poder para $R^2=1{,}0\%$ requer \textbf{$T \approx 1{.}000$ períodos fora da amostra} (82,2\% CW único; 66,7\% Holm)---mais de 83 anos de retornos mensais (para $R^2=5\%$, $T=180$ já alcança 84,5\%). Logo, a rejeição no portão indica insuficiência de evidência para implantação, não prova de previsibilidade nula.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.93\linewidth]{fig_v2_04_horizon_power.png}
+  \caption{Poder do portão entre horizontes $T$ (1.000 replicações, inovações $t_6$). Atingir 80\% de poder na faixa mensal de 0,4--1,0\% exige $T \approx 1{.}000$ períodos.}
+  \Description{Gráfico de linhas da probabilidade de aprovação no portão versus R-quadrado verdadeiro para cinco horizontes de 82 a 1000 períodos destacando a faixa mensal de 0,4 a 1,0 por cento e a linha de 80 por cento de poder.}
+  \label{fig:power}
+\end{figure}
+
+\subsection{Mapeamento de Decisão Sob Sinal Genuíno}
+\label{sec:mapping_results}
+A Tabela~\ref{tab:mapping} e a Figura~\ref{fig:mapping} avaliam as quatro camadas sob sinais sintéticos $\rho^2 \in [0, 20\%]$ (500 replicações, 25\,bps). Confirmando~\eqref{eq:oracle_suppression}, cortes marginais suprimem sinais mesmo quando o modelo é aprovado: em $\rho^2=5\%$ (56,6\% de aprovação), chamadas direcionais ocorrem em apenas \textbf{1,7\%} dos meses (F1 = 0,252, Sharpe = 0,12), e só 4,8\% em $\rho^2=10\%$ (Sharpe = 0,21). Camadas desacopladas por \textbf{distribuição de previsões} e \textbf{probabilidade condicional} liberam 49,1--51,0\% de atividade em $\rho^2=5\%$, elevando o F1 para 0,382--0,397 e o Sharpe líquido para \textbf{0,47--0,48} (0,66--0,69 em $\rho^2=10\%$). A zona de custos opera mais (83,4\%, giro de 31,9\% vs.\ 21,3\%) com Sharpe ligeiramente menor. Em $\rho^2=0\%$, camadas desacopladas geram 7--20\% de giro mensal em ruído puro, reforçando que o portão estatístico deve preceder a negociação.
+
+\begin{table}[t]
+  \caption{Comparação de camadas de decisão sob sinal verdadeiro sintético (500 replicações, $T=82$, custos de 25\,bps por lado).}
+  \label{tab:mapping}
+  \footnotesize
+  \renewcommand{\arraystretch}{0.90}
+  \setlength{\tabcolsep}{2.4pt}
+  \begin{tabular}{rlrrrrr}
+    \toprule
+    $R^2$ & Camada & Portão & Dir. & F1 & Sharpe & Giro \\
+    \midrule
+    0\% & Marginal & 2.4\% & 0.1\% & 0.234 & 0.01 & 0.0\% \\
+        & Forecast Dist. & 2.4\% & 43.6\% & 0.325 & 0.12 & 19.8\% \\
+        & Cond.\ Prob. & 2.4\% & 14.4\% & 0.276 & 0.11 & 7.0\% \\
+        & Cost Zone & 2.4\% & 71.1\% & 0.242 & 0.13 & 11.8\% \\
+    \addlinespace
+    2\% & Marginal & 27.0\% & 0.6\% & 0.239 & 0.05 & 0.4\% \\
+        & Forecast Dist. & 27.0\% & 46.8\% & 0.360 & 0.29 & 20.7\% \\
+        & Cond.\ Prob. & 27.0\% & 34.7\% & 0.337 & 0.26 & 16.0\% \\
+        & Cost Zone & 27.0\% & 77.0\% & 0.280 & 0.23 & 23.0\% \\
+    \addlinespace
+    5\% & Marginal & 56.6\% & 1.7\% & 0.252 & 0.12 & 1.1\% \\
+        & Forecast Dist. & 56.6\% & 49.1\% & 0.397 & 0.48 & 21.3\% \\
+        & Cond.\ Prob. & 56.6\% & 51.0\% & 0.382 & 0.47 & 22.7\% \\
+        & Cost Zone & 56.6\% & 83.4\% & 0.308 & 0.41 & 31.9\% \\
+    \addlinespace
+    10\% & Marginal & 86.0\% & 4.8\% & 0.290 & 0.21 & 2.6\% \\
+         & Forecast Dist. & 86.0\% & 48.6\% & 0.437 & 0.66 & 20.8\% \\
+         & Cond.\ Prob. & 86.0\% & 64.5\% & 0.415 & 0.69 & 29.4\% \\
+         & Cost Zone & 86.0\% & 88.8\% & 0.334 & 0.62 & 39.2\% \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.90\textwidth]{fig_v2_05_decision_mapping.png}
+  \caption{Supressão de sinais vs.\ camadas desacopladas ($R^2\in[0,20\%]$). (a) Cortes marginais ficam perto de 0\% de atividade direcional em $R^2=5\text{--}10\%$. (b) Camadas por distribuição e probabilidade condicional elevam o Sharpe líquido em 3--4$\times$.}
+  \Description{Gráfico em dois painéis para R-quadrado verdadeiro de 0 a 20 por cento comparando taxas de sinais direcionais e índice de Sharpe anualizado líquido entre as camadas marginal, distribuição de previsões, probabilidade condicional e zona de custos.}
+  \label{fig:mapping}
+\end{figure*}
+
+\subsection{Testes Repetidos e Portões Sequenciais}
+\label{sec:seq_results}
+A Tabela~\ref{tab:seq} e a Figura~\ref{fig:seq} simulam 84 meses de reauditoria ($T_0=36\to T_{\max}=120$, 2.000 replicações). Sob $H_0$, o \textbf{CW repetido ingênuo} infla a falsa promoção acumulada de 2,8\% (teste único) para \textbf{7,1\%} (deriva KS, média 3,3 olhadas), \textbf{11,2\%} (anual), \textbf{13,5\%} (trimestral) e \textbf{14,4\%} (mensal). A \textbf{confirmação em 2 passos} ainda atinge 10,1\% (trimestral) e 13,0\% (mensal) pela forte autocorrelação das janelas sobrepostas. Em contraste, o \textbf{gasto de alfa OBF de Lan--DeMets} mantém a falsa promoção em 0,3--1,8\% preservando poder em auditorias planejadas (55,4\% anual, 40,8\% trimestral em $R^2=5\%$), e o \textbf{\emph{e-process} CW \emph{anytime-valid}}~\eqref{eq:eprocess} contém a falsa promoção em \textbf{0,1--0,7\%} mesmo sob 85 olhadas mensais ou gatilhos KS---superando o OBF em poder sob monitoramento mensal (32,4\% vs.\ 28,0\%) sem exigir horizonte fixo $T_{\max}$.
+
+\begin{table}[t]
+  \caption{Taxa acumulada de aprovação em 84 meses de reauditoria ($T_0=36 \to T_{\max}=120$, 2.000 replicações).}
+  \label{tab:seq}
+  \footnotesize
+  \renewcommand{\arraystretch}{0.90}
+  \setlength{\tabcolsep}{3.0pt}
+  \begin{tabular}{rlrrrrr}
+    \toprule
+    $R^2$ Verd. & Agenda & Olhadas & CW Ingênuo & 2-Passos & OBF & E-Process \\
+    \midrule
+    0\% & Teste único & 1.0 & 2.8\% & 0.0\% & 2.8\% & 0.1\% \\
+        & Anual & 8.0 & 11.2\% & 5.8\% & 1.8\% & 0.4\% \\
+        & Semestral & 15.0 & 12.3\% & 8.1\% & 1.1\% & 0.5\% \\
+        & Trimestral & 29.0 & 13.5\% & 10.1\% & 0.8\% & 0.6\% \\
+        & Mensal & 85.0 & 14.4\% & 13.0\% & 0.3\% & 0.7\% \\
+        & Deriva KS & 3.3 & 7.1\% & 2.5\% & 1.2\% & 0.1\% \\
+    \addlinespace
+    5\% & Teste único & 1.0 & 72.3\% & 0.0\% & 72.3\% & 22.1\% \\
+        & Anual & 8.0 & 80.8\% & 72.4\% & 55.4\% & 28.1\% \\
+        & Semestral & 15.0 & 81.9\% & 76.8\% & 47.8\% & 29.6\% \\
+        & Trimestral & 29.0 & 82.6\% & 80.2\% & 40.8\% & 30.9\% \\
+        & Mensal & 85.0 & 83.3\% & 82.3\% & 28.0\% & 32.4\% \\
+        & Deriva KS & 3.2 & 60.6\% & 38.9\% & 32.1\% & 12.2\% \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.90\textwidth]{fig_v2_06_sequential_gate.png}
+  \caption{Testes repetidos de promoção em janelas expansivas sobrepostas (2.000 replicações). (a) CW ingênuo e confirmação em 2 passos inflam falsas promoções até 14,4\%; OBF e \emph{e-process} ficam abaixo de 5\%. (b) Poder em $R^2=5\%$.}
+  \Description{Gráfico de linhas em dois painéis entre seis agendas de retreinamento mostrando inflação de falsa promoção sob H0 e poder de aprovação em R-quadrado de 5 por cento para CW ingênuo, confirmação em 2 passos, OBF e e-process anytime-valid.}
+  \label{fig:seq}
+\end{figure*}
+
+\subsection{Resultados Empíricos Multiativos (15 Ativos, 3 Horizontes)}
+\label{sec:multiasset}
+Avaliamos \textbf{711 configurações retrospectivas ativo--bloco--modelo}: 387 no Mensal CVM (2019--2025), 144 no Mensal Estendido (2011--2025, $T=180$) e 180 no Semanal (2015--2025, $T\approx 574$) (Tabelas~\ref{tab:multiasset}--\ref{tab:models}, Figura~\ref{fig:multiasset}).
+
+\begin{table*}[t]
+  \caption{Resumo de previsão fora da amostra nos 15 ativos e três horizontes (avaliação retrospectiva até dez./2025).}
+  \label{tab:multiasset}
+  \footnotesize
+  \renewcommand{\arraystretch}{0.90}
+  \setlength{\tabcolsep}{3.8pt}
+  \begin{tabular}{lrlrrrrrrr}
+    \toprule
+    Ativo & $T$ (m) & Melhor Modelo (m) & Melhor $R^2$ (m) & Mín.\ $p$ Holm & Aprov.\ (m) & Melhor $R^2$ (L) & Aprov.\ (L) & Melhor $R^2$ (S) & Aprov.\ (S) \\
+    \midrule
+    VALE3 & 82 & PF / RidgeCV & $+0.6\%$ & 1.000 & 0 & $-0.0\%$ & 0 & $-0.2\%$ & 0 \\
+    GGBR4 & 83 & PM / Ensemble & $+0.5\%$ & 1.000 & 0 & $-0.1\%$ & 0 & $-0.2\%$ & 0 \\
+    CSNA3 & 81 & PF / RidgeCV & $+3.4\%$ & 0.873 & 0 & $+0.3\%$ & 0 & $-0.1\%$ & 0 \\
+    USIM5 & 82 & P / Ridge & $+1.7\%$ & 1.000 & 0 & $+2.1\%$ & 0 & $-1.3\%$ & 0 \\
+    PETR4 & 83 & PM / GradBoost & $-4.2\%$ & 1.000 & 0 & $+1.3\%$ & 0 & $+1.1\%$ & 0 \\
+    PRIO3 & 82 & PM / Ensemble & $+3.9\%$ & 1.000 & 0 & -- & 0 & $-0.2\%$ & 0 \\
+    AXIA3 & 81 & PF / ElasticNet & $-1.8\%$ & 1.000 & 0 & $-0.2\%$ & 0 & $-0.1\%$ & 0 \\
+    WEGE3 & 83 & PF / ElasticNet & $+0.3\%$ & 1.000 & 0 & $-0.6\%$ & 0 & $+0.2\%$ & 0 \\
+    ABEV3 & 83 & P / GradBoost & $+1.5\%$ & 0.967 & 0 & $-0.2\%$ & 0 & $-0.2\%$ & 0 \\
+    B3SA3 & 83 & P / GradBoost & $+0.6\%$ & 1.000 & 0 & -- & 0 & $+0.0\%$ & 0 \\
+    ITUB4 & 59 & P / GradBoost & $+12.2\%$ & 0.020 & 2 & $+4.0\%$ & 1 & $-0.0\%$ & 0 \\
+    BBDC4 & 81 & PM / RandomForest & $-0.1\%$ & 1.000 & 0 & -- & 0 & $+0.1\%$ & 0 \\
+    BBAS3 & 82 & P / GradBoost & $+2.0\%$ & 0.386 & 0 & $+1.0\%$ & 0 & $-0.5\%$ & 0 \\
+    IBOV & 96 & PM / GARCH\_ARX & $+0.4\%$ & 0.922 & 0 & $+2.1\%$ & 0 & $-0.0\%$ & 0 \\
+    DJI & 96 & P / GARCH\_ARX & $-0.3\%$ & 1.000 & 0 & $+0.0\%$ & 0 & $+0.6\%$ & 0 \\
+    \bottomrule
+  \end{tabular}
+\end{table*}
+
+\begin{table}[t]
+  \caption{Comparação por família de modelos no painel Mensal CVM (2019--2025). F1 (M) vs.\ F1 (F): medianas de F1 macro marginal vs.\ distribuição de previsões.}
+  \label{tab:models}
+  \footnotesize
+  \renewcommand{\arraystretch}{0.87}
+  \setlength{\tabcolsep}{2.4pt}
+  \begin{tabular}{llrrrrrrrr}
+    \toprule
+    Blc & Modelo & $N$ & $R^2$ Med. & $R^2>0$ & CW & Holm & E-P & F1 (M) & F1 (F) \\
+    \midrule
+    P & ElasticNet & 15 & $-1.0\%$ & 4 & 0 & 0 & 0 & 0.265 & 0.275 \\
+      & RidgeCV & 15 & $-1.9\%$ & 2 & 0 & 0 & 0 & 0.265 & 0.379 \\
+      & Ridge & 15 & $-2.9\%$ & 3 & 0 & 0 & 0 & 0.265 & 0.363 \\
+      & ARIMAX & 15 & $-2.9\%$ & 3 & 0 & 0 & 0 & 0.265 & 0.363 \\
+      & GARCH\_ARX & 15 & $-3.0\%$ & 5 & 1 & 0 & 0 & 0.265 & 0.370 \\
+      & Ensemble & 15 & $-3.1\%$ & 3 & 1 & 1 & 0 & 0.265 & 0.379 \\
+      & SARIMAX & 15 & $-4.1\%$ & 1 & 0 & 0 & 0 & 0.273 & 0.347 \\
+      & GradBoost & 15 & $-6.1\%$ & 4 & 2 & 1 & 0 & 0.265 & 0.356 \\
+      & RandomForest & 15 & $-8.0\%$ & 2 & 2 & 0 & 0 & 0.265 & 0.365 \\
+    \addlinespace
+    PF & ElasticNet & 13 & $-1.2\%$ & 4 & 0 & 0 & 0 & 0.278 & 0.258 \\
+       & RidgeCV & 13 & $-1.3\%$ & 3 & 0 & 0 & 0 & 0.278 & 0.335 \\
+       & Ensemble & 13 & $-3.0\%$ & 2 & 0 & 0 & 0 & 0.278 & 0.338 \\
+       & RandomForest & 13 & $-4.7\%$ & 1 & 0 & 0 & 0 & 0.275 & 0.348 \\
+       & GradBoost & 13 & $-8.4\%$ & 1 & 1 & 0 & 0 & 0.275 & 0.341 \\
+       & Ridge & 13 & $-11.2\%$ & 0 & 0 & 0 & 0 & 0.277 & 0.327 \\
+       & ARIMAX & 13 & $-11.6\%$ & 0 & 0 & 0 & 0 & 0.277 & 0.327 \\
+       & GARCH\_ARX & 13 & $-13.6\%$ & 1 & 1 & 0 & 0 & 0.267 & 0.316 \\
+       & SARIMAX & 13 & $-16.4\%$ & 0 & 0 & 0 & 0 & 0.267 & 0.317 \\
+    \addlinespace
+    PM & RidgeCV & 15 & $-1.5\%$ & 4 & 1 & 0 & 0 & 0.265 & 0.332 \\
+       & Ensemble & 15 & $-1.5\%$ & 5 & 1 & 0 & 0 & 0.265 & 0.353 \\
+       & ElasticNet & 15 & $-1.8\%$ & 3 & 0 & 0 & 0 & 0.265 & 0.273 \\
+       & GARCH\_ARX & 15 & $-2.6\%$ & 4 & 2 & 0 & 0 & 0.278 & 0.362 \\
+       & ARIMAX & 15 & $-3.4\%$ & 2 & 1 & 0 & 0 & 0.282 & 0.354 \\
+       & Ridge & 15 & $-3.9\%$ & 2 & 1 & 0 & 0 & 0.282 & 0.352 \\
+       & RandomForest & 15 & $-3.9\%$ & 1 & 1 & 0 & 0 & 0.265 & 0.336 \\
+       & GradBoost & 15 & $-5.2\%$ & 2 & 1 & 0 & 0 & 0.267 & 0.362 \\
+       & SARIMAX & 15 & $-8.3\%$ & 1 & 1 & 0 & 0 & 0.282 & 0.357 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.88\textwidth]{fig_v2_07_multiasset_r2os.png}
+  \caption{Previsibilidade multiativos nos 15 ativos. (a) Mapa de calor do $R^2_{\mathrm{OS}}$ no bloco PM em 9 famílias. (b) Melhor $R^2_{\mathrm{OS}}$ por ativo nos três horizontes; anéis marcam aprovações Holm por ativo (apenas ITUB4, reprovada no BH-FDR, \emph{e-process} e 2026).}
+  \Description{Figura em dois painéis com mapa de calor 15 ativos por 9 modelos do R-quadrado fora da amostra centrado em zero à esquerda e melhor R-quadrado nos horizontes mensal CVM, mensal longo e semanal à direita.}
+  \label{fig:multiasset}
+\end{figure*}
+
+\textbf{Econometria vs.\ AM.} Em todos os blocos (Tabela~\ref{tab:models}), \textbf{encolhimento linear penalizado (\texttt{ElasticNet}, \texttt{RidgeCV}) e \texttt{Ensemble}} alcançam as maiores medianas de $R^2_{\mathrm{OS}}$ ($-1{,}0\%$ a $-3{,}1\%$), superando \texttt{ARIMAX}, \texttt{GARCH\_ARX} e árvores. \textbf{SARIMAX} sazonal é consistentemente o pior ($-4{,}1\%$ em P, $-8{,}3\%$ em PM, $-16{,}4\%$ em PF), confirmando que impor sazonalidade de 12 meses degrada retornos estacionários. Incluir razões CVM (PF) penaliza modelos sem adaptação (\texttt{Ridge} $-11{,}2\%$, \texttt{ARIMAX} $-11{,}6\%$), enquanto CV interno (\texttt{RidgeCV} $-1{,}3\%$, \texttt{ElasticNet} $-1{,}2\%$) amortece inclinações ruidosas. Na VALE3, \texttt{PF / RidgeCV} atinge $+0{,}6\%$ ($p_{\mathrm{CW}}=0{,}226$, $p_{\mathrm{Holm}}=1{,}000$) e fica negativo no longo ($-0{,}01\%$) e semanal ($-0{,}21\%$).
+
+\textbf{Múltiplos testes e ITUB4.} No Mensal CVM, 63/387 configurações (16,3\%) têm $R^2_{\mathrm{OS}}>0$ e 17 (4,4\%) passam no CW sem ajuste. Apenas \textbf{ITUB4} passa no Holm por ativo: \texttt{P / GradBoost} ($+12{,}2\%$, $p_{\mathrm{CW}}=0{,}00074$, $p_{\mathrm{Holm}}=0{,}020$, GW $p=0{,}045$, $n=59$) e \texttt{P / Ensemble} ($+6{,}9\%$, $p_{\mathrm{Holm}}=0{,}038$), com \texttt{P / GradBoost} também passando no horizonte de 180 meses ($+4{,}0\%$, $p_{\mathrm{Holm}}=0{,}016$). O caso ilustra dois achados centrais: (i) cortes marginais derrubam o \texttt{ITUB4 P / GradBoost} aprovado para F1 Macro = 0,230, enquanto a camada desacoplada por distribuição de previsões eleva-o para \textbf{0,436} (espelhando o salto mediano de 0,265 para 0,35--0,38); e (ii) ITUB4 falha no BH-FDR do painel ($0{,}286$ CVM; $0{,}172$ longo), falha no \emph{e-process} ($E=14{,}6$ e $16{,}0 < 20$) e cai para $R^2_{\mathrm{OS}}=-29{,}0\%$ ($-12{,}3\%$ longo; $-8{,}0\%$ Ensemble) na checagem intacta de 2026 ($n=8$). Nas 180 configurações semanais, zero passam no Holm, BH-FDR ou \emph{e-process}.
+
+\textbf{Controles de vazamento e classificadores discretizados.} Injetar retornos contemporâneos de BHP/RIO na VALE3 ($T=82$) eleva \texttt{P / Ridge} de $-1{,}9\%$ ($p_{\mathrm{CW}}=0{,}972$) para $+53{,}9\%$ ($p_{\mathrm{CW}}<10^{-5}$), mostrando como vazamento sutil engana o portão. Replicar o pipeline legado de classificadores com todas as variáveis discretizadas~\cite{palhares2025,palhares2026} (42 combinações na VALE3) produz F1 = 0,460 na amostra inteira que desaparece sob 2.000 permutações conjuntas ($p=0{,}062$ amostra inteira; $p=0{,}527$ \emph{point-in-time}).
+
+\subsection{Avaliação Econômica: Regras, Heurísticas e Custos}
+\label{sec:econ_results}
+As Tabelas~\ref{tab:bt_panel}--\ref{tab:bt_vale3} e a Figura~\ref{fig:backtest} reportam o desempenho líquido de custos no painel e na VALE3.
+
+\begin{table*}[t]
+  \caption{Avaliação econômica no painel de 15 ativos (medianas 2019--2025). \texttt{WAIT = manter posição} (\emph{long-only}, iniciando em caixa); \texttt{ExPostBest} seleciona ex post o melhor modelo por $R^2_{\mathrm{OS}}$.}
+  \label{tab:bt_panel}
+  \footnotesize
+  \renewcommand{\arraystretch}{0.90}
+  \begin{tabular}{llrrrrrrr}
+    \toprule
+    Categoria & Estratégia & Anual (0\,bp) & Anual (25\,bp) & Anual (50\,bp) & Sharpe (25\,bp) & Max DD & CER ($\gamma=3$) & Giro \\
+    \midrule
+    Referência & Buy-and-Hold & $+10.0\%$ & $+10.0\%$ & $+10.0\%$ & 0.26 & $-46.5\%$ & $+1.8\%$ & 0.0\% \\
+               & Caixa / CDI & $+9.2\%$ & $+9.2\%$ & $+9.2\%$ & 0.00 & $0.0\%$ & $+8.8\%$ & 0.0\% \\
+    \addlinespace
+    Regra & Regra Fundamentalista CVM & $+15.7\%$ & $+15.7\%$ & $+15.7\%$ & 0.34 & $-42.2\%$ & $+4.3\%$ & 2.0\% \\
+          & Regra SMA-10m (Faber) & $+4.6\%$ & $+3.8\%$ & $+3.1\%$ & 0.07 & $-41.2\%$ & $+1.0\%$ & 20.1\% \\
+    \addlinespace
+    Ingênua & Momentum 1m Ingênuo & $+17.0\%$ & $+15.4\%$ & $+13.7\%$ & 0.33 & $-26.0\%$ & $+7.9\%$ & 46.3\% \\
+            & Macaco Aleatório (1k seeds) & $+9.8\%$ & $+8.7\%$ & $+7.6\%$ & 0.14 & $-37.2\%$ & $+2.8\%$ & 33.4\% \\
+            & Contrarian 1m Ingênuo & $+6.4\%$ & $+5.0\%$ & $+3.7\%$ & $-0.03$ & $-42.2\%$ & $-0.7\%$ & 46.2\% \\
+    \addlinespace
+    AM sem portão & P/Ridge (ForecastDist) & $+15.7\%$ & $+15.4\%$ & $+15.0\%$ & 0.40 & $-31.9\%$ & $+9.8\%$ & 19.6\% \\
+                  & PM/Ensemble (ForecastDist) & $+14.1\%$ & $+13.2\%$ & $+12.4\%$ & 0.33 & $-35.1\%$ & $+5.1\%$ & 20.1\% \\
+                  & PM/Ensemble (CostZone) & $+10.4\%$ & $+9.3\%$ & $+8.7\%$ & 0.14 & $-38.3\%$ & $+3.8\%$ & 25.3\% \\
+                  & PM/Ensemble (Marginal) & $+9.2\%$ & $+9.2\%$ & $+9.2\%$ & 0.00 & $0.0\%$ & $+8.8\%$ & 0.2\% \\
+    \addlinespace
+    AM com portão & AM c/ Portão (Fallback CVM) & $+15.4\%$ & $+15.3\%$ & $+15.3\%$ & 0.34 & $-38.3\%$ & $+4.6\%$ & 3.4\% \\
+                  & AM c/ Portão (Fallback SMA-10m) & $+4.6\%$ & $+3.8\%$ & $+3.1\%$ & 0.11 & $-41.2\%$ & $+1.0\%$ & 20.6\% \\
+                  & AM c/ Portão (Fallback CDI) & $+9.2\%$ & $+9.2\%$ & $+9.2\%$ & 0.00 & $0.0\%$ & $+8.8\%$ & 1.9\% \\
+    \addlinespace
+    Limite ex post & ExPostBest (ForecastDist) & $+21.0\%$ & $+20.0\%$ & $+19.1\%$ & 0.50 & $-21.4\%$ & $+11.4\%$ & 18.3\% \\
+    \bottomrule
+  \end{tabular}
+\end{table*}
+
+\begin{table}[t]
+  \caption{Avaliação econômica dedicada na VALE3 ($T=82$, custos de 25\,bps por lado).}
+  \label{tab:bt_vale3}
+  \footnotesize
+  \renewcommand{\arraystretch}{0.90}
+  \setlength{\tabcolsep}{2.5pt}
+  \begin{tabular}{llrrrrr}
+    \toprule
+    Categ. & Estratégia & Total & Anual & Sharpe & Max DD & Giro \\
+    \midrule
+    Ingênua & Momentum 1m Ingênuo & $+449.7\%$ & $+28.3\%$ & 0.83 & $-25.5\%$ & 37.8\% \\
+    Ref. & Buy-and-Hold & $+206.3\%$ & $+17.8\%$ & 0.40 & $-32.1\%$ & 0.0\% \\
+    Regra & Regra Fund.\ CVM & $+205.6\%$ & $+17.8\%$ & 0.40 & $-32.1\%$ & 1.2\% \\
+    Portão & Portão (Fallback CVM) & $+205.6\%$ & $+17.8\%$ & 0.40 & $-32.1\%$ & 1.2\% \\
+    Ingênua & Macaco Aleatório (1k) & $+117.1\%$ & $+12.2\%$ & 0.21 & $-30.1\%$ & 33.4\% \\
+    AM-s/P & PM/Ens.\ (CostZone) & $+92.1\%$ & $+10.0\%$ & 0.14 & $-36.5\%$ & 17.1\% \\
+    Regra & Regra SMA-10m & $+83.3\%$ & $+9.3\%$ & 0.11 & $-48.5\%$ & 20.7\% \\
+    Ref. & Caixa / CDI (Portão CDI) & $+82.5\%$ & $+9.2\%$ & 0.00 & $0.0\%$ & 0.0\% \\
+    AM-s/P & PM/Ens.\ (ForecastDist) & $+67.3\%$ & $+7.8\%$ & $-0.00$ & $-27.0\%$ & 22.0\% \\
+    AM-s/P & P/Ridge (ForecastDist) & $+12.8\%$ & $+1.8\%$ & $-0.18$ & $-32.1\%$ & 8.5\% \\
+    Ingênua & Contrarian 1m Ingênuo & $-12.6\%$ & $-2.0\%$ & $-0.51$ & $-33.6\%$ & 36.6\% \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.90\textwidth]{fig_v2_08_economic_backtest.png}
+  \caption{Avaliação econômica líquida de custos nos 15 ativos. (a) Sharpe em excesso mediano com IQR a 25\,bps. (b) Erosão de retorno de 0 a 50\,bps impulsionada pelo giro.}
+  \Description{Figura de backtest econômico em dois painéis com medianas do índice de Sharpe em excesso e barras interquartis a 25 pontos-base à esquerda e queda de retorno anualizado de 0 a 50 pontos-base à direita.}
+  \label{fig:backtest}
+\end{figure*}
+
+Quatro lições práticas emergem da auditoria econômica:
+\begin{enumerate}
+  \item \textbf{$R^2_{\mathrm{OS}}$ estatístico e Sharpe de carteira são desacoplados.} No ambiente de juros altos do Brasil (CDI mediano de $+9{,}2\%$ a.a., 0\% de volatilidade), qualquer estratégia que passe metade do tempo em CDI ganha amortecimento mecânico: até o \emph{Macaco Aleatório} supera o Buy-and-Hold em CER ($+2{,}8\%$ vs.\ $+1{,}8\%$) e bate a Regra SMA-10m ($+3{,}8\%$, Sharpe 0,07) e o Contrarian ($+5{,}0\%$, Sharpe $-0{,}03$). Do mesmo modo, o \emph{Momentum 1m} iguala o \texttt{PM/Ensemble (ForecastDist)} sem portão em Sharpe mediano (0,33) antes de seu giro de 46,3\% corroer 3,3\,p.p.\ de 0 a 50\,bps.
+  \item \textbf{AM sem portão gera forte risco de queda individual.} Na VALE3 (Tabela~\ref{tab:bt_vale3}), Buy-and-Hold e Regra Fundamentalista CVM renderam $+206\%$ ($+17{,}8\%$/ano, Sharpe 0,40) e o Macaco Aleatório $+117\%$ ($+12{,}2\%$/ano), enquanto \texttt{P/Ridge (ForecastDist)} sem portão caiu para $+12{,}8\%$ no total ($+1{,}8\%$/ano, Sharpe $-0{,}18$) e \texttt{PM/Ensemble (ForecastDist)} para $+7{,}8\%$/ano---perdendo para escolhas aleatórias.
+  \item \textbf{Cortes marginais colapsam o AM sem portão para caixa.} Nos 15 ativos, toda política marginal negocia $<0{,}7\%$ ao mês e reproduz o CDI ($+9{,}2\%$, Sharpe 0,00).
+  \item \textbf{O \emph{fallback} do portão define o valor econômico prático.} Quando o portão rejeita modelos não validados, o \emph{fallback} domina o resultado: \textbf{AM com Portão (Fallback CVM)} entrega retorno anualizado mediano de $+15{,}3\%$ (média $+16{,}5\%$), Sharpe mediano 0,34 (média \textbf{0,38}) e giro de apenas 3,4\% (invariante de 0 a 50\,bps), enquanto \textbf{AM com Portão (Fallback CDI)} maximiza a utilidade avessa ao risco ($\mathrm{CER}=+8{,}8\%$, 0\% de \emph{drawdown}).
+\end{enumerate}
+
+\subsection{Limitações}
+\label{sec:limitations}
+Quatro ressalvas qualificam nossas conclusões:
+\begin{enumerate}
+  \item \textbf{Baixo poder estatístico em séries mensais individuais (limitação central).} Conforme a Seção~\ref{sec:power}, $T=82$ meses oferecem apenas 12,4\% de poder no CW único (5,3\% no Holm-4) para $R^2=1\%$ realista, exigindo $T\approx 1{.}000$ períodos para 80\% de poder. Rejeições indicam ausência de evidência para implantação, não prova de previsibilidade nula.
+  \item \textbf{Seleção do universo e sobrevivência.} Escolher \emph{blue chips} líquidas atuais introduz leve viés de sobrevivência nos níveis do Buy-and-Hold (embora não frente à média expansiva de cada ativo); CMIN3 e BPAC11 careciam de histórico.
+  \item \textbf{Safras de dados públicos.} Fechamentos do Yahoo não foram auditados evento a evento, arquivos anuais da CVM retêm demonstrações reapresentadas finais e a DRE 3.01/3.05 bancária segue contabilidade de instituições financeiras.
+  \item \textbf{Extensão prospectiva e portão econômico.} A verificação intacta de 2026 contém 8 meses (35 semanas), e como passar um portão de MSPE não garante lucro líquido, integrar portões conjuntos estatístico-econômicos (CER/Sharpe) permanece trabalho futuro.
+\end{enumerate}
+
+\section{Conclusão}
+\label{sec:conclusion}
+
+Desenvolvemos e auditamos um arcabouço estatístico de promoção de modelos para previsão financeira em 15 ativos brasileiros e norte-americanos e três horizontes. Simulações de Monte Carlo mostraram que combinar $R^2_{\mathrm{OS}} > 0$ com o teste de Clark--West e correção de Holm controla o erro Tipo I em amostra finita ($\le 4{,}5\%$) entre famílias lineares, penalizadas, de séries temporais e não lineares.
+
+Três achados metodológicos generalizam além de qualquer ativo isolado. Primeiro, proporções sob cortes gaussianos em janela expansiva desviam fortemente de 25/50/25 diante de mudanças de volatilidade (37,5--72,9\% lateral nos 15 ativos), o que volatilidade móvel ou EWMA atenua. Segundo, aplicar cortes marginais diretamente a previsões da média condicional suprime sinais mesmo com $R^2 = 5\text{--}10\%$; desacoplar a decisão por quantis da distribuição de previsões ou probabilidades condicionais eleva o Sharpe em 3--4$\times$ após aprovação no portão. Terceiro, testar promoções repetidamente em ciclos de retreinamento infla a falsa promoção até 14,4\% (e 13,0\% mesmo com confirmação em 2 passos), ao passo que o gasto de alfa OBF de Lan--DeMets e nosso \emph{e-process} CW \emph{anytime-valid} preservam rigorosamente o controle sequencial.
+
+Empiricamente, em 711 configurações reais, modelos lineares penalizados (RidgeCV, ElasticNet) e combinações superam ARIMAX, GARCH-ARX, árvores e SARIMAX sazonal; nenhuma configuração sobrevive ao FDR do painel ou ao \emph{e-process}, e a única aprovação Holm por ativo (ITUB4) falha em 2026. \emph{Backtests} líquidos de custos confirmam que reter modelos não validados em favor de regras fundamentalistas de baixo giro ou do CDI protege contra erosão por custos e perdas aleatórias, estabelecendo o baixo poder estatístico em históricos mensais finitos como fronteira fundamental da promoção individual de modelos.
+
+\begin{acks}
+Este trabalho foi desenvolvido no programa de Transformação Digital AX Academy (INOVA/IFAM).
+\end{acks}
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{references-v2}
+\end{document}
