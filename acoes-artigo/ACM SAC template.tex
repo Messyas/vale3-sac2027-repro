@@ -347,71 +347,72 @@ Figure~\ref{fig:arch} summarizes the vertical methodological pipeline separating
   \begin{tikzpicture}[
     font=\sffamily,
     stage/.style={
-      rectangle, rounded corners=2.2pt, draw=#1, fill=#1!7,
-      line width=0.75pt, align=center, inner sep=4pt,
-      minimum height=0.92cm, text width=5.25cm
+      rectangle, rounded corners=2.5pt, draw=#1, fill=#1!7,
+      line width=0.75pt, align=center, inner sep=5pt,
+      text width=5.35cm
     },
     half/.style={
-      rectangle, rounded corners=2.2pt, draw=#1, fill=#1!7,
-      line width=0.75pt, align=center, inner sep=3.5pt,
-      minimum height=0.96cm, text width=3.05cm
+      rectangle, rounded corners=2.5pt, draw=#1, fill=#1!7,
+      line width=0.75pt, align=center, inner sep=4.5pt,
+      text width=3.05cm
     },
     gatebox/.style={
-      rectangle, rounded corners=2.2pt, draw=pipeOrange, fill=pipeOrange!9,
-      line width=0.95pt, align=center, inner sep=4pt,
-      minimum height=0.98cm, text width=5.25cm
+      rectangle, rounded corners=2.5pt, draw=pipeOrange, fill=pipeOrange!9,
+      line width=0.95pt, align=center, inner sep=5pt,
+      text width=5.35cm
     },
     auditbox/.style={
-      rectangle, rounded corners=2.2pt, draw=pipeSlate, fill=pipeSlate!6,
-      dashed, line width=0.75pt, align=center, inner sep=4pt,
-      minimum height=0.90cm, text width=5.25cm
+      rectangle, rounded corners=2.5pt, draw=pipeSlate, fill=pipeSlate!6,
+      dashed, line width=0.75pt, align=center, inner sep=5pt,
+      text width=5.35cm
     },
-    flow/.style={-{Stealth[length=2.0mm,width=1.4mm]}, line width=0.75pt, draw=pipeSlate},
-    passflow/.style={-{Stealth[length=2.0mm,width=1.4mm]}, line width=0.8pt, draw=pipeTeal},
-    rejflow/.style={-{Stealth[length=2.0mm,width=1.4mm]}, line width=0.8pt, draw=pipeOrange},
-    loopflow/.style={-{Stealth[length=2.0mm,width=1.4mm]}, line width=0.75pt, dashed, draw=pipeSlate}
+    flow/.style={-{Stealth[length=2.1mm,width=1.5mm]}, line width=0.8pt, draw=pipeSlate},
+    passflow/.style={-{Stealth[length=2.1mm,width=1.5mm]}, line width=0.85pt, draw=pipeTeal},
+    rejflow/.style={-{Stealth[length=2.1mm,width=1.5mm]}, line width=0.85pt, draw=pipeOrange},
+    loopflow/.style={-{Stealth[length=2.1mm,width=1.5mm]}, line width=0.75pt, dashed, draw=pipeSlate}
   ]
-    % Vertical spine
+    % Vertical spine with guaranteed breathing room
     \node[stage=pipeBlue] (data) at (0, 0) {%
-      {\footnotesize\textbf{1. Point-in-Time Panel}}\\[1pt]
-      {\scriptsize Yahoo (2004--26), CVM \texttt{+1d}, BCB CDI; 15 assets, 3 horizons}};
-    \node[stage=pipeBlue] (est) at (0, -1.32) {%
-      {\footnotesize\textbf{2. Expanding Estimation}}\\[1pt]
-      {\scriptsize 9 econometric \& ML families; strict inner CV / BIC ($R_{\min}$)}};
-    \node[gatebox] (gate) at (0, -2.68) {%
-      {\footnotesize\textbf{3. Sequential Promotion Gate}}\\[1pt]
-      {\scriptsize $R^2_{\mathrm{OS}}>0 \;\wedge\; p_{\mathrm{Holm}}<\alpha$; OBF / E-process ($E_t \ge M/\alpha$)}};
+      {\footnotesize\textbf{1. Point-in-Time Panel}}\\[2pt]
+      {\scriptsize Yahoo (2004--26), CVM \texttt{+1d}, BCB CDI;\\15 assets, 3 horizons}};
+    \node[stage=pipeBlue, below=0.58cm of data] (est) {%
+      {\footnotesize\textbf{2. Expanding Estimation}}\\[2pt]
+      {\scriptsize 9 econometric \& ML families;\\strict inner CV / BIC ($R_{\min}$)}};
+    \node[gatebox, below=0.58cm of est] (gate) {%
+      {\footnotesize\textbf{3. Sequential Promotion Gate}}\\[2pt]
+      {\scriptsize $R^2_{\mathrm{OS}}>0 \;\wedge\; p_{\mathrm{Holm}}<\alpha$;\\OBF / E-process ($E_t \ge M/\alpha$)}};
 
-    % Forked outcome branches
-    \node[half=pipeTeal] (dec) at (-1.74, -4.22) {%
-      {\footnotesize\textbf{4. Decision Layer}}\\[1pt]
+    % Forked outcome branches with clean label clearance
+    \coordinate (fork) at ([yshift=-0.42cm]gate.south);
+    \node[half=pipeTeal, anchor=north] (dec) at ([xshift=-1.78cm, yshift=-0.52cm]fork) {%
+      {\footnotesize\textbf{4. Decision Layer}}\\[2pt]
       {\scriptsize Fcst-dist / GARCH prob.\\or cost dead-zone}};
-    \node[half=pipeSlate] (fallback) at (1.74, -4.22) {%
-      {\footnotesize\textbf{5b. Fallback Rule}}\\[1pt]
+    \node[half=pipeSlate, anchor=north] (fallback) at ([xshift=1.78cm, yshift=-0.52cm]fork) {%
+      {\footnotesize\textbf{5b. Fallback Rule}}\\[2pt]
       {\scriptsize Risk-free CDI or\\CVM / SMA-10m}};
-    \node[half=pipeTeal] (exec) at (-1.74, -5.54) {%
-      {\footnotesize\textbf{5a. Active Allocation}}\\[1pt]
+    \node[half=pipeTeal, below=0.58cm of dec] (exec) {%
+      {\footnotesize\textbf{5a. Active Allocation}}\\[2pt]
       {\scriptsize Long-only BUY/WAIT/SELL\\net of $0\text{--}50$\,bps}};
 
     % Bottom re-audit stage
-    \node[auditbox] (drift) at (0, -6.92) {%
-      {\footnotesize\textbf{6. Sequential Re-Audit}}\\[1pt]
+    \node[auditbox, anchor=north] (drift) at ([yshift=-0.62cm]exec.south -| gate.center) {%
+      {\footnotesize\textbf{6. Sequential Re-Audit}}\\[2pt]
       {\scriptsize Periodic schedule or 6-mo KS drift ($p_{\mathrm{KS}}<0.05$)}};
 
     % Forward arrows
     \draw[flow] (data.south) -- (est.north);
     \draw[flow] (est.south) -- (gate.north);
-    \draw[passflow] ([xshift=-0.95cm]gate.south) -- ++(0,-0.25) -| (dec.north)
-      node[pos=0.25, above=1pt, text=pipeTeal] {\scriptsize\textbf{Pass}};
-    \draw[rejflow] ([xshift=0.95cm]gate.south) -- ++(0,-0.25) -| (fallback.north)
-      node[pos=0.25, above=1pt, text=pipeOrange] {\scriptsize\textbf{Reject}};
+    \draw[passflow] ([xshift=-0.95cm]gate.south) |- ([yshift=0.46cm]dec.north)
+      node[pos=0.75, above=2pt, text=pipeTeal] {\scriptsize\textbf{Pass}} -- (dec.north);
+    \draw[rejflow] ([xshift=0.95cm]gate.south) |- ([yshift=0.46cm]fallback.north)
+      node[pos=0.75, above=2pt, text=pipeOrange] {\scriptsize\textbf{Reject}} -- (fallback.north);
     \draw[passflow] (dec.south) -- (exec.north);
 
     % Dashed monitoring feedback to re-audit and back to estimation
-    \draw[loopflow] (exec.south) -- ([xshift=-1.74cm]drift.north);
-    \draw[loopflow] (fallback.south) -- node[fill=white, inner sep=1.5pt, align=center, font=\sffamily\scriptsize, text=pipeSlate] {Realized $y_t$\\\& CW $f_t$} ([xshift=1.74cm]drift.north);
+    \draw[loopflow] (exec.south) -- (exec.south |- drift.north);
+    \draw[loopflow] (fallback.south) -- node[fill=white, inner sep=2pt, align=center, font=\sffamily\scriptsize, text=pipeSlate] {Realized $y_t$\\\& CW $f_t$} (fallback.south |- drift.north);
     \draw[loopflow] (drift.west) -- ++(-1.12, 0) |- (est.west)
-      node[pos=0.26, rotate=90, fill=white, inner sep=1.5pt, font=\sffamily\scriptsize, text=pipeSlate] {Retrain \& re-test};
+      node[pos=0.25, rotate=90, fill=white, inner sep=2pt, font=\sffamily\scriptsize, text=pipeSlate] {Retrain \& re-test};
   \end{tikzpicture}
   \caption{Vertical methodological pipeline separating point-in-time estimation, sequential promotion testing (Holm + OBF / e-process), decoupled decision mapping, fallback allocation, and drift-triggered re-auditing.}
   \Description{Vertical single-column flowchart with six stages: Point-in-Time Panel flows down to Expanding Estimation and the Sequential Promotion Gate. Passing models enter the Decision Layer and Active Allocation on the left; rejected models route to the Fallback Rule on the right. Realized returns and Clark-West differentials feed down into Sequential Re-Audit, which loops back up the left margin to Expanding Estimation.}
