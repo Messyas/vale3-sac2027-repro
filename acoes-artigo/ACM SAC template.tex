@@ -10,6 +10,12 @@
 \usepackage{booktabs}
 \usepackage{graphicx}
 \usepackage{multirow}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\definecolor{pipeBlue}{HTML}{2A78D6}
+\definecolor{pipeOrange}{HTML}{D95F02}
+\definecolor{pipeTeal}{HTML}{1B9E77}
+\definecolor{pipeSlate}{HTML}{4A5568}
 
 %% Embedded bibliography so the manuscript compiles self-contained.
 \begin{filecontents*}[overwrite,nowarn]{references-v2.bib}
@@ -187,11 +193,6 @@
   author = {Rapach, David E. and Strauss, Jack K. and Zhou, Guofu},
   title = {Out-of-Sample Equity Premium Prediction: Combination Forecasts and Links to the Real Economy},
   journal = {The Review of Financial Studies}, volume = {23}, number = {2}, pages = {821--862}, year = {2010}}
-@inproceedings{sculley2015,
-  author = {Sculley, D. and others},
-  title = {Hidden Technical Debt in Machine Learning Systems},
-  booktitle = {Advances in Neural Information Processing Systems 28}, publisher = {Curran Associates}, address = {Red Hook, NY},
-  pages = {2503--2511}, year = {2015}}
 @article{shapiro1965,
   author = {Shapiro, Samuel S. and Wilk, Martin B.},
   title = {An Analysis of Variance Test for Normality (Complete Samples)},
@@ -208,20 +209,16 @@
   author = {Wilson, Edwin B.},
   title = {Probable Inference, the Law of Succession, and Statistical Inference},
   journal = {Journal of the American Statistical Association}, volume = {22}, number = {158}, pages = {209--212}, year = {1927}}
-@article{zaharia2018,
-  author = {Zaharia, Matei and others},
-  title = {Accelerating the Machine Learning Lifecycle with {MLflow}},
-  journal = {IEEE Data Engineering Bulletin}, volume = {41}, number = {4}, pages = {39--45}, year = {2018}}
 \end{filecontents*}
 
 \AtBeginDocument{\providecommand\BibTeX{{Bib\TeX}}}
 
-\title{From Fixed Rules to Machine Learning: Sequential Promotion Gates, Decoupled Decision Layers, and Multi-Asset Evaluation in a Financial Decision-Support Bot}
+\title{When Should a Financial Forecasting Model Be Promoted? Sequential Testing, Decoupled Decision Layers, and Multi-Asset Evidence}
 
 \begin{abstract}
-Replacing fixed rules with machine learning (ML) in automated financial decision-support systems requires statistical governance that prevents unvalidated models from driving actions while avoiding design flaws that suppress genuine signals or inflate false promotions over time. We develop and audit an end-to-end promotion-gate framework evaluated across a point-in-time panel of 15 assets---four Brazilian mining and steel equities (VALE3, GGBR4, CSNA3, USIM5), nine liquid cross-sector B3 blue chips (PETR4, PRIO3, AXIA3, WEGE3, ABEV3, B3SA3, ITUB4, BBDC4, BBAS3), and two broad equity indices (Ibovespa and Dow Jones)---spanning three horizons: monthly with CVM accounting filings (2012--2026), extended monthly (2005--2026), and weekly (2012--2026). Nine econometric and ML families (ARIMAX, SARIMAX, GARCH-ARX, Ridge, RidgeCV, ElasticNet, Random Forest, Gradient Boosting, and an equal-weight Ensemble) are benchmarked against the expanding historical mean using Campbell--Thompson out-of-sample $R^2$ ($R^2_{\mathrm{OS}}$) and Holm-adjusted Clark--West (CW) tests.
+Promoting a machine-learning (ML) forecasting model into live financial allocation requires formal statistical criteria that prevent unvalidated predictors from driving trades while avoiding design flaws that suppress genuine signals or inflate false promotions over repeated evaluations. We develop and audit a statistical model-promotion framework evaluated across a point-in-time panel of 15 assets---four Brazilian mining and steel equities (VALE3, GGBR4, CSNA3, USIM5), nine liquid cross-sector B3 blue chips (PETR4, PRIO3, AXIA3, WEGE3, ABEV3, B3SA3, ITUB4, BBDC4, BBAS3), and two broad equity indices (Ibovespa and Dow Jones)---spanning three horizons: monthly with CVM accounting filings (2012--2026), extended monthly (2005--2026), and weekly (2012--2026). Nine econometric and ML families (ARIMAX, SARIMAX, GARCH-ARX, Ridge, RidgeCV, ElasticNet, Random Forest, Gradient Boosting, and an equal-weight Ensemble) are benchmarked against the expanding historical mean using Campbell--Thompson out-of-sample $R^2$ ($R^2_{\mathrm{OS}}$) and Holm-adjusted Clark--West (CW) tests.
 
-We make four methodological and empirical contributions. First, we audit the finite-sample size of CW across linear, penalized, time-series, and non-linear ML estimators under both i.i.d.\ and block-heteroskedastic null processes; while CW alone can mildly oversize flexible trees (6.0--6.5\%), enforcing the joint gate ($R^2_{\mathrm{OS}} > 0$ and $p_{\mathrm{CW}} < 0.05$) restores size to $\le 4.5\%$ across all non-linear models and Holm adjustment keeps 4-candidate family-wise error at 3.0\% (versus 8.5\% unadjusted). Second, we diagnose a structural \emph{marginal discretization trap}: applying marginal return cutoffs ($\hat{\mu}_t \pm 0.6745\hat{\sigma}_{y,t}$) to low-variance conditional-mean forecasts suppresses directional signals even when true $R^2 = 5\%$ (1.7\% directional rate, net Sharpe 0.12), whereas decoupling the decision layer via forecast-distribution quantiles or conditional probabilities raises signal activity to 49--51\% and net Sharpe to 0.47--0.48; we also show across all 15 assets that expanding-window realized sideways shares drift from 50\% (37.5--72.9\%) directly with volatility-regime shifts ($\sigma_{\mathrm{eval}}/\bar{\sigma}_{\mathrm{train}}$), which rolling and EWMA volatility mitigate. Third, we show that repeated promotion testing on overlapping expanding windows inflates false-promotion rates from 2.8\% (single-shot) to 7.1\% (drift-triggered) and 14.4\% (monthly), and demonstrate that Lan--DeMets O'Brien--Fleming alpha-spending (0.3--1.8\%) and a self-normalized anytime-valid CW e-process (0.1--0.7\%) strictly control sequential false promotion. Fourth, across 711 real-data configurations, penalized linear models and ensembles outperform ARIMAX, GARCH-ARX, and seasonal SARIMAX; only one asset (ITUB4) clears per-asset Holm in monthly samples, yet fails cross-panel Benjamini--Hochberg FDR, fails the e-process, and turns negative in the untouched 2026 check. Net-of-cost backtests (0--50\,bps) against Buy-and-Hold, Brazilian CDI, transparent fixed rules (CVM fundamentalist and 10-month SMA), and naive heuristics (1-month contrarian, 1-month momentum, and a 1,000-seed random monkey) confirm that statistical forecast loss and realized trading utility are decoupled and that gated fallback to low-turnover fixed rules or CDI protects capital. Crucially, our horizon-power analysis establishes low statistical power as a central structural limitation of single-asset monthly gating: detecting a realistic 1\% monthly $R^2$ with 80\% power requires roughly 1,000 out-of-sample months, so rejection indicates insufficient evidence to deploy rather than proof of zero predictability.
+We make four methodological and empirical contributions. First, we audit the finite-sample size of CW across linear, penalized, time-series, and non-linear ML estimators under both i.i.d.\ and block-heteroskedastic null processes; while CW alone can mildly oversize flexible trees (6.0--6.5\%), enforcing the joint gate ($R^2_{\mathrm{OS}} > 0$ and $p_{\mathrm{CW}} < 0.05$) restores size to $\le 4.5\%$ across all non-linear models and Holm adjustment keeps 4-candidate family-wise error at 3.0\% (versus 8.5\% unadjusted). Second, we diagnose a structural \emph{marginal discretization trap}: applying marginal return cutoffs ($\hat{\mu}_t \pm 0.6745\hat{\sigma}_{y,t}$) to low-variance conditional-mean forecasts suppresses directional signals even when true $R^2 = 5\%$ (1.7\% directional rate, net Sharpe 0.12), whereas decoupling the decision layer via forecast-distribution quantiles or conditional probabilities raises signal activity to 49--51\% and net Sharpe to 0.47--0.48; we also show across all 15 assets that expanding-window realized sideways shares drift from 50\% (37.5--72.9\%) directly with volatility-regime shifts ($\sigma_{\mathrm{eval}}/\bar{\sigma}_{\mathrm{train}}$), which rolling and EWMA volatility mitigate. Third, we show that repeated promotion testing on overlapping expanding windows inflates false-promotion rates from 2.8\% (single-shot) to 7.1\% (drift-triggered) and 14.4\% (monthly), and demonstrate that Lan--DeMets O'Brien--Fleming alpha-spending (0.3--1.8\%) and a self-normalized anytime-valid CW e-process (0.1--0.7\%) strictly control sequential false promotion. Fourth, across 711 real-data configurations, penalized linear models and ensembles outperform ARIMAX, GARCH-ARX, and seasonal SARIMAX; only one asset (ITUB4) clears per-asset Holm in monthly samples, yet fails cross-panel Benjamini--Hochberg FDR, fails the e-process, and turns negative in the untouched 2026 check. Net-of-cost backtests (0--50\,bps) against Buy-and-Hold, Brazilian CDI, transparent rule-based benchmarks (a CVM fundamentalist filter and a 10-month SMA), and naive heuristics (1-month contrarian, 1-month momentum, and a 1,000-seed random monkey) confirm that statistical forecast loss and realized trading utility are decoupled and that gated fallback to low-turnover rule-based benchmarks or CDI protects capital. Crucially, our horizon-power analysis establishes low statistical power as a central structural limitation of single-asset monthly gating: detecting a realistic 1\% monthly $R^2$ with 80\% power requires roughly 1,000 out-of-sample months, so rejection indicates insufficient evidence to deploy rather than proof of zero predictability.
 \end{abstract}
 
 \begin{CCSXML}
@@ -235,7 +232,7 @@ We make four methodological and empirical contributions. First, we audit the fin
 \ccsdesc[500]{Computing methodologies~Machine learning}
 \ccsdesc[300]{Applied computing~Economics}
 \ccsdesc[300]{Information systems~Decision support systems}
-\keywords{Machine learning, MLOps, promotion gates, sequential testing, anytime-valid e-values, out-of-sample evaluation, discretization, transaction costs}
+\keywords{Machine learning, model promotion, sequential testing, anytime-valid e-values, out-of-sample evaluation, discretization, transaction costs}
 
 \begin{document}
 \raggedbottom\relax
@@ -245,24 +242,24 @@ We make four methodological and empirical contributions. First, we audit the fin
 \section{Introduction}
 \label{sec:intro}
 
-Automated market-monitoring and decision-support bots traditionally rely on fixed rules---such as valuation multiples, accounting filters, or moving-average crossovers---to translate market data into buy, wait, or sell alerts. Replacing fixed rules with machine learning (ML) promises adaptive responses to changing market regimes, yet monthly and weekly asset returns exhibit very low signal-to-noise ratios~\cite{fama1970,cont2001,welch2008,goyal2024}. Deploying an unvalidated ML predictor directly into an operational bot exposes users to unnecessary turnover, hidden look-ahead leakage, and backtest overfitting~\cite{bailey2014,lopezdeprado2018}.
+Machine-learning (ML) return-forecasting models promise adaptive responses to changing market regimes, yet monthly and weekly asset returns exhibit very low signal-to-noise ratios~\cite{fama1970,cont2001,welch2008,goyal2024}. Promoting an unvalidated forecasting model into live portfolio allocation exposes investors to unnecessary turnover, hidden look-ahead leakage, and backtest overfitting~\cite{bailey2014,lopezdeprado2018}, whereas ad-hoc rejection criteria risk discarding genuine predictability.
 
-A principled operational response is a \emph{statistical promotion gate}: a candidate model may influence live recommendations only after outperforming a transparent benchmark out of sample under strict point-in-time data controls. However, turning standard econometric forecast tests into a reusable production governance component exposes four subtle failure modes that have received limited joint treatment in applied ML systems:
+A principled methodological response is a \emph{statistical promotion gate}: a candidate forecasting model is promoted to drive allocation decisions only after outperforming a transparent benchmark out of sample under strict point-in-time controls, and is otherwise withheld in favor of a fallback benchmark. However, operationalizing econometric forecast tests as a recurring model-promotion criterion exposes four subtle statistical and design failure modes that have received limited joint treatment in applied financial ML:
 \begin{enumerate}
   \item \textbf{Test validity across heterogeneous model families.} The Clark--West (CW) test~\cite{clark2007} is formally derived for nested linear models estimated by least squares. Financial ML pipelines routinely compare penalized linear models, time-series state-space models, tree ensembles, and neural networks; whether CW preserves finite-sample Type I error for non-linear estimators---and how it behaves alongside non-nested tests such as Giacomini--White~\cite{giacomini2006}---requires explicit verification.
-  \item \textbf{Signal suppression in target-to-action discretization.} Financial bots often discretize regression forecasts into down, sideways, and up actions using marginal return quantiles ($\hat{\mu}_t \pm 0.6745\hat{\sigma}_{y,t}$)~\cite{palhares2025,palhares2026}. Because optimal conditional-mean forecasts have variance $\sigma_{\hat{y}}^2 \approx R^2 \sigma_y^2 \ll \sigma_y^2$, marginal cutoffs suppress directional signals even when a genuinely predictive model passes the gate. Furthermore, under expanding windows, non-stationary volatility shifts cause realized class shares to drift far from nominal 25/50/25 targets.
-  \item \textbf{Sequential false-promotion inflation under repeated retraining.} Production MLOps pipelines retrain models periodically or upon concept drift~\cite{gama2014,sculley2015}. Re-evaluating a fixed-$\alpha$ promotion test on overlapping expanding windows induces optional-stopping inflation, causing uninformative models to pass eventually even when single-shot size is well controlled.
-  \item \textbf{Decoupling between forecast loss, statistical power, and net economic value.} Single-asset monthly horizons (e.g., $T \approx 82$ months) suffer from severe statistical underpowering for realistic monthly $R^2$ values (0.4--1.0\%~\cite{gu2020}), and lower squared forecast error does not automatically yield superior net-of-cost trading utility relative to Buy-and-Hold, risk-free cash, fixed rules, or even naive market heuristics~\cite{campbell2008,malkiel1973}.
+  \item \textbf{Signal suppression in target-to-action discretization.} Applied financial forecasting pipelines frequently discretize regression predictions into down, sideways, and up actions using marginal return quantiles ($\hat{\mu}_t \pm 0.6745\hat{\sigma}_{y,t}$)~\cite{palhares2025,palhares2026}. Because optimal conditional-mean forecasts have variance $\sigma_{\hat{y}}^2 \approx R^2 \sigma_y^2 \ll \sigma_y^2$, marginal cutoffs suppress directional signals even when a genuinely predictive model passes the gate. Furthermore, under expanding windows, non-stationary volatility shifts cause realized class shares to drift far from nominal 25/50/25 targets.
+  \item \textbf{Sequential false-promotion inflation under repeated retraining.} Adaptive forecasting pipelines retrain candidate models periodically or upon concept drift~\cite{gama2014}. Repeatedly applying a fixed-$\alpha$ promotion test on overlapping expanding windows induces optional-stopping inflation, causing uninformative models to be falsely promoted even when single-shot size is well controlled.
+  \item \textbf{Decoupling between forecast loss, statistical power, and net economic value.} Single-asset monthly horizons (e.g., $T \approx 82$ months) suffer from severe statistical underpowering for realistic monthly $R^2$ values (0.4--1.0\%~\cite{gu2020}), and lower squared forecast error does not automatically yield superior net-of-cost trading utility relative to Buy-and-Hold, risk-free cash, transparent rule-based benchmarks, or naive market heuristics~\cite{campbell2008,malkiel1973}.
 \end{enumerate}
 
-This paper addresses all four problems within a unified, reproducible governance framework. We evaluate the framework across a \textbf{15-asset, three-horizon point-in-time panel} combining Brazil's mining and steel cluster (VALE3, GGBR4, CSNA3, USIM5), nine additional liquid cross-sector B3 blue chips (PETR4, PRIO3, AXIA3, WEGE3, ABEV3, B3SA3, ITUB4, BBDC4, BBAS3), and two broad equity indices (Ibovespa and Dow Jones), across monthly CVM accounting horizons (2012--2026), extended 2005--2026 monthly histories, and 2012--2026 weekly series.
+This paper addresses all four problems within a unified, reproducible model-promotion framework. We evaluate the framework across a \textbf{15-asset, three-horizon point-in-time panel} combining Brazil's mining and steel cluster (VALE3, GGBR4, CSNA3, USIM5), nine additional liquid cross-sector B3 blue chips (PETR4, PRIO3, AXIA3, WEGE3, ABEV3, B3SA3, ITUB4, BBDC4, BBAS3), and two broad equity indices (Ibovespa and Dow Jones), across monthly CVM accounting horizons (2012--2026), extended 2005--2026 monthly histories, and 2012--2026 weekly series.
 
 Our contributions are fourfold:
 \begin{itemize}
   \item \textbf{Empirical size and power characterization of ML promotion gates.} We audit finite-sample Type I error of the Clark--West test and joint promotion gate across ten linear, penalized, time-series, and non-linear ML families under i.i.d.\ and block-heteroskedastic nulls, incorporate family-wise Holm control directly into the gate, and quantify horizon-power curves up to $T = 1{,}000$ periods---explicitly establishing low single-asset monthly power as a central structural limitation.
   \item \textbf{Diagnosis and resolution of the marginal discretization trap and volatility-regime drift.} We demonstrate across all 15 assets why expanding-window realized sideways shares deviate from 50\% in lockstep with $\sigma_{\mathrm{eval}}/\bar{\sigma}_{\mathrm{train}}$, show that rolling/EWMA volatility mitigates regime lag, and compare marginal cutoffs against three strictly point-in-time decoupled decision layers (forecast-distribution quantiles, conditional-probability thresholds, and cost-aware dead-zones) under known synthetic signals and real data.
   \item \textbf{Sequential promotion gating for repeated retraining.} We simulate annual, semi-annual, quarterly, monthly, and Kolmogorov--Smirnov (KS) drift-triggered re-gating on overlapping expanding windows, proving severe Type I inflation under naive CW and 2-step hysteresis, and propose two statistically valid remedies: Lan--DeMets O'Brien--Fleming alpha-spending and a self-normalized anytime-valid CW e-process.
-  \item \textbf{Multi-asset econometric vs.\ ML benchmark and net-of-cost economic audit.} Across 711 real-data configurations we compare classical time-series models (ARIMAX, SARIMAX, GARCH-ARX) against regularized linear and tree-ensemble ML, document an instructive real-data case (ITUB4) where per-asset Holm approval fails panel-wide FDR, fails the e-process, and degrades in 2026, and benchmark gated/un-gated ML against Buy-and-Hold, Brazilian CDI, fixed fundamentalist and trend rules, and three naive/random heuristics under 0--50\,bps transaction costs.
+  \item \textbf{Multi-asset econometric vs.\ ML benchmark and net-of-cost economic audit.} Across 711 real-data configurations we compare classical time-series models (ARIMAX, SARIMAX, GARCH-ARX) against regularized linear and tree-ensemble ML, document an instructive real-data case (ITUB4) where per-asset Holm approval fails panel-wide FDR, fails the e-process, and degrades in 2026, and benchmark gated/un-gated ML against Buy-and-Hold, Brazilian CDI, rule-based fundamentalist and trend benchmarks, and three naive/random heuristics under 0--50\,bps transaction costs.
 \end{itemize}
 
 \section{Background and Related Work}
@@ -274,8 +271,8 @@ Weak-form market efficiency implies that publicly available past information is 
 \subsection{Target Discretization and Decision Mapping}
 Mapping continuous economic or financial variables to discrete states is widespread in applied decision systems~\cite{dougherty1995,garcia2013,mckelvey1975}. Prior work in Brazilian macroeconomic cycle classification established Gaussian quantile schemes (such as $\pm 1\sigma$ and $\pm 0.6745\sigma$ targeting 25/50/25 proportions)~\cite{palhares2021,palhares2025,palhares2026}. However, applying target-distribution cutoffs directly to regression \emph{predictions} conflates the dispersion of realized returns with the far smaller dispersion of conditional expectations, creating a structural mismatch whenever predictability is modest. Evaluating classification quality with macro F1~\cite{sokolova2009} exposes majority-class collapse, while economic evaluation requires measuring net-of-cost portfolio metrics---Sharpe ratio, maximum drawdown, turnover, and Certainty Equivalent Return (CER)~\cite{campbell2008}---against transparent rule-based benchmarks such as 10-month trend filters~\cite{faber2007,moskowitz2012} and random or behavioral heuristics~\cite{malkiel1973}.
 
-\subsection{Forecast Testing, Sequential Governance, and MLOps}
-Chronological expanding-window evaluation and point-in-time feature alignment are mandatory to prevent temporal leakage~\cite{bergmeir2012,kaufman2012,lopezdeprado2018}. Nested model comparison against the historical mean typically uses the Clark--West MSPE-adjusted test~\cite{clark2007} with Newey--West HAC standard errors~\cite{neweywest1987}, whereas non-nested or general ML predictors can be cross-checked via Giacomini--White tests~\cite{giacomini2006} and circular block bootstraps~\cite{politis1992}. In production ML pipelines~\cite{sculley2015,zaharia2018}, concept-drift detectors such as the Kolmogorov--Smirnov test~\cite{massey1951,gama2014} trigger repeated retraining. Without sequential error control---via group-sequential alpha-spending~\cite{obrien1979,landemets1983} or game-theoretic anytime-valid e-processes~\cite{delapena1999,ramdas2023}---repeated promotion checks on overlapping histories inflate cumulative false-discovery risk.
+\subsection{Forecast Testing and Sequential Model Promotion}
+Chronological expanding-window evaluation and point-in-time feature alignment are mandatory to prevent temporal leakage~\cite{bergmeir2012,kaufman2012,lopezdeprado2018}. Nested model comparison against the historical mean typically uses the Clark--West MSPE-adjusted test~\cite{clark2007} with Newey--West HAC standard errors~\cite{neweywest1987}, whereas non-nested or general ML predictors can be cross-checked via Giacomini--White tests~\cite{giacomini2006} and circular block bootstraps~\cite{politis1992}. When forecasting models are retrained periodically or upon concept-drift triggers such as the Kolmogorov--Smirnov test~\cite{massey1951,gama2014}, repeated promotion checks on overlapping histories create an optional-stopping problem. Formal sequential error control---via group-sequential alpha-spending~\cite{obrien1979,landemets1983} or game-theoretic anytime-valid e-processes~\cite{delapena1999,ramdas2023}---is required to bound cumulative false-promotion risk.
 
 \section{Data, Volatility Regimes, and Decision Mapping}
 \label{sec:data}
@@ -354,18 +351,77 @@ To decouple statistical validation from action mapping without introducing look-
   \item \textbf{Cost-aware economic dead-zone (\texttt{cost\_zone}):} compares excess forecast return against a round-trip hurdle $\tau = 2 c_{\mathrm{tc}}$ (50\,bps for $c_{\mathrm{tc}} = 25$\,bps), issuing BUY if $\hat{y}_t - r_{f,t} > \tau$, SELL if $\hat{y}_t - r_{f,t} < -\tau$, and WAIT otherwise.
 \end{enumerate}
 
-\section{Models, Statistical Governance, and Economic Protocol}
+\section{Models, Sequential Promotion Gates, and Economic Protocol}
 \label{sec:methodology}
 
-Figure~\ref{fig:arch} illustrates the eight-layer system architecture separating point-in-time modeling, sequential statistical promotion gating, decoupled action mapping, fallback execution, and drift-triggered re-gating.
+Figure~\ref{fig:arch} summarizes the end-to-end methodological pipeline separating point-in-time estimation, sequential promotion testing, decoupled decision mapping, fallback allocation, and drift-triggered re-auditing.
 
-\begin{figure}[t]
+\begin{figure*}[t]
   \centering
-  \includegraphics[width=0.95\linewidth]{fig_v2_01_architecture.png}
-  \caption{System architecture integrating the sequential promotion gate (Holm + OBF/e-process), decoupled decision layer, and fallback execution policy.}
-  \Description{Eight-box system architecture diagram from multi-asset data sources through training, sequential promotion gate, decoupled decision layer, fallback execution, and drift-triggered sequential re-gating.}
+  \begin{tikzpicture}[
+    font=\sffamily,
+    stage/.style={
+      rectangle, rounded corners=2.5pt, draw=#1, fill=#1!7,
+      line width=0.75pt, align=center, inner sep=5pt,
+      minimum height=1.32cm, text width=3.25cm
+    },
+    gatebox/.style={
+      rectangle, rounded corners=2.5pt, draw=pipeOrange, fill=pipeOrange!9,
+      line width=1.0pt, align=center, inner sep=5pt,
+      minimum height=1.32cm, text width=3.65cm
+    },
+    auditbox/.style={
+      rectangle, rounded corners=2.5pt, draw=pipeSlate, fill=pipeSlate!6,
+      dashed, line width=0.75pt, align=center, inner sep=5pt,
+      minimum height=1.28cm, text width=3.25cm
+    },
+    flow/.style={-{Stealth[length=2.2mm,width=1.6mm]}, line width=0.8pt, draw=pipeSlate},
+    passflow/.style={-{Stealth[length=2.2mm,width=1.6mm]}, line width=0.85pt, draw=pipeTeal},
+    rejflow/.style={-{Stealth[length=2.2mm,width=1.6mm]}, line width=0.85pt, draw=pipeOrange},
+    loopflow/.style={-{Stealth[length=2.2mm,width=1.6mm]}, line width=0.75pt, dashed, draw=pipeSlate}
+  ]
+    % Top row
+    \node[stage=pipeBlue] (data) at (0, 0) {%
+      {\footnotesize\textbf{1. Point-in-Time Panel}}\\[2pt]
+      {\scriptsize Yahoo (2004--26), CVM \texttt{+1d},\\BCB CDI; 15 assets, 3 horizons}};
+    \node[stage=pipeBlue] (est) at (4.15, 0) {%
+      {\footnotesize\textbf{2. Expanding Estimation}}\\[2pt]
+      {\scriptsize 9 econometric \& ML families;\\strict inner CV / BIC ($R_{\min}$)}};
+    \node[gatebox] (gate) at (8.65, 0) {%
+      {\footnotesize\textbf{3. Sequential Promotion Gate}}\\[2pt]
+      {\scriptsize $R^2_{\mathrm{OS}}>0 \;\wedge\; p_{\mathrm{Holm}}<\alpha$\\OBF spending / E-process ($E_t \ge M/\alpha$)}};
+    \node[stage=pipeTeal] (dec) at (13.35, 0) {%
+      {\footnotesize\textbf{4. Decoupled Decision Layer}}\\[2pt]
+      {\scriptsize Forecast-dist.\ quantiles,\\GARCH prob.\ / cost dead-zone}};
+
+    % Bottom row
+    \node[auditbox] (drift) at (4.15, -2.25) {%
+      {\footnotesize\textbf{6. Sequential Re-Audit}}\\[2pt]
+      {\scriptsize Periodic schedule or 6-mo KS\\drift trigger ($p_{\mathrm{KS}}<0.05$)}};
+    \node[stage=pipeSlate, text width=3.65cm] (fallback) at (8.65, -2.25) {%
+      {\footnotesize\textbf{5b. Fallback Benchmark}}\\[2pt]
+      {\scriptsize Risk-free CDI or rule-based\\benchmark (CVM / SMA-10m)}};
+    \node[stage=pipeTeal] (exec) at (13.35, -2.25) {%
+      {\footnotesize\textbf{5a. Active Allocation}}\\[2pt]
+      {\scriptsize Long-only BUY / WAIT / SELL\\net of $0\text{--}50$\,bps costs}};
+
+    % Primary flow arrows
+    \draw[flow] (data.east) -- (est.west);
+    \draw[flow] (est.east) -- (gate.west);
+    \draw[passflow] (gate.east) -- node[above=1pt, text=pipeTeal] {\scriptsize\textbf{Pass}} (dec.west);
+    \draw[rejflow] (gate.south) -- node[right=2pt, text=pipeOrange] {\scriptsize\textbf{Reject}} (fallback.north);
+    \draw[passflow] (dec.south) -- (exec.north);
+
+    % Dashed feedback loop from outcomes back to re-auditing and estimation
+    \draw[loopflow] (exec.south) -- ++(0,-0.48) -| (drift.south);
+    \draw[dashed, line width=0.75pt, draw=pipeSlate] (fallback.south) -- ++(0,-0.48);
+    \node[font=\sffamily\scriptsize, text=pipeSlate, fill=white, inner sep=2pt] at (10.95, -3.40) {Realized returns $y_t$ \& CW differentials $f_t$};
+    \draw[loopflow] (drift.north) -- node[left=2pt, text=pipeSlate] {\scriptsize Retrain \& re-test} (est.south);
+  \end{tikzpicture}
+  \caption{Methodological pipeline separating point-in-time estimation, sequential model-promotion testing (Holm + OBF / anytime-valid e-process), decoupled decision mapping, fallback allocation, and drift-triggered re-auditing.}
+  \Description{Vector flowchart with six stages: Point-in-Time Panel feeds Expanding Estimation, which feeds the Sequential Promotion Gate. Models passing the gate enter the Decoupled Decision Layer and Active Allocation; rejected models route to the Fallback Benchmark. Realized returns and Clark-West differentials loop back through Sequential Re-Audit to Expanding Estimation.}
   \label{fig:arch}
-\end{figure}
+\end{figure*}
 
 \subsection{Feature Blocks and Prespecified Model Suite}
 For each asset we evaluate three point-in-time feature blocks on common complete-case evaluation dates: \textbf{P} (lagged sector-peer return alone), \textbf{PM} (peer return plus lagged 1-month return, 3-month momentum, and 21-day realized volatility), and \textbf{PF} (peer return plus the three CVM accounting ratios, for the 13 equities). Across every asset and block, we benchmark nine prespecified model families against the expanding historical mean $\bar{y}_t$, using strictly internal expanding-window cross-validation or BIC for hyperparameter/order selection:
@@ -401,7 +457,7 @@ To control family-wise error when screening multiple feature blocks and estimato
 \end{equation}
 and additionally controls cross-panel multiplicity across all 15 assets via Benjamini--Hochberg FDR~\cite{benjamini1995}.
 
-In live MLOps operation, models are retrained periodically or whenever a 6-month KS drift test triggers ($p_{\mathrm{KS}} < 0.05$), causing the gate to be re-tested on overlapping expanding windows $t_1 < t_2 < \dots < t_K \le T_{\max}$. Naive repeated evaluation of $p_{\mathrm{CW}}(t_k) < \alpha$ violates nominal Type I error. We benchmark three sequential safeguards:
+Under recurring model retraining---whether scheduled periodically or triggered whenever a 6-month KS drift test fires ($p_{\mathrm{KS}} < 0.05$)---the gate is re-tested on overlapping expanding windows $t_1 < t_2 < \dots < t_K \le T_{\max}$. Naive repeated evaluation of $p_{\mathrm{CW}}(t_k) < \alpha$ violates nominal Type I error. We benchmark three sequential safeguards:
 \begin{enumerate}
   \item \textbf{Two-step confirmation (hysteresis):} promotes only after two consecutive passing audits.
   \item \textbf{Lan--DeMets O'Brien--Fleming (OBF) alpha-spending~\cite{obrien1979,landemets1983}:} spends cumulative error $\alpha^*(s) = 2[1 - \Phi(z_{1-\alpha/2}/\sqrt{s})]$ at information fraction $s_k = t_k / T_{\max}$, requiring $p_{\mathrm{CW}}(t_k) < \Delta\alpha_k$ where $\Delta\alpha_k = \alpha^*(s_k) - \alpha^*(s_{k-1})$.
@@ -413,16 +469,16 @@ In live MLOps operation, models are retrained periodically or whenever a 6-month
   Because $\cosh(\lambda u) \le \exp(\lambda^2 u^2/2)$ for all $u, \lambda \in \mathbb{R}$, $E_t$ is a nonnegative supermartingale under any conditionally symmetric martingale difference null, guaranteeing by Ville's inequality $\Pr(\exists t \ge 1 : E_t \ge 1/\alpha \mid H_0) \le \alpha$ under arbitrary continuous peeking or data-dependent drift triggers (with threshold $M/\alpha$ for $M$ candidates).
 \end{enumerate}
 
-\subsection{Economic Evaluation, Fixed Rules, and Naive Heuristics}
+\subsection{Economic Evaluation, Rule-Based Benchmarks, and Naive Heuristics}
 \label{sec:econ_protocol}
-We evaluate a transparent long-only execution state machine matching the bot's operational semantics: $\mathrm{BUY} \mapsto w_t = 1$ (100\% asset), $\mathrm{SELL} \mapsto w_t = 0$ (100\% risk-free cash: monthly Brazilian CDI for B3 assets, 0\% USD cash for DJI to avoid currency mismatch), and $\mathrm{WAIT} \mapsto w_t = w_{t-1}$ (hold previous position, starting from cash $w_0 = 0$). Net monthly return under one-way transaction cost $c_{\mathrm{tc}} \in \{0, 10, 25, 50\}$\,bps is
+We evaluate a transparent long-only allocation state machine: $\mathrm{BUY} \mapsto w_t = 1$ (100\% asset), $\mathrm{SELL} \mapsto w_t = 0$ (100\% risk-free cash: monthly Brazilian CDI for B3 assets, 0\% USD cash for DJI to avoid currency mismatch), and $\mathrm{WAIT} \mapsto w_t = w_{t-1}$ (hold previous position, starting from cash $w_0 = 0$). Net monthly return under one-way transaction cost $c_{\mathrm{tc}} \in \{0, 10, 25, 50\}$\,bps is
 \begin{equation}
   r_{p,t+1} = w_t r_{t+1} + (1 - w_t) r_{f,t+1} - |w_t - w_{t-1}|\,c_{\mathrm{tc}}.
 \end{equation}
-We report annualized return, annualized excess Sharpe ratio, maximum drawdown, monthly turnover, and annualized Certainty Equivalent Return $\mathrm{CER} = 12(\bar{r}_p - \frac{\gamma}{2}\hat{\sigma}_p^2)$ with $\gamma = 3$~\cite{campbell2008}. To provide rigorous economic context without ad-hoc hand-tuned price thresholds, we benchmark un-gated ML (P/Ridge and PM/Ensemble across Marginal, ForecastDist, and CostZone layers, plus an explicitly labeled \emph{ex-post} best-$R^2_{\mathrm{OS}}$ upper bound) and gated ML (with fallback to CDI, SMA-10m, or CVM fundamentalist rules) against:
+We report annualized return, annualized excess Sharpe ratio, maximum drawdown, monthly turnover, and annualized Certainty Equivalent Return $\mathrm{CER} = 12(\bar{r}_p - \frac{\gamma}{2}\hat{\sigma}_p^2)$ with $\gamma = 3$~\cite{campbell2008}. To provide rigorous economic context without ad-hoc hand-tuned price thresholds, we benchmark un-gated ML (P/Ridge and PM/Ensemble across Marginal, ForecastDist, and CostZone layers, plus an explicitly labeled \emph{ex-post} best-$R^2_{\mathrm{OS}}$ upper bound) and gated ML (with fallback to CDI, SMA-10m, or a CVM fundamentalist rule) against:
 \begin{itemize}
   \item \textbf{Market benchmarks:} Buy-and-Hold ($w_t \equiv 1$) and Cash/CDI ($w_t \equiv 0$).
-  \item \textbf{Transparent fixed rules:} \emph{Fixed Fundamentalist} (CVM point-in-time score counting positive TTM operating margin, cash flow/assets, and YoY revenue growth: score $3 \to \mathrm{BUY}$, $\le 1 \to \mathrm{SELL}$, $2 \to \mathrm{WAIT}$) and \emph{Fixed SMA-10m} (close above 10-month SMA $\to \mathrm{BUY}$, else $\mathrm{SELL}$~\cite{faber2007}).
+  \item \textbf{Rule-based benchmarks:} \emph{CVM Fundamentalist Rule} (point-in-time score counting positive TTM operating margin, cash flow/assets, and YoY revenue growth: score $3 \to \mathrm{BUY}$, $\le 1 \to \mathrm{SELL}$, $2 \to \mathrm{WAIT}$) and \emph{SMA-10m Trend Rule} (close above 10-month SMA $\to \mathrm{BUY}$, else $\mathrm{SELL}$~\cite{faber2007}).
   \item \textbf{Naive / behavioral heuristics:} \emph{Naive Contrarian} (``buy after a down month, sell after an up month''), \emph{Naive 1m-Momentum} (``buy after an up month, sell after a down month''), and \emph{Naive Random Monkey} (uniform random $\{\mathrm{SELL}, \mathrm{WAIT}, \mathrm{BUY}\}$ averaged across 1,000 seeds~\cite{malkiel1973}).
 \end{itemize}
 
@@ -656,12 +712,12 @@ Across all 15 assets and three horizons we evaluated \textbf{711 retrospective a
 \textbf{Multiple testing and the ITUB4 case study.} On Monthly CVM, 63 of 387 configurations (16.3\%) achieve $R^2_{\mathrm{OS}} > 0$ and 17 (4.4\%---consistent with the 5\% null rate) pass unadjusted CW. Only \textbf{ITUB4} clears per-asset Holm: \texttt{P / GradBoost} ($R^2_{\mathrm{OS}} = +12.2\%$, $p_{\mathrm{CW}} = 0.00074$, $p_{\mathrm{Holm}} = 0.020$, Giacomini--White $p = 0.045$, $n=59$) and \texttt{P / Ensemble} ($+6.9\%$, $p_{\mathrm{Holm}} = 0.038$), with \texttt{ITUB4 P / GradBoost} also clearing per-asset Holm on the 180-month extended horizon ($+4.0\%$, $p_{\mathrm{Holm}} = 0.016$). This real-data case vividly illustrates two core findings of our paper simultaneously:
 \begin{enumerate}
   \item Under the marginal discretization rule, even the approved \texttt{ITUB4 P / GradBoost} model suffers signal collapse (\texttt{Macro F1 = 0.230}), whereas our decoupled forecast-distribution layer raises its real-data Macro F1 to \textbf{0.436} (matching the panel-wide jump in median F1 from 0.265 to 0.35--0.38 in Table~\ref{tab:models}).
-  \item Under stricter cross-panel and sequential governance, ITUB4 does \emph{not} survive: panel-wide Benjamini--Hochberg FDR is $0.286$ (monthly CVM) and $0.172$ (monthly long), the anytime-valid e-process remains below threshold ($E = 14.6$ and $16.0 < 20$), and in the untouched 2026 forward check ($n=8$) \texttt{ITUB4 P / GradBoost} drops to $R^2_{\mathrm{OS}} = -29.0\%$ ($-12.3\%$ long) while \texttt{P / Ensemble} drops to $-8.0\%$. Across all 180 weekly configurations ($T \approx 574$), zero configurations clear Holm, BH-FDR, or the e-process.
+  \item Under stricter cross-panel and sequential error control, ITUB4 does \emph{not} survive: panel-wide Benjamini--Hochberg FDR is $0.286$ (monthly CVM) and $0.172$ (monthly long), the anytime-valid e-process remains below threshold ($E = 14.6$ and $16.0 < 20$), and in the untouched 2026 forward check ($n=8$) \texttt{ITUB4 P / GradBoost} drops to $R^2_{\mathrm{OS}} = -29.0\%$ ($-12.3\%$ long) while \texttt{P / Ensemble} drops to $-8.0\%$. Across all 180 weekly configurations ($T \approx 574$), zero configurations clear Holm, BH-FDR, or the e-process.
 \end{enumerate}
 
 \textbf{Leakage control and legacy discretized classifiers (summary).} As a positive control on VALE3 ($T=82$), replacing the prior-month BHP/RIO peer return with the contemporaneous target-month peer return raises \texttt{P / Ridge} $R^2_{\mathrm{OS}}$ from $-1.9\%$ ($p_{\mathrm{CW}} = 0.972$, rejected) to $+53.9\%$ ($p_{\mathrm{CW}} < 10^{-5}$, approved), demonstrating how subtle timing leakage fools the exact same gate. Similarly, replicating the earlier all-variable discretized classifier pipeline~\cite{palhares2025,palhares2026} across 42 scheme--block--classifier combinations on VALE3 yields an apparent best macro F1 of 0.460 under whole-sample scaling, which disappears under 2,000 joint test-label permutations ($p = 0.062$ whole-sample; $p = 0.527$ strictly point-in-time).
 
-\subsection{Economic Evaluation: Fixed Rules, Naive Heuristics, and Transaction Costs}
+\subsection{Economic Evaluation: Rule-Based Benchmarks, Naive Heuristics, and Transaction Costs}
 \label{sec:econ_results}
 Tables~\ref{tab:bt_panel} and~\ref{tab:bt_vale3} and Figure~\ref{fig:backtest} compare net-of-cost economic performance across the 15-asset panel and on VALE3 individually.
 
@@ -676,8 +732,8 @@ Tables~\ref{tab:bt_panel} and~\ref{tab:bt_vale3} and Figure~\ref{fig:backtest} c
     Benchmark & Buy-and-Hold & $+10.0\%$ & $+10.0\%$ & $+10.0\%$ & 0.26 & $-46.5\%$ & $+1.8\%$ & 0.0\% \\
               & Cash / CDI & $+9.2\%$ & $+9.2\%$ & $+9.2\%$ & 0.00 & $0.0\%$ & $+8.8\%$ & 0.0\% \\
     \addlinespace
-    Fixed rule & Fixed Fundamentalist (CVM) & $+15.7\%$ & $+15.7\%$ & $+15.7\%$ & 0.34 & $-42.2\%$ & $+4.3\%$ & 2.0\% \\
-               & Fixed SMA-10m (Faber) & $+4.6\%$ & $+3.8\%$ & $+3.1\%$ & 0.07 & $-41.2\%$ & $+1.0\%$ & 20.1\% \\
+    Rule-based & CVM Fundamentalist Rule & $+15.7\%$ & $+15.7\%$ & $+15.7\%$ & 0.34 & $-42.2\%$ & $+4.3\%$ & 2.0\% \\
+               & SMA-10m Trend Rule (Faber) & $+4.6\%$ & $+3.8\%$ & $+3.1\%$ & 0.07 & $-41.2\%$ & $+1.0\%$ & 20.1\% \\
     \addlinespace
     Naive heuristic & Naive 1m-Momentum & $+17.0\%$ & $+15.4\%$ & $+13.7\%$ & 0.33 & $-26.0\%$ & $+7.9\%$ & 46.3\% \\
                     & Naive Random Monkey (1k seeds) & $+9.8\%$ & $+8.7\%$ & $+7.6\%$ & 0.14 & $-37.2\%$ & $+2.8\%$ & 33.4\% \\
@@ -708,11 +764,11 @@ Tables~\ref{tab:bt_panel} and~\ref{tab:bt_vale3} and Figure~\ref{fig:backtest} c
     \midrule
     Naive & Naive 1m-Momentum & $+449.7\%$ & $+28.3\%$ & 0.83 & $-25.5\%$ & 37.8\% \\
     Bench. & Buy-and-Hold & $+206.3\%$ & $+17.8\%$ & 0.40 & $-32.1\%$ & 0.0\% \\
-    Fixed & Fixed Fundamentalist & $+205.6\%$ & $+17.8\%$ & 0.40 & $-32.1\%$ & 1.2\% \\
+    Rule & CVM Fund.\ Rule & $+205.6\%$ & $+17.8\%$ & 0.40 & $-32.1\%$ & 1.2\% \\
     Gated & Gated (Fallback Fund.) & $+205.6\%$ & $+17.8\%$ & 0.40 & $-32.1\%$ & 1.2\% \\
     Naive & Random Monkey (1k) & $+117.1\%$ & $+12.2\%$ & 0.21 & $-30.1\%$ & 33.4\% \\
     Un-ML & PM/Ens.\ (CostZone) & $+92.1\%$ & $+10.0\%$ & 0.14 & $-36.5\%$ & 17.1\% \\
-    Fixed & Fixed SMA-10m & $+83.3\%$ & $+9.3\%$ & 0.11 & $-48.5\%$ & 20.7\% \\
+    Rule & SMA-10m Rule & $+83.3\%$ & $+9.3\%$ & 0.11 & $-48.5\%$ & 20.7\% \\
     Bench. & Cash / CDI (Gated CDI) & $+82.5\%$ & $+9.2\%$ & 0.00 & $0.0\%$ & 0.0\% \\
     Un-ML & PM/Ens.\ (ForecastDist) & $+67.3\%$ & $+7.8\%$ & $-0.00$ & $-27.0\%$ & 22.0\% \\
     Un-ML & P/Ridge (ForecastDist) & $+12.8\%$ & $+1.8\%$ & $-0.18$ & $-32.1\%$ & 8.5\% \\
@@ -731,10 +787,10 @@ Tables~\ref{tab:bt_panel} and~\ref{tab:bt_vale3} and Figure~\ref{fig:backtest} c
 
 Four practical insights emerge from the economic audit:
 \begin{enumerate}
-  \item \textbf{Statistical $R^2_{\mathrm{OS}}$ and portfolio Sharpe are decoupled.} In Brazil's high-interest environment (median CDI $+9.2\%$ annualized, 0\% volatility), any strategy spending roughly half its time in CDI captures mechanical volatility dampening: even the \emph{Random Monkey} (50\% equity / 50\% CDI) beats Buy-and-Hold in risk-adjusted CER ($+2.8\%$ vs.\ $+1.8\%$) and outperforms Fixed SMA-10m ($+3.8\%$, Sharpe 0.07) and Naive Contrarian ($+5.0\%$, Sharpe $-0.03$). Likewise, \emph{Naive 1m-Momentum} matches un-gated \texttt{PM/Ensemble (ForecastDist)} in median Sharpe (0.33 vs.\ 0.33) before turnover erosion (46.3\% monthly turnover cuts its return by 3.3\,p.p.\ from 0 to 50\,bps).
-  \item \textbf{Un-gated ML creates severe single-asset downside.} On VALE3 (Table~\ref{tab:bt_vale3}), Buy-and-Hold and Fixed Fundamentalist returned $+206\%$ ($+17.8\%$ annualized, Sharpe 0.40) and Random Monkey returned $+117\%$ ($+12.2\%$), whereas un-gated \texttt{P/Ridge (ForecastDist)} collapsed to $+12.8\%$ total ($+1.8\%$ annualized, Sharpe $-0.18$) and \texttt{PM/Ensemble (ForecastDist)} fell to $+7.8\%$ annualized (Sharpe 0.00)---losing to random darts.
+  \item \textbf{Statistical $R^2_{\mathrm{OS}}$ and portfolio Sharpe are decoupled.} In Brazil's high-interest environment (median CDI $+9.2\%$ annualized, 0\% volatility), any strategy spending roughly half its time in CDI captures mechanical volatility dampening: even the \emph{Random Monkey} (50\% equity / 50\% CDI) beats Buy-and-Hold in risk-adjusted CER ($+2.8\%$ vs.\ $+1.8\%$) and outperforms SMA-10m Trend Rule ($+3.8\%$, Sharpe 0.07) and Naive Contrarian ($+5.0\%$, Sharpe $-0.03$). Likewise, \emph{Naive 1m-Momentum} matches un-gated \texttt{PM/Ensemble (ForecastDist)} in median Sharpe (0.33 vs.\ 0.33) before turnover erosion (46.3\% monthly turnover cuts its return by 3.3\,p.p.\ from 0 to 50\,bps).
+  \item \textbf{Un-gated ML creates severe single-asset downside.} On VALE3 (Table~\ref{tab:bt_vale3}), Buy-and-Hold and CVM Fundamentalist Rule returned $+206\%$ ($+17.8\%$ annualized, Sharpe 0.40) and Random Monkey returned $+117\%$ ($+12.2\%$), whereas un-gated \texttt{P/Ridge (ForecastDist)} collapsed to $+12.8\%$ total ($+1.8\%$ annualized, Sharpe $-0.18$) and \texttt{PM/Ensemble (ForecastDist)} fell to $+7.8\%$ annualized (Sharpe 0.00)---losing to random darts.
   \item \textbf{Marginal cutoffs collapse un-gated ML into cash.} Across all 15 assets, every un-gated Marginal ML policy trades $<0.7\%$ per month and essentially reproduces Cash/CDI ($+9.2\%$, Sharpe 0.00).
-  \item \textbf{Gated fallback defines practical operational value.} When the promotion gate rejects unvalidated ML, the choice of fallback dominates economic outcomes: \textbf{Gated ML with Fundamentalist fallback} achieves $+15.3\%$ median ($+16.5\%$ mean) annualized return, median Sharpe 0.34 (mean Sharpe \textbf{0.38}), and only 3.4\% monthly turnover across the 15 assets (virtually invariant from 0 to 50\,bps), whereas \textbf{Gated ML with CDI fallback} delivers the highest risk-averse utility ($\mathrm{CER} = +8.8\%$, 0\% drawdown) among non-hindsight conservative policies.
+  \item \textbf{Gated fallback defines practical economic value.} When the promotion gate rejects unvalidated ML, the choice of fallback dominates economic outcomes: \textbf{Gated ML with Fundamentalist fallback} achieves $+15.3\%$ median ($+16.5\%$ mean) annualized return, median Sharpe 0.34 (mean Sharpe \textbf{0.38}), and only 3.4\% monthly turnover across the 15 assets (virtually invariant from 0 to 50\,bps), whereas \textbf{Gated ML with CDI fallback} delivers the highest risk-averse utility ($\mathrm{CER} = +8.8\%$, 0\% drawdown) among non-hindsight conservative policies.
 \end{enumerate}
 
 \subsection{Limitations}
@@ -750,11 +806,11 @@ Several limitations qualify our conclusions and should be stated explicitly:
 \section{Conclusion}
 \label{sec:conclusion}
 
-This paper designed and audited a machine-learning promotion-gate architecture for financial decision-support bots across 15 Brazilian and US assets and three time horizons. We demonstrated via Monte Carlo simulation that combining $R^2_{\mathrm{OS}} > 0$ with the Clark--West test and Holm correction controls finite-sample Type I error across linear, penalized, time-series, and non-linear ML families.
+This paper developed and audited a statistical model-promotion framework for financial forecasting across 15 Brazilian and US assets and three time horizons. We demonstrated via Monte Carlo simulation that combining $R^2_{\mathrm{OS}} > 0$ with the Clark--West test and Holm correction controls finite-sample Type I error across linear, penalized, time-series, and non-linear ML families.
 
-Three methodological findings generalize beyond any single asset. First, realized class proportions under expanding-window Gaussian cutoffs are \emph{not} close to 25/50/25 when volatility shifts across regimes (ranging from 37.5\% to 72.9\% sideways across our 15 assets); rolling or EWMA volatility materially reduces this lag. Second, applying marginal return cutoffs directly to conditional-mean forecasts suppresses directional signals even under strong true predictability ($R^2 = 5\text{--}10\%$); decoupling the decision layer via forecast-distribution quantiles or conditional probabilities resolves this defect once a model passes statistical gating. Third, repeated promotion testing in live MLOps retraining loops inflates false promotion up to 14.4\% (and 13.0\% even with 2-step confirmation), whereas Lan--DeMets O'Brien--Fleming alpha-spending and our self-normalized anytime-valid CW e-process rigorously maintain sequential Type I error control.
+Three methodological findings generalize beyond any single asset. First, realized class proportions under expanding-window Gaussian cutoffs are \emph{not} close to 25/50/25 when volatility shifts across regimes (ranging from 37.5\% to 72.9\% sideways across our 15 assets); rolling or EWMA volatility materially reduces this lag. Second, applying marginal return cutoffs directly to conditional-mean forecasts suppresses directional signals even under strong true predictability ($R^2 = 5\text{--}10\%$); decoupling the decision layer via forecast-distribution quantiles or conditional probabilities resolves this defect once a model passes statistical gating. Third, repeated promotion testing across recurring retraining cycles inflates false promotion up to 14.4\% (and 13.0\% even with 2-step confirmation), whereas Lan--DeMets O'Brien--Fleming alpha-spending and our self-normalized anytime-valid CW e-process rigorously maintain sequential Type I error control.
 
-Empirically, across 711 real-data configurations, penalized linear shrinkage (RidgeCV, ElasticNet) and forecast combinations consistently outperform ARIMAX, GARCH-ARX, tree ensembles, and seasonal SARIMAX; zero configurations survive panel-wide FDR or sequential e-process gating, and the lone per-asset Holm approval (ITUB4) fails in the untouched 2026 check. Net-of-cost backtests against Buy-and-Hold, CDI, fixed rules, and naive heuristics confirm that refusing to promote unvalidated ML---and falling back explicitly to low-turnover fundamentalist rules or CDI---protects against turnover erosion and random-level downside, while reminding practitioners that low statistical power on finite monthly histories remains a fundamental boundary of single-asset ML governance.
+Empirically, across 711 real-data configurations, penalized linear shrinkage (RidgeCV, ElasticNet) and forecast combinations consistently outperform ARIMAX, GARCH-ARX, tree ensembles, and seasonal SARIMAX; zero configurations survive panel-wide FDR or sequential e-process gating, and the lone per-asset Holm approval (ITUB4) fails in the untouched 2026 check. Net-of-cost backtests against Buy-and-Hold, CDI, transparent rule-based benchmarks, and naive heuristics confirm that withholding unvalidated ML---and falling back explicitly to low-turnover fundamentalist rules or CDI---protects against turnover erosion and random-level downside, while establishing low statistical power on finite monthly histories as a fundamental boundary of single-asset model promotion.
 
 \begin{acks}
 This work was developed in the AX Academy Digital Transformation program (INOVA/IFAM).

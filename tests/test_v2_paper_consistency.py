@@ -17,14 +17,35 @@ def test_all_referenced_figures_exist_at_300dpi():
     from PIL import Image
 
     tex = TEX_PATH.read_text(encoding="utf-8")
+    assert r"\begin{tikzpicture}" in tex, "Expected native TikZ pipeline figure"
     figs = re.findall(r"\\includegraphics(?:\[[^\]]*\])?\{([^}]+)\}", tex)
-    assert len(figs) == 8, f"Expected 8 v2 figures, found {len(figs)}: {figs}"
+    assert len(figs) == 7, f"Expected 7 v2 raster figures, found {len(figs)}: {figs}"
     for fname in figs:
         p = PAPER_DIR / fname
         assert p.is_file(), f"Missing figure in acoes-artigo/: {fname}"
         with Image.open(p) as im:
             dpi = im.info.get("dpi", (0, 0))
             assert all(299.0 <= d <= 301.0 for d in dpi), f"{fname} DPI={dpi}"
+
+
+def test_no_legacy_or_internal_framing_in_manuscript():
+    tex = TEX_PATH.read_text(encoding="utf-8")
+    assert "When Should a Financial Forecasting Model Be Promoted?" in tex
+    body = tex.split(r"\end{filecontents*}", 1)[1]
+    body_clean = re.sub(r"fig_v2_\S+|references-v2", "", body)
+    forbidden = [
+        (r"governance", "governance"),
+        (r"decision-support bot", "decision-support bot"),
+        (r"\bbots?\b", "bot/bots"),
+        (r"fixed rule", "fixed rule"),
+        (r"mlops", "MLOps"),
+        (r"mlflow", "MLflow"),
+        (r"\bv1\b", "v1"),
+        (r"\bv2\b", "v2"),
+    ]
+    for pattern, label in forbidden:
+        matches = re.findall(pattern, body_clean, flags=re.IGNORECASE)
+        assert not matches, f"Found forbidden legacy/internal term {label!r}: {matches}"
 
 
 def test_all_citations_defined_in_embedded_bib():

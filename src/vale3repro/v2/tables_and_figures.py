@@ -417,8 +417,8 @@ def fig_economic_backtest(bt_df: pd.DataFrame):
     keep = [
         ("Buy_and_Hold", "Buy & Hold", INK),
         ("Cash_CDI", "Cash / CDI", GRAY),
-        ("Fixed_SMA10m", "Fixed rule: SMA-10m", TEAL),
-        ("Fixed_Fundamentalist", "Fixed rule: CVM Fund.", "#66a61e"),
+        ("Fixed_SMA10m", "Rule-based: SMA-10m", TEAL),
+        ("Fixed_Fundamentalist", "Rule-based: CVM Fund.", "#66a61e"),
         ("Naive_Contrarian", "Naive: Contrarian (1m)", ORANGE),
         ("Naive_Momentum1m", "Naive: Momentum (1m)", "#e7298a"),
         ("Naive_RandomMonkey", "Naive: Random Monkey", "#a6761d"),
@@ -449,18 +449,18 @@ def fig_economic_backtest(bt_df: pd.DataFrame):
         yticks=y_pos,
         yticklabels=[lbl for _, lbl, _ in rows],
         xlabel="Median excess Sharpe ratio across 15 assets (IQR bars, 25 bps)",
-        title="(a) Economic performance vs. fixed rules & naive heuristics",
+        title="(a) Economic performance vs. rule-based & naive benchmarks",
     )
 
     # Right: Cost sensitivity (0 -> 50 bps) for key prespecified strategies
     cost_picks = [
-        ("Fixed_Fundamentalist", "Fixed CVM Fund.", "#66a61e", "-"),
+        ("Fixed_Fundamentalist", "CVM Fund. Rule", "#66a61e", "-"),
         ("Naive_Momentum1m", "Naive Momentum (1m)", "#e7298a", "--"),
         ("ML_PMEnsemble_ForecastDist", "Un-gated ML (FcstDist)", BLUE, "-"),
         ("Buy_and_Hold", "Buy & Hold", INK, "-"),
         ("Naive_RandomMonkey", "Random Monkey", "#a6761d", ":"),
         ("Naive_Contrarian", "Naive Contrarian (1m)", ORANGE, "--"),
-        ("Fixed_SMA10m", "Fixed SMA-10m", TEAL, "-."),
+        ("Fixed_SMA10m", "SMA-10m Rule", TEAL, "-."),
     ]
     for k, lbl, col, ls in cost_picks:
         g = bt_df[bt_df["strategy"] == k].groupby("cost_bps")["ann_return"].median() * 100.0
